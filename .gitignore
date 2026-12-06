@@ -1,0 +1,40 @@
+# Teamwork & agent coordination metadata (NEVER commit or publish)
+.agents/
+PROJECT.md
+SCOPE.md
+TEST_INFRA.md
+TEST_READY.md
+BRIEFING*.md
+DISPATCH.md
+progress.md
+handoff.md
+DEAD_ENDS.md
+GATE_STATUS.md
+
+# Local authoring sources, assembler & tests (NEVER commit or publish)
+src/
+scripts/
+tests/
+tests_unit/
+test-results/
+playwright-report/
+screenshots/
+build/
+
+# Node / JS test & tooling artifacts
+node_modules/
+package.json
+package-lock.json
+*.spec.js
+*.test.js
+verify_*.py
+verify_*.js
+
+# Python, logs & OS scratch artifacts
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.log
+*.tmp
+.DS_Store
