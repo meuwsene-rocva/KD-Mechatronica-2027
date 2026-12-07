@@ -58,7 +58,7 @@ Elke losse oefening hieronder is een **vergrendeld zelfstandig HTML-bestand** (z
 
 ## Didactische & technische kenmerken
 
-- **100% zelfstandige HTML-bestanden:** Tailwind CSS via CDN, realistische inline SVG-werkplekken, vanilla JavaScript en een volledig ingebed schoollogo van ROC van Amsterdam — zonder externe afbeeldingen of installatiestappen.
+- **100% zelfstandige HTML-bestanden:** Tailwind CSS via CDN, realistische inline SVG-werkplekken, vanilla JavaScript en een volledig ingebed schoollogo van MBO College Westpoort — zonder externe afbeeldingen of installatiestappen.
 - **Directe, leerzame vakfeedback:** Elke foutieve of onveilige handeling geeft direct uitleg op basis van de geldende norm, gekoppeld aan subtiele visuele en Web Audio-feedback (met zichtbare dempknop), een live voortgangschecklist, een foutenteller en een **Opnieuw**-knop.
 - **Ingebouwde woordenlijst (*Normen & Vaktaal*):** Studenten kunnen op elk moment zonder muis-hover de relevante normen, kleurcodes en KD-werkprocessen openen en raadplegen.
 - **Tablet- en iPad-vriendelijk:** Ruime klik- en tikvlakken (`≥ 44×44 px`), geen essentiële informatie die alleen bij mouse-hover verschijnt, en goed leesbare SVG-werkplekken op zowel iPad/tablet als laptop.
