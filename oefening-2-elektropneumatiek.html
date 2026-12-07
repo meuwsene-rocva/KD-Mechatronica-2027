@@ -88,6 +88,26 @@
   --kd-touch-min: 44px;
   --kd-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Liberation Sans', Arial, sans-serif;
   --kd-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  /* Industrial Elevation & Surface Polish Tokens (Westpoort Vector System) */
+  --kd-surface-muted: #F8FAFC;
+  --kd-surface-bezel: #F1F5F9;
+  --kd-metal-edge: #CBD5E1;
+  --kd-metal-edge-strong: #94A3B8;
+  --kd-metal-highlight: rgba(255, 255, 255, 0.88);
+
+  --kd-info-accent: #2563EB;
+  --kd-success-accent: #059669;
+  --kd-warning-accent: #D97706;
+  --kd-error-accent: #ED1A3B;
+
+  --kd-shadow-xs: 0 1px 2px rgba(27, 25, 24, 0.05);
+  --kd-shadow-card: 0 1px 2px rgba(27, 25, 24, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  --kd-shadow-card-hover: 0 2px 4px rgba(27, 25, 24, 0.06), 0 10px 22px -4px rgba(15, 23, 42, 0.11);
+  --kd-shadow-inset: inset 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 0 0 1px rgba(148, 163, 184, 0.14);
+  --kd-shadow-header: 0 2px 8px rgba(27, 25, 24, 0.06), 0 1px 2px rgba(27, 25, 24, 0.04);
+  --kd-shadow-btn: 0 1px 2px rgba(27, 25, 24, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --kd-shadow-btn-hover: 0 3px 8px -1px rgba(27, 25, 24, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 *,
@@ -144,9 +164,10 @@ svg [role="button"]:focus-visible {
   position: relative;
   z-index: 20;
   background-color: var(--roc-surface);
+  background-image: none;
   color: var(--roc-dark);
   border-bottom: 2px solid var(--roc-red);
-  box-shadow: var(--kd-shadow-sm);
+  box-shadow: var(--kd-shadow-header);
 }
 
 .kd-header-inner {
@@ -211,7 +232,7 @@ svg [role="button"]:focus-visible {
   aspect-ratio: 1 / 1;
   object-fit: contain;
   border-radius: 6px;
-  box-shadow: 0 1px 2px rgba(27, 25, 24, 0.14);
+  box-shadow: 0 0 0 1px rgba(27, 25, 24, 0.08), 0 2px 6px -1px rgba(27, 25, 24, 0.16);
   flex-shrink: 0;
   border: 0;
   user-select: none;
@@ -229,7 +250,7 @@ svg [role="button"]:focus-visible {
   display: none;
   width: 1px;
   height: 36px;
-  background-color: var(--roc-border);
+  background-color: var(--kd-metal-edge);
   flex-shrink: 0;
 }
 
@@ -251,7 +272,7 @@ svg [role="button"]:focus-visible {
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--roc-red);
   line-height: 1.25;
 }
@@ -353,7 +374,16 @@ svg [role="button"]:focus-visible {
   user-select: none;
   touch-action: manipulation;
   text-decoration: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+
+.kd-btn:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .kd-btn svg {
@@ -364,54 +394,67 @@ svg [role="button"]:focus-visible {
 .kd-btn-primary {
   background-color: var(--roc-red);
   color: #FFFFFF;
-  border-color: var(--roc-red);
+  border-color: var(--roc-red-dark);
+  box-shadow: 0 1px 2px rgba(200, 16, 46, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-.kd-btn-primary:hover {
+.kd-btn-primary:hover:not(:disabled) {
   background-color: var(--roc-red-dark);
   border-color: var(--roc-red-dark);
+  box-shadow: 0 3px 8px -1px rgba(200, 16, 46, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.kd-btn-primary:active:not(:disabled) {
+  box-shadow: 0 1px 2px rgba(200, 16, 46, 0.24);
 }
 
 .kd-btn-dark {
   background-color: var(--roc-dark);
   color: #FFFFFF;
   border-color: var(--roc-dark);
+  box-shadow: 0 1px 2px rgba(27, 25, 24, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-.kd-btn-dark:hover {
+.kd-btn-dark:hover:not(:disabled) {
   background-color: var(--roc-dark-soft);
   border-color: var(--roc-dark-soft);
+  box-shadow: 0 3px 8px -1px rgba(27, 25, 24, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .kd-btn-secondary {
   background-color: var(--roc-surface);
   color: var(--roc-dark);
   border-color: var(--roc-border-strong);
+  box-shadow: var(--kd-shadow-xs);
 }
 
-.kd-btn-secondary:hover {
-  background-color: #F8FAFC;
-  border-color: #94A3B8;
+.kd-btn-secondary:hover:not(:disabled) {
+  background-color: var(--kd-surface-muted);
+  border-color: var(--kd-metal-edge-strong);
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
 }
 
 .kd-btn-reset {
   background-color: var(--roc-surface);
   color: var(--roc-red-dark);
   border-color: var(--roc-red-border);
+  box-shadow: var(--kd-shadow-xs);
 }
 
-.kd-btn-reset:hover {
+.kd-btn-reset:hover:not(:disabled) {
   background-color: var(--roc-red-soft);
   border-color: var(--roc-red);
+  box-shadow: 0 2px 6px rgba(237, 26, 59, 0.14);
 }
 
 .kd-btn-ghost {
   background-color: transparent;
   color: var(--roc-dark);
   border-color: transparent;
+  box-shadow: none;
 }
 
-.kd-btn-ghost:hover {
+.kd-btn-ghost:hover:not(:disabled) {
   background-color: #EEF0F3;
 }
 
@@ -419,11 +462,20 @@ svg [role="button"]:focus-visible {
   background-color: var(--roc-dark);
   color: #FFFFFF;
   border-color: var(--roc-dark);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.26);
+}
+
+.kd-btn-toggle[aria-pressed="true"]:hover:not(:disabled) {
+  background-color: var(--roc-dark-soft);
+  border-color: var(--roc-dark-soft);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
 }
 
 .kd-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 
 /* ==========================================================================
@@ -488,7 +540,7 @@ svg [role="button"]:focus-visible {
 .kd-mistake-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-height: var(--kd-touch-min);
   padding: 6px 12px;
   border-radius: var(--kd-radius-sm);
@@ -497,8 +549,33 @@ svg [role="button"]:focus-visible {
   color: var(--roc-dark);
   font-size: 0.875rem;
   font-weight: 600;
-  box-shadow: var(--kd-shadow-sm);
+  box-shadow: var(--kd-shadow-xs);
   white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.kd-mistake-pill.is-nonzero,
+.kd-mistake-pill[data-has-mistakes="true"],
+.kd-mistake-pill:has(.is-nonzero) {
+  border-color: var(--roc-red-border);
+  background-color: var(--roc-red-soft);
+}
+
+.kd-mistake-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  background-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.kd-mistake-pill.is-nonzero .kd-mistake-dot,
+.kd-mistake-pill[data-has-mistakes="true"] .kd-mistake-dot,
+.kd-mistake-pill:has(.is-nonzero) .kd-mistake-dot {
+  background-color: var(--roc-red);
+  box-shadow: 0 0 0 3px rgba(237, 26, 59, 0.18);
 }
 
 .kd-mistake-label {
@@ -507,13 +584,22 @@ svg [role="button"]:focus-visible {
 }
 
 .kd-mistake-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  background-color: var(--roc-bg);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--roc-dark);
+  line-height: 1.3;
 }
 
 .kd-mistake-value.is-nonzero {
-  color: var(--roc-red-dark);
+  background-color: var(--roc-red-dark);
+  color: #FFFFFF;
 }
 
 /* Workbench Grid — strictly 1 column below 1024px so 960-wide SVGs stay >=718px on 768x1024 iPad */
@@ -547,15 +633,24 @@ svg [role="button"]:focus-visible {
   background-color: var(--roc-surface);
   border: 1px solid var(--roc-border);
   border-radius: var(--kd-radius-md);
-  box-shadow: var(--kd-shadow-sm);
+  box-shadow: var(--kd-shadow-card);
   padding: 14px;
   min-width: 0;
   overflow-wrap: break-word;
 }
 
+.kd-checklist-card,
+.kd-side-card {
+  border-color: var(--roc-border);
+  box-shadow: var(--kd-shadow-card);
+}
+
 .kd-workplace-card {
   padding: 8px;
   overflow: hidden;
+  background-color: var(--kd-surface-muted);
+  border-color: var(--kd-metal-edge);
+  box-shadow: var(--kd-shadow-card), inset 0 1px 0 var(--kd-metal-highlight);
 }
 
 @media (min-width: 1024px) {
@@ -569,6 +664,11 @@ svg [role="button"]:focus-visible {
   width: 100%;
   height: auto;
   max-width: 100%;
+}
+
+.kd-workplace-card > svg[data-testid="workplace-svg"] {
+  border-radius: calc(var(--kd-radius-md) - 4px);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
 }
 
 .kd-controls-slot,
@@ -587,7 +687,8 @@ svg [role="button"]:focus-visible {
 /* ==========================================================================
    Feedback Banner (Attribute-driven for 100% online + offline parity)
    ========================================================================== */
-[data-testid="feedback-banner"] {
+[data-testid="feedback-banner"],
+.kd-feedback {
   flex: 1 1 auto;
   min-width: 0;
   max-width: 100%;
@@ -597,45 +698,87 @@ svg [role="button"]:focus-visible {
   padding: 10px 14px;
   border-radius: var(--kd-radius-md);
   border: 1px solid var(--kd-info-border);
+  border-left-width: 4px;
+  border-left-color: var(--kd-info-accent);
   background-color: var(--kd-info-bg);
   color: var(--kd-info-text);
   font-size: 0.9rem;
   line-height: 1.45;
   overflow-wrap: anywhere;
+  box-shadow: var(--kd-shadow-xs);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
-[data-testid="feedback-banner"][data-tone="info"] {
+[data-testid="feedback-banner"][data-tone="info"],
+.kd-feedback[data-tone="info"] {
   background-color: var(--kd-info-bg);
   border-color: var(--kd-info-border);
+  border-left-color: var(--kd-info-accent);
   color: var(--kd-info-text);
 }
 
-[data-testid="feedback-banner"][data-tone="success"] {
+[data-testid="feedback-banner"][data-tone="success"],
+.kd-feedback[data-tone="success"] {
   background-color: var(--kd-success-bg);
   border-color: var(--kd-success-border);
+  border-left-color: var(--kd-success-accent);
   color: var(--kd-success-text);
 }
 
-[data-testid="feedback-banner"][data-tone="warning"] {
+[data-testid="feedback-banner"][data-tone="warning"],
+.kd-feedback[data-tone="warning"] {
   background-color: var(--kd-warning-bg);
   border-color: var(--kd-warning-border);
+  border-left-color: var(--kd-warning-accent);
   color: var(--kd-warning-text);
 }
 
-[data-testid="feedback-banner"][data-tone="error"] {
+[data-testid="feedback-banner"][data-tone="error"],
+.kd-feedback[data-tone="error"] {
   background-color: var(--kd-error-bg);
-  border-color: var(--roc-red);
+  border-color: var(--kd-error-border);
+  border-left-color: var(--roc-red);
   color: var(--kd-error-text);
 }
 
 .kd-feedback-icon {
   flex-shrink: 0;
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 1px;
+  margin-top: 0;
+  background-color: var(--kd-info-accent);
+  color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+}
+
+.kd-feedback-icon svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+[data-testid="feedback-banner"][data-tone="info"] .kd-feedback-icon,
+.kd-feedback[data-tone="info"] .kd-feedback-icon {
+  background-color: var(--kd-info-accent);
+}
+
+[data-testid="feedback-banner"][data-tone="success"] .kd-feedback-icon,
+.kd-feedback[data-tone="success"] .kd-feedback-icon {
+  background-color: var(--kd-success-accent);
+}
+
+[data-testid="feedback-banner"][data-tone="warning"] .kd-feedback-icon,
+.kd-feedback[data-tone="warning"] .kd-feedback-icon {
+  background-color: var(--kd-warning-accent);
+}
+
+[data-testid="feedback-banner"][data-tone="error"] .kd-feedback-icon,
+.kd-feedback[data-tone="error"] .kd-feedback-icon {
+  background-color: var(--roc-red);
 }
 
 .kd-feedback-content {
@@ -667,7 +810,7 @@ svg [role="button"]:focus-visible {
   font-family: var(--kd-font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  background-color: rgba(255, 255, 255, 0.75);
+  background-color: rgba(255, 255, 255, 0.88);
   border: 1px solid currentColor;
   overflow-wrap: anywhere;
 }
@@ -708,13 +851,20 @@ svg [role="button"]:focus-visible {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--roc-muted);
+  transition: color 0.2s ease;
+}
+
+.kd-checklist-card[data-complete="true"] .kd-checklist-progress,
+.kd-checklist-card.is-complete .kd-checklist-progress {
+  color: var(--kd-success-text);
 }
 
 .kd-progress-track {
-  height: 6px;
+  height: 7px;
   width: 100%;
   border-radius: 9999px;
-  background-color: #E5E7EB;
+  background-color: #E2E8F0;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
   overflow: hidden;
   margin-bottom: 10px;
 }
@@ -724,10 +874,21 @@ svg [role="button"]:focus-visible {
   width: 0%;
   border-radius: 9999px;
   background-color: var(--roc-red);
-  transition: width 0.25s ease;
+  background-image: linear-gradient(90deg, var(--roc-red), #F43F5E);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
 }
 
-[data-testid="progress-checklist"] {
+.kd-progress-fill[data-complete="true"],
+.kd-progress-fill.is-complete,
+.kd-progress-fill[style*="width: 100%"],
+.kd-checklist-card[data-complete="true"] .kd-progress-fill,
+.kd-checklist-card.is-complete .kd-progress-fill {
+  background-color: var(--kd-success-accent);
+  background-image: linear-gradient(90deg, #059669, #10B981);
+}
+
+[data-testid="progress-checklist"],
+.kd-checklist {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -736,7 +897,8 @@ svg [role="button"]:focus-visible {
   gap: 6px;
 }
 
-[data-testid="checklist-item"] {
+[data-testid="checklist-item"],
+.kd-check-item {
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -749,6 +911,18 @@ svg [role="button"]:focus-visible {
   font-size: 0.84rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+[data-testid="checklist-item"][data-active="true"],
+[data-testid="checklist-item"].kd-step-active,
+[data-testid="checklist-item"][data-done="false"]:not([data-active]):first-child {
+  background-color: var(--roc-surface);
+  border-color: var(--roc-red-border);
+  border-left: 3px solid var(--roc-red);
+  color: var(--roc-dark);
+  font-weight: 600;
+  box-shadow: var(--kd-shadow-xs);
 }
 
 [data-testid="checklist-item"][data-done="true"] {
@@ -766,18 +940,52 @@ svg [role="button"]:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   border: 1.5px solid #94A3B8;
   background-color: var(--roc-surface);
   color: transparent;
   margin-top: 1px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kd-check-icon svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+[data-testid="checklist-item"][data-active="true"] .kd-check-icon,
+[data-testid="checklist-item"].kd-step-active .kd-check-icon,
+[data-testid="checklist-item"][data-done="false"]:not([data-active]):first-child .kd-check-icon {
+  border-color: var(--roc-red);
+  background-color: var(--roc-red-soft);
+}
+
+[data-testid="checklist-item"][data-active="true"] .kd-check-icon::after,
+[data-testid="checklist-item"].kd-step-active .kd-check-icon::after,
+[data-testid="checklist-item"][data-done="false"]:not([data-active]):first-child .kd-check-icon::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--roc-red);
+  animation: kd-active-dot 1.8s ease-in-out infinite;
 }
 
 [data-testid="checklist-item"][data-done="true"] .kd-check-icon {
   background-color: #059669;
   border-color: #059669;
   color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(5, 150, 105, 0.28);
+}
+
+[data-testid="checklist-item"][data-done="true"] .kd-check-icon::after {
+  content: none;
 }
 
 .kd-check-text {
@@ -924,7 +1132,9 @@ svg [role="button"]:focus-visible {
   align-items: center;
   justify-content: center;
   padding: 12px;
-  background-color: rgba(27, 25, 24, 0.58);
+  background-color: rgba(27, 25, 24, 0.56);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
 }
 
 @media (min-width: 640px) {
@@ -934,7 +1144,8 @@ svg [role="button"]:focus-visible {
   }
 }
 
-.kd-modal-panel {
+.kd-modal-panel,
+.kd-modal {
   width: 100%;
   max-width: 760px;
   max-height: calc(100vh - 28px);
@@ -943,9 +1154,37 @@ svg [role="button"]:focus-visible {
   background-color: var(--roc-surface);
   color: var(--roc-dark);
   border-radius: var(--kd-radius-lg);
-  border: 1px solid var(--roc-border);
-  box-shadow: var(--kd-shadow-md);
+  border: 1px solid var(--kd-metal-edge);
+  box-shadow: var(--kd-shadow-md), 0 0 0 1px rgba(15, 23, 42, 0.06);
   overflow: hidden;
+}
+
+@keyframes kd-backdrop-in {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+@keyframes kd-modal-in {
+  from {
+    opacity: 0.15;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kd-modal-backdrop,
+  [data-testid="glossary-modal"] {
+    animation: kd-backdrop-in 0.14s ease-out;
+  }
+
+  .kd-modal-panel,
+  .kd-modal {
+    animation: kd-modal-in 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 .kd-modal-header {
@@ -1066,15 +1305,18 @@ svg [role="button"]:focus-visible {
   color: var(--roc-muted);
 }
 
-.kd-glossary-card {
+.kd-glossary-card,
+.kd-norm-card {
   padding: 12px 14px;
   border-radius: var(--kd-radius-sm);
   border: 1px solid var(--roc-border);
   border-left: 4px solid var(--roc-border-strong);
   background-color: var(--roc-surface);
+  box-shadow: var(--kd-shadow-xs);
 }
 
-.kd-glossary-card.is-relevant {
+.kd-glossary-card.is-relevant,
+.kd-norm-card.is-relevant {
   border-left-color: var(--roc-red);
   background-color: #FFFDFD;
 }
@@ -1084,7 +1326,7 @@ svg [role="button"]:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .kd-glossary-norm {
@@ -1092,6 +1334,7 @@ svg [role="button"]:focus-visible {
   padding: 1px 7px;
   border-radius: 6px;
   background-color: #F3F4F6;
+  border: 1px solid var(--roc-border);
   color: var(--roc-dark);
   font-family: var(--kd-font-mono);
   font-size: 0.74rem;
@@ -1100,12 +1343,80 @@ svg [role="button"]:focus-visible {
 
 .kd-glossary-cat {
   display: inline-block;
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: 9999px;
   background-color: var(--roc-red-soft);
+  border: 1px solid var(--roc-red-border);
   color: var(--roc-red-dark);
   font-size: 0.72rem;
   font-weight: 600;
+}
+
+/* Normalized category color accents (6 KD Mechatronica domains) */
+.kd-glossary-card[data-category="veiligheid"],
+.kd-norm-card[data-category="veiligheid"] {
+  border-left-color: var(--roc-red);
+}
+.kd-glossary-card[data-category="veiligheid"] .kd-glossary-cat,
+.kd-norm-card[data-category="veiligheid"] .kd-glossary-cat {
+  background-color: #FEF2F4;
+  border-color: #FACCD3;
+  color: #B91C1C;
+}
+
+.kd-glossary-card[data-category="pneumatiek"],
+.kd-norm-card[data-category="pneumatiek"] {
+  border-left-color: #0284C7;
+}
+.kd-glossary-card[data-category="pneumatiek"] .kd-glossary-cat,
+.kd-norm-card[data-category="pneumatiek"] .kd-glossary-cat {
+  background-color: #E0F2FE;
+  border-color: #BAE6FD;
+  color: #0369A1;
+}
+
+.kd-glossary-card[data-category="elektrotechniek"],
+.kd-norm-card[data-category="elektrotechniek"] {
+  border-left-color: #4F46E5;
+}
+.kd-glossary-card[data-category="elektrotechniek"] .kd-glossary-cat,
+.kd-norm-card[data-category="elektrotechniek"] .kd-glossary-cat {
+  background-color: #EEF2FF;
+  border-color: #C7D2FE;
+  color: #3730A3;
+}
+
+.kd-glossary-card[data-category="aandrijftechniek"],
+.kd-norm-card[data-category="aandrijftechniek"] {
+  border-left-color: #0D9488;
+}
+.kd-glossary-card[data-category="aandrijftechniek"] .kd-glossary-cat,
+.kd-norm-card[data-category="aandrijftechniek"] .kd-glossary-cat {
+  background-color: #CCFBF1;
+  border-color: #99F6E4;
+  color: #115E59;
+}
+
+.kd-glossary-card[data-category="storingzoeken"],
+.kd-norm-card[data-category="storingzoeken"] {
+  border-left-color: #D97706;
+}
+.kd-glossary-card[data-category="storingzoeken"] .kd-glossary-cat,
+.kd-norm-card[data-category="storingzoeken"] .kd-glossary-cat {
+  background-color: #FEF3C7;
+  border-color: #FDE68A;
+  color: #92400E;
+}
+
+.kd-glossary-card[data-category="wet-milieuregelgeving"],
+.kd-norm-card[data-category="wet-milieuregelgeving"] {
+  border-left-color: #059669;
+}
+.kd-glossary-card[data-category="wet-milieuregelgeving"] .kd-glossary-cat,
+.kd-norm-card[data-category="wet-milieuregelgeving"] .kd-glossary-cat {
+  background-color: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #065F46;
 }
 
 .kd-glossary-title {
@@ -1206,7 +1517,8 @@ html.embed-mode .kd-workplace-card {
   padding: 8px 10px;
 }
 
-html.embed-mode [data-testid="feedback-banner"] {
+html.embed-mode [data-testid="feedback-banner"],
+html.embed-mode .kd-feedback {
   padding: 8px 12px;
 }
 
@@ -1245,14 +1557,148 @@ html.embed-mode [data-testid="feedback-banner"] {
   animation: kd-check-pop 0.28s ease-out;
 }
 
+/* ==========================================================================
+   Industrial SVG Micro-Animations & Interactive Hotspot Utilities (Pure CSS)
+   ========================================================================== */
+@keyframes kd-active-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes kd-belt-scroll {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes kd-flow-dash {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes kd-beacon-pulse {
+  0%, 100% {
+    opacity: 1;
+    stroke-opacity: 0.95;
+    stroke-width: 2px;
+  }
+  50% {
+    opacity: 0.55;
+    stroke-opacity: 0.4;
+    stroke-width: 3.5px;
+  }
+}
+
+@keyframes kd-led-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.62; }
+}
+
+@keyframes kd-spin-360 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kd-air-bleed {
+  0% {
+    opacity: 0.85;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 0.35;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes kd-heat-shimmer {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(-4px);
+  }
+}
+
+.kd-anim-belt {
+  animation: kd-belt-scroll var(--kd-belt-duration, 0.9s) linear infinite;
+}
+
+.kd-anim-flow {
+  animation: kd-flow-dash var(--kd-flow-duration, 1.1s) linear infinite;
+}
+
+/* Strictly opacity & stroke ONLY (zero transform scale) to protect SVG text bounds & hitboxes */
+.kd-anim-beacon {
+  animation: kd-beacon-pulse 1.6s ease-in-out infinite;
+}
+
+/* Opacity-only pulse so SVG presentation filter glow effects are never overridden */
+.kd-anim-led-pulse {
+  animation: kd-led-breathe 2s ease-in-out infinite;
+}
+
+/* Apply only to symmetrical graphic shapes without <text> children */
+.kd-anim-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kd-spin-360 var(--kd-spin-duration, 2.4s) linear infinite;
+}
+
+.kd-anim-bleed {
+  pointer-events: none;
+  animation: kd-air-bleed 1.2s ease-out infinite;
+}
+
+.kd-anim-shimmer {
+  pointer-events: none;
+  animation: kd-heat-shimmer 1.8s ease-in-out infinite;
+}
+
+/* Interactive SVG Hotspot — highlights .kd-hs-ring without shifting getBBox() or hit probes */
+.kd-svg-hotspot {
+  cursor: pointer;
+}
+
+.kd-svg-hotspot .kd-hs-ring {
+  transition: stroke 0.15s ease, stroke-width 0.15s ease, stroke-opacity 0.15s ease;
+}
+
+.kd-svg-hotspot:hover .kd-hs-ring,
+.kd-svg-hotspot:focus-visible .kd-hs-ring {
+  stroke: var(--roc-red);
+  stroke-width: 2.8;
+  stroke-opacity: 1;
+}
+
+.kd-svg-hotspot:focus-visible {
+  outline: 3px solid var(--roc-red);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kd-anim-shake,
   .kd-anim-pulse-ok,
   .kd-anim-check-pop,
+  .kd-anim-belt,
+  .kd-anim-flow,
+  .kd-anim-beacon,
+  .kd-anim-led-pulse,
+  .kd-anim-spin,
+  .kd-anim-bleed,
+  .kd-anim-shimmer,
+  .kd-modal-backdrop,
+  .kd-modal-panel,
+  .kd-modal,
   *,
   *::before,
   *::after {
     animation: none !important;
+    animation-play-state: paused !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
@@ -1261,6 +1707,11 @@ html.embed-mode [data-testid="feedback-banner"] {
 /* ==========================================================================
    Certificate & A4 Portrait Print Support
    ========================================================================== */
+[data-testid="certificate-view"] {
+  background-color: var(--roc-surface);
+  background-image: none;
+}
+
 [data-testid="cert-logo"] {
   display: block;
   height: 68px;
@@ -1268,6 +1719,7 @@ html.embed-mode [data-testid="feedback-banner"] {
   aspect-ratio: 1 / 1;
   object-fit: contain;
   border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(27, 25, 24, 0.14);
   border: 0;
 }
 
@@ -1327,12 +1779,27 @@ html.embed-mode [data-testid="feedback-banner"] {
   .no-print,
   [data-testid="app-header"],
   [data-testid="app-footer"],
-  [data-testid="glossary-modal"] {
+  [data-testid="glossary-modal"],
+  .kd-modal-backdrop {
     display: none !important;
+  }
+
+  .kd-anim-belt,
+  .kd-anim-flow,
+  .kd-anim-beacon,
+  .kd-anim-led-pulse,
+  .kd-anim-spin,
+  .kd-anim-bleed,
+  .kd-anim-shimmer {
+    animation: none !important;
   }
 
   .print-only {
     display: block !important;
+  }
+
+  [data-testid="cert-logo"] {
+    box-shadow: none !important;
   }
 
   [data-testid="completion-banner"] {
@@ -1353,6 +1820,7 @@ html.embed-mode [data-testid="feedback-banner"] {
     border-radius: 6px !important;
     box-shadow: none !important;
     background: #FFFFFF !important;
+    background-image: none !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
@@ -2527,8 +2995,9 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
     return node;
   }
 
-  function makeIcon(paths, size) {
+  function makeIcon(paths, size, strokeWidth) {
     var sz = size || 18;
+    var sw = strokeWidth || 2;
     var ns = getSvgNs();
     var svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('width', String(sz));
@@ -2536,7 +3005,7 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('fill', 'none');
     svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-width', String(sw));
     svg.setAttribute('stroke-linecap', 'round');
     svg.setAttribute('stroke-linejoin', 'round');
     svg.setAttribute('aria-hidden', 'true');
@@ -2579,27 +3048,31 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
 
   function iconTone(tone) {
     if (tone === 'success') {
-      return makeIcon(['M20 6L9 17l-5-5'], 18);
+      return makeIcon(['M20 6L9 17l-5-5'], 16, 2.2);
     }
     if (tone === 'error') {
       return makeIcon([
         'M12 9v4',
         'M12 17h.01',
         'M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'
-      ], 18);
+      ], 16, 2.2);
     }
     if (tone === 'warning') {
       return makeIcon([
         'M12 9v4',
         'M12 17h.01',
         'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z'
-      ], 18);
+      ], 16, 2.2);
     }
     return makeIcon([
       'M12 16v-4',
       'M12 8h.01',
       'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z'
-    ], 18);
+    ], 16, 2.2);
+  }
+
+  function iconCheck() {
+    return makeIcon(['M20 6L9 17l-5-5'], 13, 3);
   }
 
   function resolveLogoUri(explicitUri) {
@@ -2658,6 +3131,277 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
   }
 
   /* ------------------------------------------------------------------------
+     4b. Shared Prefixed Industrial SVG <defs> Library (39 Canonical Keys)
+         Zero external URIs; every emitted element id is strictly prefix + '-' + key.
+     ------------------------------------------------------------------------ */
+  var INDUSTRIAL_DEF_PREFIX_RE = /^[A-Za-z](?:[A-Za-z0-9_-]*[A-Za-z0-9])?$/;
+
+  var INDUSTRIAL_DEF_KEYS = Object.freeze([
+    'wall-shop',
+    'floor-shop',
+    'cabinet',
+    'anthracite',
+    'steel-v',
+    'steel-h',
+    'chrome-rod',
+    'motor-blue',
+    'brass',
+    'bronze',
+    'roc-red',
+    'safety-yellow',
+    'pneumatic-blue',
+    'oled-screen',
+    'conveyor-belt',
+    'cardboard',
+    'glass-sheen',
+    'ceramic',
+    'led-green',
+    'led-amber',
+    'led-red',
+    'led-off',
+    'estop-cap',
+    'oil-sheen',
+    'gauge-face',
+    'heat-tint',
+    'hazard-stripe',
+    'pe-stripe',
+    'grid-blueprint',
+    't-slot',
+    'shadow-sm',
+    'shadow-md',
+    'glow-green',
+    'glow-amber',
+    'glow-red',
+    'glow-cyan',
+    'arrow-blue',
+    'arrow-dark',
+    'arrow-red'
+  ]);
+
+  function svgStops(stops) {
+    var out = '';
+    for (var i = 0; i < stops.length; i++) {
+      var st = stops[i];
+      out += '<stop offset="' + st[0] + '" stop-color="' + st[1] + '"';
+      if (st.length > 2 && st[2] !== null && typeof st[2] !== 'undefined') {
+        out += ' stop-opacity="' + st[2] + '"';
+      }
+      out += '/>';
+    }
+    return out;
+  }
+
+  function svgLinGrad(id, x1, y1, x2, y2, stops) {
+    return (
+      '<linearGradient id="' + id + '" x1="' + x1 + '" y1="' + y1 +
+      '" x2="' + x2 + '" y2="' + y2 + '">' + svgStops(stops) + '</linearGradient>'
+    );
+  }
+
+  function svgRadGrad(id, cx, cy, r, stops) {
+    return (
+      '<radialGradient id="' + id + '" cx="' + cx + '" cy="' + cy +
+      '" r="' + r + '">' + svgStops(stops) + '</radialGradient>'
+    );
+  }
+
+  function svgDropShadow(id, dy, stdDev, opacity) {
+    return (
+      '<filter id="' + id + '" x="-20%" y="-20%" width="140%" height="140%">' +
+      '<feDropShadow dx="0" dy="' + dy + '" stdDeviation="' + stdDev +
+      '" flood-color="#0F172A" flood-opacity="' + opacity + '"/>' +
+      '</filter>'
+    );
+  }
+
+  function svgGlowFilter(id, color, opacity, stdDev) {
+    return (
+      '<filter id="' + id + '" x="-20%" y="-20%" width="140%" height="140%">' +
+      '<feGaussianBlur in="SourceAlpha" stdDeviation="' + stdDev + '" result="b"/>' +
+      '<feFlood flood-color="' + color + '" flood-opacity="' + opacity + '" result="c"/>' +
+      '<feComposite in="c" in2="b" operator="in" result="g"/>' +
+      '<feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+      '</filter>'
+    );
+  }
+
+  function svgArrowMarker(id, fill) {
+    return (
+      '<marker id="' + id + '" viewBox="0 0 9 9" refX="7.5" refY="4.5" ' +
+      'markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">' +
+      '<path d="M1,1 L8,4.5 L1,8 Z" fill="' + fill + '"/>' +
+      '</marker>'
+    );
+  }
+
+  var INDUSTRIAL_DEF_BUILDERS = Object.create(null);
+  /* 18 Linear Gradients */
+  INDUSTRIAL_DEF_BUILDERS['wall-shop'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#F8FAFC'], ['65%', '#F1F5F9'], ['100%', '#E2E8F0']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['floor-shop'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#E2E8F0'], ['55%', '#CBD5E1'], ['100%', '#B8C4D4']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['cabinet'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#F8FAFC'], ['35%', '#EEF2F6'], ['82%', '#E2E8F0'], ['100%', '#CBD5E1']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['anthracite'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#3A3735'], ['40%', '#262423'], ['82%', '#1B1918'], ['100%', '#111010']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['steel-v'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#E2E8F0'], ['22%', '#F8FAFC'], ['52%', '#CBD5E1'], ['84%', '#94A3B8'], ['100%', '#B8C4D4']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['steel-h'] = function (id) {
+    return svgLinGrad(id, 0, 0, 1, 0, [['0%', '#CBD5E1'], ['25%', '#F8FAFC'], ['55%', '#E2E8F0'], ['85%', '#94A3B8'], ['100%', '#CBD5E1']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['chrome-rod'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#94A3B8'], ['26%', '#FFFFFF'], ['48%', '#E2E8F0'], ['76%', '#64748B'], ['100%', '#CBD5E1']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['motor-blue'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#60A5FA'], ['24%', '#2563EB'], ['62%', '#1D4ED8'], ['100%', '#1E3A8A']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['brass'] = function (id) {
+    return svgLinGrad(id, 0, 0, 1, 1, [['0%', '#FEF08A'], ['32%', '#EAB308'], ['68%', '#CA8A04'], ['100%', '#854D0E']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['bronze'] = function (id) {
+    return svgLinGrad(id, 0, 0, 1, 0, [['0%', '#FDE68A'], ['30%', '#D97706'], ['68%', '#B45309'], ['100%', '#78350F']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['roc-red'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#F43F5E'], ['42%', '#ED1A3B'], ['85%', '#C8102E'], ['100%', '#9F1239']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['safety-yellow'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#FEF08A'], ['42%', '#FACC15'], ['85%', '#EAB308'], ['100%', '#CA8A04']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['pneumatic-blue'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#7DD3FC'], ['35%', '#0EA5E9'], ['75%', '#0284C7'], ['100%', '#0369A1']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['oled-screen'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#1E293B'], ['35%', '#0F172A'], ['100%', '#020617']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['conveyor-belt'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#475569'], ['25%', '#334155'], ['75%', '#1E293B'], ['100%', '#0F172A']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['cardboard'] = function (id) {
+    return svgLinGrad(id, 0, 0, 1, 1, [['0%', '#E6B887'], ['45%', '#D49B63'], ['85%', '#B87D44'], ['100%', '#9A6330']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['glass-sheen'] = function (id) {
+    return svgLinGrad(id, 0, 0, 1, 1, [['0%', '#FFFFFF', '0.72'], ['40%', '#E0F2FE', '0.32'], ['75%', '#BAE6FD', '0.18'], ['100%', '#FFFFFF', '0.45']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['ceramic'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#FFFDF7'], ['48%', '#F5EFE0'], ['86%', '#E7DEC8'], ['100%', '#D6C9AD']]);
+  };
+
+  /* 8 Radial Gradients */
+  INDUSTRIAL_DEF_BUILDERS['led-green'] = function (id) {
+    return svgRadGrad(id, '38%', '35%', '65%', [['0%', '#DCFCE7'], ['35%', '#4ADE80'], ['72%', '#16A34A'], ['100%', '#14532D']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['led-amber'] = function (id) {
+    return svgRadGrad(id, '38%', '35%', '65%', [['0%', '#FEF9C3'], ['35%', '#FBBF24'], ['74%', '#D97706'], ['100%', '#78350F']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['led-red'] = function (id) {
+    return svgRadGrad(id, '38%', '35%', '65%', [['0%', '#FEE2E2'], ['34%', '#F87171'], ['72%', '#DC2626'], ['100%', '#7F1D1D']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['led-off'] = function (id) {
+    return svgRadGrad(id, '38%', '35%', '65%', [['0%', '#64748B'], ['45%', '#475569'], ['100%', '#1E293B']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['estop-cap'] = function (id) {
+    return svgRadGrad(id, '35%', '30%', '70%', [['0%', '#FCA5A5'], ['26%', '#EF4444'], ['66%', '#DC2626'], ['100%', '#991B1B']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['oil-sheen'] = function (id) {
+    return svgRadGrad(id, '42%', '40%', '62%', [['0%', '#FDE68A', '0.88'], ['34%', '#D97706', '0.8'], ['68%', '#78350F', '0.78'], ['100%', '#312E81', '0.62']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['gauge-face'] = function (id) {
+    return svgRadGrad(id, '48%', '42%', '58%', [['0%', '#FFFFFF'], ['68%', '#F8FAFC'], ['92%', '#E2E8F0'], ['100%', '#CBD5E1']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['heat-tint'] = function (id) {
+    return svgRadGrad(id, '50%', '50%', '55%', [['0%', '#F59E0B', '0.65'], ['45%', '#A855F7', '0.55'], ['78%', '#2563EB', '0.45'], ['100%', '#1E3A8A', '0']]);
+  };
+
+  /* 4 Patterns */
+  INDUSTRIAL_DEF_BUILDERS['hazard-stripe'] = function (id) {
+    return (
+      '<pattern id="' + id + '" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<rect width="14" height="14" fill="#FACC15"/>' +
+      '<rect width="7" height="14" fill="#1B1918"/>' +
+      '</pattern>'
+    );
+  };
+  INDUSTRIAL_DEF_BUILDERS['pe-stripe'] = function (id) {
+    return (
+      '<pattern id="' + id + '" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<rect width="10" height="10" fill="#FACC15"/>' +
+      '<rect width="5" height="10" fill="#16A34A"/>' +
+      '</pattern>'
+    );
+  };
+  INDUSTRIAL_DEF_BUILDERS['grid-blueprint'] = function (id) {
+    return (
+      '<pattern id="' + id + '" width="20" height="20" patternUnits="userSpaceOnUse">' +
+      '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="#94A3B8" stroke-width="0.6" stroke-opacity="0.22"/>' +
+      '</pattern>'
+    );
+  };
+  INDUSTRIAL_DEF_BUILDERS['t-slot'] = function (id) {
+    return (
+      '<pattern id="' + id + '" width="24" height="28" patternUnits="userSpaceOnUse">' +
+      '<rect width="24" height="28" fill="#E2E8F0"/>' +
+      '<rect y="0" width="24" height="2" fill="#F8FAFC" fill-opacity="0.7"/>' +
+      '<rect y="11" width="24" height="6" fill="#94A3B8"/>' +
+      '<rect y="12.5" width="24" height="3" fill="#475569"/>' +
+      '<rect y="17" width="24" height="1.5" fill="#F8FAFC" fill-opacity="0.8"/>' +
+      '</pattern>'
+    );
+  };
+
+  /* 6 Filters (all strictly x="-20%" y="-20%" width="140%" height="140%") */
+  INDUSTRIAL_DEF_BUILDERS['shadow-sm'] = function (id) { return svgDropShadow(id, '1.5', '1.8', '0.16'); };
+  INDUSTRIAL_DEF_BUILDERS['shadow-md'] = function (id) { return svgDropShadow(id, '4', '3.5', '0.22'); };
+  INDUSTRIAL_DEF_BUILDERS['glow-green'] = function (id) { return svgGlowFilter(id, '#22C55E', '0.72', '2.4'); };
+  INDUSTRIAL_DEF_BUILDERS['glow-amber'] = function (id) { return svgGlowFilter(id, '#F59E0B', '0.72', '2.4'); };
+  INDUSTRIAL_DEF_BUILDERS['glow-red'] = function (id) { return svgGlowFilter(id, '#EF4444', '0.75', '2.5'); };
+  INDUSTRIAL_DEF_BUILDERS['glow-cyan'] = function (id) { return svgGlowFilter(id, '#38BDF8', '0.75', '2.4'); };
+
+  /* 3 Markers */
+  INDUSTRIAL_DEF_BUILDERS['arrow-blue'] = function (id) { return svgArrowMarker(id, '#0284C7'); };
+  INDUSTRIAL_DEF_BUILDERS['arrow-dark'] = function (id) { return svgArrowMarker(id, '#1B1918'); };
+  INDUSTRIAL_DEF_BUILDERS['arrow-red'] = function (id) { return svgArrowMarker(id, '#ED1A3B'); };
+
+  function buildIndustrialDefs(prefix, keys) {
+    if (typeof prefix !== 'string' || !INDUSTRIAL_DEF_PREFIX_RE.test(prefix)) {
+      throw new TypeError(
+        'KDShell.buildIndustrialDefs: prefix must be a non-empty alphanumeric/hyphen identifier starting with a letter.'
+      );
+    }
+
+    var requested;
+    if (typeof keys === 'undefined' || keys === null) {
+      requested = INDUSTRIAL_DEF_KEYS;
+    } else if (Array.isArray(keys)) {
+      requested = keys;
+    } else if (typeof keys === 'string') {
+      requested = [keys];
+    } else {
+      return '';
+    }
+
+    var parts = [];
+    var seen = Object.create(null);
+    for (var i = 0; i < requested.length; i++) {
+      var key = requested[i];
+      if (typeof key !== 'string' || seen[key]) {
+        continue;
+      }
+      var builder = INDUSTRIAL_DEF_BUILDERS[key];
+      if (typeof builder !== 'function') {
+        continue;
+      }
+      seen[key] = true;
+      parts.push(builder(prefix + '-' + key));
+    }
+    return parts.join('');
+  }
+
+  /* ------------------------------------------------------------------------
      5. Tap-Accessible Glossary Modal (Singleton, Focus Trap, Escape & Backdrop)
      ------------------------------------------------------------------------ */
   var glossaryState = {
@@ -2712,6 +3456,17 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
     }
   }
 
+  function normalizeCategorySlug(category) {
+    if (typeof category !== 'string' || !category.trim()) {
+      return '';
+    }
+    return category
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
   function buildGlossaryCard(entry, isRelevant) {
     var pointsEl = null;
     if (Array.isArray(entry.keyPoints) && entry.keyPoints.length > 0) {
@@ -2731,11 +3486,14 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       codesEl = el('div', { className: 'kd-glossary-codes' }, codeNodes);
     }
 
+    var catSlug = normalizeCategorySlug(entry && entry.category);
+
     return el(
       'article',
       {
         className: 'kd-glossary-card' + (isRelevant ? ' is-relevant' : ''),
-        'data-glossary-id': entry.id
+        'data-glossary-id': entry.id,
+        'data-category': catSlug || null
       },
       [
         el('div', { className: 'kd-glossary-meta' }, [
@@ -3045,6 +3803,7 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       storage: storage,
       kdMeta: kdMeta,
       mode: mode,
+      buildIndustrialDefs: buildIndustrialDefs,
       openGlossary: function (topicIds) {
         var topics = typeof topicIds !== 'undefined' ? topicIds : defaultTopics;
         return openGlossary(topics, { sound: sound, kdCodes: activeKdCodes });
@@ -3378,10 +4137,18 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       className: 'kd-mistake-value',
       text: '0'
     });
-    var mistakePillEl = el('div', { className: 'kd-mistake-pill' }, [
-      el('span', { className: 'kd-mistake-label', text: 'Fouten:' }),
-      mistakeCountEl
-    ]);
+    var mistakePillEl = el(
+      'div',
+      {
+        className: 'kd-mistake-pill',
+        'data-has-mistakes': 'false'
+      },
+      [
+        el('span', { className: 'kd-mistake-dot', 'aria-hidden': 'true' }),
+        el('span', { className: 'kd-mistake-label', text: 'Fouten:' }),
+        mistakeCountEl
+      ]
+    );
 
     var statusBarEl = el('div', { className: 'kd-status-bar no-print' }, [
       feedbackBannerEl,
@@ -3405,19 +4172,29 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       className: 'kd-checklist-progress',
       text: '0 / 0'
     });
-    var progressFillEl = el('div', { className: 'kd-progress-fill' });
+    var progressFillEl = el('div', {
+      className: 'kd-progress-fill',
+      'data-complete': 'false'
+    });
     var checklistListEl = el('ol', {
       'data-testid': 'progress-checklist',
       className: 'kd-checklist'
     });
-    var checklistCardEl = el('div', { className: 'kd-card kd-checklist-card' }, [
-      el('div', { className: 'kd-checklist-header' }, [
-        el('h2', { className: 'kd-checklist-title', text: 'Voortgangschecklist' }),
-        progressTextEl
-      ]),
-      el('div', { className: 'kd-progress-track', 'aria-hidden': 'true' }, [progressFillEl]),
-      checklistListEl
-    ]);
+    var checklistCardEl = el(
+      'div',
+      {
+        className: 'kd-card kd-checklist-card',
+        'data-complete': 'false'
+      },
+      [
+        el('div', { className: 'kd-checklist-header' }, [
+          el('h2', { className: 'kd-checklist-title', text: 'Voortgangschecklist' }),
+          progressTextEl
+        ]),
+        el('div', { className: 'kd-progress-track', 'aria-hidden': 'true' }, [progressFillEl]),
+        checklistListEl
+      ]
+    );
 
     var sidebarExtraEl = el('div', { className: 'kd-sidebar-extra' });
     var sidebarColEl = el('aside', { className: 'kd-sidebar-col no-print' }, [
@@ -3463,27 +4240,37 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
 
       checklistListEl.textContent = '';
       var doneCount = 0;
+      var foundActive = false;
 
       for (var i = 0; i < stepsState.length; i++) {
         var step = stepsState[i];
         if (step.done) {
           doneCount++;
         }
+        var isActive = !step.done && !foundActive;
+        if (isActive) {
+          foundActive = true;
+        }
         var wasDone = Boolean(prevDoneById[step.id]);
         var justDone = step.done && !wasDone;
         prevDoneById[step.id] = step.done;
 
-        var iconEl = el('span', {
-          className: 'kd-check-icon' + (justDone ? ' kd-anim-check-pop' : ''),
-          'aria-hidden': 'true',
-          text: step.done ? '✓' : ''
-        });
+        var iconEl = el(
+          'span',
+          {
+            className: 'kd-check-icon' + (justDone ? ' kd-anim-check-pop' : ''),
+            'aria-hidden': 'true'
+          },
+          step.done ? [iconCheck()] : null
+        );
         var itemEl = el(
           'li',
           {
             'data-testid': 'checklist-item',
             'data-step-id': step.id,
-            'data-done': step.done ? 'true' : 'false'
+            'data-done': step.done ? 'true' : 'false',
+            'data-active': isActive ? 'true' : 'false',
+            className: isActive ? 'kd-step-active' : null
           },
           [iconEl, el('span', { className: 'kd-check-text', text: step.label })]
         );
@@ -3493,7 +4280,12 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       var total = stepsState.length;
       progressTextEl.textContent = doneCount + ' / ' + total;
       var pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+      var isComplete = total > 0 && doneCount === total;
       progressFillEl.style.width = pct + '%';
+      progressFillEl.setAttribute('data-complete', isComplete ? 'true' : 'false');
+      progressFillEl.classList.toggle('is-complete', isComplete);
+      checklistCardEl.setAttribute('data-complete', isComplete ? 'true' : 'false');
+      checklistCardEl.classList.toggle('is-complete', isComplete);
     }
 
     function setStepDone(stepId, done) {
@@ -3511,13 +4303,12 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
     function setMistakes(count) {
       var raw = Number(count);
       var n = Number.isFinite(raw) ? Math.max(0, Math.floor(raw)) : 0;
+      var hasMistakes = n > 0;
       mistakes = n;
       mistakeCountEl.textContent = String(n);
-      if (n > 0) {
-        mistakeCountEl.classList.add('is-nonzero');
-      } else {
-        mistakeCountEl.classList.remove('is-nonzero');
-      }
+      mistakeCountEl.classList.toggle('is-nonzero', hasMistakes);
+      mistakePillEl.classList.toggle('is-nonzero', hasMistakes);
+      mistakePillEl.setAttribute('data-has-mistakes', hasMistakes ? 'true' : 'false');
       return mistakes;
     }
 
@@ -3823,6 +4614,8 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
     openGlossary: openGlossary,
     closeGlossary: closeGlossary,
     injectExerciseCss: injectExerciseCss,
+    INDUSTRIAL_DEF_KEYS: INDUSTRIAL_DEF_KEYS,
+    buildIndustrialDefs: buildIndustrialDefs,
     bindActivate: bindActivate,
     bootLocked: bootLocked,
     _activeApp: null
@@ -3839,78 +4632,328 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
 
   var TOOLS = [
     { id: 'air', label: 'Perslucht (6 mm)', color: '#0284C7', desc: 'ISO 1219 slangen (1, 2, 4)' },
-    { id: 'silencer', label: 'Geluiddemper', color: '#64748B', desc: 'Plaats op poort 3 & 5' },
+    { id: 'silencer', label: 'Geluiddemper', color: '#B45309', desc: 'Plaats op poort 3 & 5' },
     { id: 'bn', label: '+24V Bruin (BN)', color: '#92400E', desc: 'Sensor voeding (+24V)' },
     { id: 'bu', label: '0V Blauw (BU)', color: '#2563EB', desc: '0V massa / retour' },
     { id: 'bk', label: 'Signaal Zwart (BK)', color: '#1B1918', desc: 'PNP signaal → I0.0' },
-    { id: 'ctrl24', label: 'Stuurstroom Q0.0', color: '#1D4ED8', desc: 'PLC uitgang → Y1 A1' },
+    { id: 'ctrl24', label: 'Stuurstroom Q0.0', color: '#1E3A8A', desc: 'PLC uitgang → Y1 A1' },
     { id: 'pe', label: 'Aarde Geel/Groen (PE)', color: '#16A34A', desc: 'Frame-aarding (PE)' },
     { id: 'erase', label: 'Verwijderen', color: '#ED1A3B', desc: 'Klik op klem om te wissen' }
   ];
 
+  /* Crisp 18x18 inline SVG tool icons (high-contrast backing tile, zero url(#), zero id, zero text) */
+  var TOOL_ICONS = {
+    air: [
+      '<svg class="ex2-tool-ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">',
+      '  <rect x="0.75" y="0.75" width="16.5" height="16.5" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>',
+      '  <path d="M 3.2 13 C 3.2 6, 14.8 12, 14.8 5" fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>',
+      '  <path d="M 3.2 13 C 3.2 6, 14.8 12, 14.8 5" fill="none" stroke="#BAE6FD" stroke-width="1" stroke-linecap="round"/>',
+      '  <circle cx="3.2" cy="13.2" r="1.7" fill="#0369A1"/>',
+      '  <circle cx="14.8" cy="4.8" r="1.7" fill="#0369A1"/>',
+      '</svg>'
+    ].join(''),
+    silencer: [
+      '<svg class="ex2-tool-ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">',
+      '  <rect x="0.75" y="0.75" width="16.5" height="16.5" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>',
+      '  <rect x="4.5" y="11" width="9" height="3.5" rx="0.8" fill="#D97706" stroke="#92400E" stroke-width="0.9"/>',
+      '  <path d="M 5.5 11 L 6.5 4.5 Q 9 3 11.5 4.5 L 12.5 11 Z" fill="#B45309" stroke="#78350F" stroke-width="0.8"/>',
+      '  <circle cx="7.7" cy="7.2" r="0.7" fill="#FEF3C7"/>',
+      '  <circle cx="10.3" cy="7.2" r="0.7" fill="#FEF3C7"/>',
+      '  <circle cx="9" cy="9.2" r="0.7" fill="#FEF3C7"/>',
+      '</svg>'
+    ].join(''),
+    bn: [
+      '<svg class="ex2-tool-ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">',
+      '  <rect x="0.75" y="0.75" width="16.5" height="16.5" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>',
+      '  <path d="M 5.5 3.5 V 8.5 M 3 6 H 8" fill="none" stroke="#92400E" stroke-width="1.8" stroke-linecap="round"/>',
+      '  <path d="M 3 13.2 L 9.5 13.2 L 14.5 8.2" fill="none" stroke="#92400E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+      '  <circle cx="14.6" cy="8.1" r="1.4" fill="#CBD5E1" stroke="#475569" stroke-width="0.7"/>',
+      '</svg>'
+    ].join(''),
+    bu: [
+      '<svg class="ex2-tool-ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">',
+      '  <rect x="0.75" y="0.75" width="16.5" height="16.5" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>',
+      '  <path d="M 3 6 H 8.5" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>',
+      '  <path d="M 3 13.2 L 9.5 13.2 L 14.5 8.2" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+      '  <circle cx="14.6" cy="8.1" r="1.4" fill="#CBD5E1" stroke="#475569" stroke-width="0.7"/>',
+      '</svg>'
+    ].join(''),
+    bk: [
+      '<svg class="ex2-tool-ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">',
+      '  <rect x="0.75" y="0.75" width="16.5" height="16.5" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>',
+      '  <path d="M 2.5 12.5 H 6 V 6 H 11.5 V 12.5 H 15.5" fill="none" stroke="#1B1918" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+      '</svg>'
+    ].join(''),
+    ctrl24: [
+      '<svg class="ex2-tool-ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">',
+      '  <rect x="0.75" y="0.75" width="16.5" height="16.5" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>',
+      '  <path d="M 2.4 12.5 H 8.2" fill="none" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>',
+      '  <path d="M 6 10 L 8.6 12.5 L 6 15" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+      '  <rect x="9.6" y="4" width="6" height="10" rx="1.2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>',
+      '  <path d="M 10.6 12.5 L 14.6 5.5" fill="none" stroke="#D97706" stroke-width="1.4" stroke-linecap="round"/>',
+      '</svg>'
+    ].join(''),
+    pe: [
+      '<svg class="ex2-tool-ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">',
+      '  <rect x="0.75" y="0.75" width="16.5" height="16.5" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>',
+      '  <rect x="2.6" y="3.5" width="3.4" height="11" rx="1" fill="#16A34A"/>',
+      '  <rect x="2.6" y="5.8" width="3.4" height="2.6" fill="#FACC15"/>',
+      '  <rect x="2.6" y="10.4" width="3.4" height="2.6" fill="#FACC15"/>',
+      '  <path d="M 11.5 4 V 9.5 M 8 9.5 H 15 M 9.3 12 H 13.7 M 10.6 14.3 H 12.4" fill="none" stroke="#15803D" stroke-width="1.6" stroke-linecap="round"/>',
+      '</svg>'
+    ].join(''),
+    erase: [
+      '<svg class="ex2-tool-ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">',
+      '  <rect x="0.75" y="0.75" width="16.5" height="16.5" rx="4" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>',
+      '  <path d="M 5 5 L 13 13 M 13 5 L 5 13" fill="none" stroke="#ED1A3B" stroke-width="2.4" stroke-linecap="round"/>',
+      '</svg>'
+    ].join('')
+  };
+
+  var ACTION_ICONS = {
+    workpiece: [
+      '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="flex-shrink:0;pointer-events:none;display:block">',
+      '  <rect x="1.5" y="3.5" width="13" height="9" rx="2" fill="#94A3B8" stroke="#334155" stroke-width="1.3"/>',
+      '  <line x1="4" y1="6.5" x2="12" y2="6.5" stroke="#F8FAFC" stroke-width="1.3" stroke-linecap="round"/>',
+      '  <line x1="4" y1="9.5" x2="9.5" y2="9.5" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round"/>',
+      '</svg>'
+    ].join(''),
+    test: [
+      '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="flex-shrink:0;pointer-events:none;display:block">',
+      '  <polygon points="4.5,2.8 13,8 4.5,13.2" fill="currentColor"/>',
+      '</svg>'
+    ].join('')
+  };
+
+  var EX2_SHARED_DEFS = [
+    't-slot',
+    'anthracite',
+    'cabinet',
+    'steel-v',
+    'steel-h',
+    'chrome-rod',
+    'brass',
+    'bronze',
+    'roc-red',
+    'safety-yellow',
+    'pneumatic-blue',
+    'glass-sheen',
+    'led-green',
+    'led-amber',
+    'led-off',
+    'gauge-face',
+    'pe-stripe',
+    'shadow-sm',
+    'glow-green',
+    'glow-amber',
+    'arrow-blue',
+    'arrow-dark'
+  ];
+
   var TERMINALS = {
-    'psu-24':   { x: 64,  y: 176, domain: 'elec', label: 'Voeding +24V DC', short: '+24V' },
-    'psu-0':    { x: 132, y: 176, domain: 'elec', label: 'Voeding 0V DC', short: '0V' },
-    'psu-pe':   { x: 200, y: 176, domain: 'pe',   label: 'Voeding PE aarde', short: 'PE' },
+    'psu-24':   { x: 64,  y: 182, lblY: 162, domain: 'elec', label: 'Voeding +24V DC', short: '+24V' },
+    'psu-0':    { x: 132, y: 182, lblY: 162, domain: 'elec', label: 'Voeding 0V DC', short: '0V' },
+    'psu-pe':   { x: 200, y: 182, lblY: 162, domain: 'pe',   label: 'Voeding PE aarde', short: 'PE' },
 
-    'plc-i00':  { x: 320, y: 176, domain: 'elec', label: 'PLC ingang I0.0', short: 'I0.0' },
-    'plc-m':    { x: 396, y: 176, domain: 'elec', label: 'PLC massa M (0V)', short: 'M (0V)' },
-    'plc-q00':  { x: 472, y: 176, domain: 'elec', label: 'PLC uitgang Q0.0', short: 'Q0.0' },
+    'plc-i00':  { x: 320, y: 182, lblY: 162, domain: 'elec', label: 'PLC ingang I0.0', short: 'I0.0' },
+    'plc-m':    { x: 396, y: 182, lblY: 162, domain: 'elec', label: 'PLC massa M (0V)', short: 'M (0V)' },
+    'plc-q00':  { x: 472, y: 182, lblY: 162, domain: 'elec', label: 'PLC uitgang Q0.0', short: 'Q0.0' },
 
-    'sen-bn':   { x: 632, y: 176, domain: 'elec', label: 'Sensor Bruin BN (+24V)', short: 'BN' },
-    'sen-bu':   { x: 706, y: 176, domain: 'elec', label: 'Sensor Blauw BU (0V)', short: 'BU' },
-    'sen-bk':   { x: 780, y: 176, domain: 'elec', label: 'Sensor Zwart BK (Signaal)', short: 'BK' },
+    'sen-bn':   { x: 632, y: 182, lblY: 162, domain: 'elec', label: 'Sensor Bruin BN (+24V)', short: 'BN' },
+    'sen-bu':   { x: 706, y: 182, lblY: 162, domain: 'elec', label: 'Sensor Blauw BU (0V)', short: 'BU' },
+    'sen-bk':   { x: 780, y: 182, lblY: 162, domain: 'elec', label: 'Sensor Zwart BK (Signaal)', short: 'BK' },
 
-    'p-src':    { x: 74,  y: 458, domain: 'air',  label: 'Persluchttoevoer P (6 bar)', short: 'P 6bar' },
+    'p-src':    { x: 71,  y: 463, lblY: 491, domain: 'air',  label: 'Persluchttoevoer P (6 bar)', short: 'P 6bar' },
 
-    'coil-y1-a':{ x: 190, y: 344, domain: 'elec', label: 'Magneetspoel Y1 A1 (+24V Q0.0)', short: 'Y1 A1' },
-    'coil-y1-b':{ x: 190, y: 458, domain: 'elec', label: 'Magneetspoel Y1 A2 (0V)', short: 'Y1 A2' },
+    'coil-y1-a':{ x: 190, y: 332, lblY: 315, domain: 'elec', label: 'Magneetspoel Y1 A1 (+24V Q0.0)', short: 'Y1 A1' },
+    'coil-y1-b':{ x: 190, y: 463, lblY: 491, domain: 'elec', label: 'Magneetspoel Y1 A2 (0V)', short: 'Y1 A2' },
 
-    'v-4':      { x: 324, y: 344, domain: 'air',  label: '5/2-ventiel Poort 4 (A uitschuif)', short: '4 (A)' },
-    'v-2':      { x: 432, y: 344, domain: 'air',  label: '5/2-ventiel Poort 2 (B intrek)', short: '2 (B)' },
-    'v-5':      { x: 294, y: 458, domain: 'air',  label: '5/2-ventiel Poort 5 (S ontluchting)', short: '5 (S)' },
-    'v-1':      { x: 378, y: 458, domain: 'air',  label: '5/2-ventiel Poort 1 (P toevoer)', short: '1 (P)' },
-    'v-3':      { x: 462, y: 458, domain: 'air',  label: '5/2-ventiel Poort 3 (R ontluchting)', short: '3 (R)' },
+    'v-4':      { x: 324, y: 332, lblY: 315, domain: 'air',  label: '5/2-ventiel Poort 4 (A uitschuif)', short: '4 (A)' },
+    'v-2':      { x: 432, y: 332, lblY: 315, domain: 'air',  label: '5/2-ventiel Poort 2 (B intrek)', short: '2 (B)' },
+    'v-5':      { x: 294, y: 463, lblY: 491, domain: 'air',  label: '5/2-ventiel Poort 5 (S ontluchting)', short: '5 (S)' },
+    'v-1':      { x: 378, y: 463, lblY: 491, domain: 'air',  label: '5/2-ventiel Poort 1 (P toevoer)', short: '1 (P)' },
+    'v-3':      { x: 462, y: 463, lblY: 491, domain: 'air',  label: '5/2-ventiel Poort 3 (R ontluchting)', short: '3 (R)' },
 
-    'cyl-a':    { x: 636, y: 344, domain: 'air',  label: 'Cilinder achterzijde uitschuif (poort 4)', short: 'A (Uit)' },
-    'cyl-b':    { x: 770, y: 344, domain: 'air',  label: 'Cilinder voorzijde intrek (poort 2)', short: 'B (In)' },
+    'cyl-a':    { x: 634, y: 332, lblY: 315, domain: 'air',  label: 'Cilinder achterzijde uitschuif (poort 4)', short: 'A (Uit)' },
+    'cyl-b':    { x: 742, y: 332, lblY: 315, domain: 'air',  label: 'Cilinder voorzijde intrek (poort 2)', short: 'B (In)' },
 
-    'frame-pe': { x: 876, y: 458, domain: 'pe',   label: 'Montageplaat Frame PE aarde', short: 'Frame PE' }
+    'frame-pe': { x: 874, y: 463, lblY: 491, domain: 'pe',   label: 'Montageplaat Frame PE aarde', short: 'Frame PE' }
   };
 
   var CSS = [
     '.ex2-root .ex2-toolbar { display: flex; flex-wrap: wrap; gap: 6px; }',
-    '.ex2-root .ex2-tool-btn { min-height: 44px; padding: 6px 11px; font-size: 0.8rem; background: #FFFFFF; color: #1B1918; border: 1.5px solid #CBD5E1; }',
+    '.ex2-root .ex2-tool-btn { min-height: 44px; padding: 6px 10px; font-size: 0.8rem; gap: 7px; background: #FFFFFF; color: #1B1918; border: 1.5px solid #CBD5E1; }',
     '.ex2-root .ex2-tool-btn[aria-pressed="true"] { background: #1B1918; color: #FFFFFF; border-color: #1B1918; box-shadow: 0 0 0 2px #ED1A3B; }',
-    '.ex2-root .ex2-swatch { width: 14px; height: 14px; border-radius: 9999px; flex-shrink: 0; border: 1.5px solid rgba(0,0,0,0.2); }',
-    '.ex2-root .ex2-swatch-pe { background: repeating-linear-gradient(45deg, #16A34A 0 5px, #FACC15 5px 10px); }',
+    '.ex2-root .ex2-tool-ico { width: 18px; height: 18px; flex-shrink: 0; pointer-events: none; display: block; }',
     '.ex2-root .ex2-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }',
     '.ex2-root .ex2-schema-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; font-size: 0.82rem; color: #373432; }',
     '.ex2-root .ex2-schema-box { padding: 8px 10px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; }',
     '.ex2-root .ex2-term { cursor: pointer; }',
-    '.ex2-root .ex2-term:hover .ex2-term-ring { stroke: #ED1A3B; stroke-width: 3; }',
-    '.ex2-root .ex2-term.is-selected .ex2-term-ring { stroke: #ED1A3B; stroke-width: 3.5; fill: #FEF2F4; }'
+    '.ex2-root .ex2-term .ex2-term-ring { transition: stroke 0.14s ease, stroke-width 0.14s ease; }',
+    '.ex2-root .ex2-term:hover .ex2-term-ring, .ex2-root .ex2-term:focus-visible .ex2-term-ring { stroke: #ED1A3B; stroke-width: 3; }',
+    '.ex2-root .ex2-term.is-selected .ex2-term-ring { stroke: #ED1A3B; stroke-width: 3.5; }',
+    '.ex2-root .ex2-piston { transform: translateX(0px); transition: transform 0.30s cubic-bezier(0.22, 1, 0.36, 1); }',
+    '.ex2-root .ex2-piston.is-extended { transform: translateX(84px); }',
+    '.ex2-root .ex2-workpiece { transform: translateX(0px); transition: transform 0.30s cubic-bezier(0.22, 1, 0.36, 1); }',
+    '.ex2-root .ex2-workpiece.is-present { transform: translateX(-78px); }',
+    '@keyframes ex2-field-pulse { 0%, 100% { opacity: 0.22; } 50% { opacity: 0.92; } }',
+    '.ex2-root .ex2-field-arcs .ex2-field-arc { opacity: 0.25; transition: stroke 0.18s ease, opacity 0.18s ease; }',
+    '.ex2-root .ex2-field-arcs.is-powered .ex2-arc-1 { animation: ex2-field-pulse 1.5s ease-in-out infinite 0s; }',
+    '.ex2-root .ex2-field-arcs.is-powered .ex2-arc-2 { animation: ex2-field-pulse 1.5s ease-in-out infinite 0.22s; }',
+    '.ex2-root .ex2-field-arcs.is-powered .ex2-arc-3 { animation: ex2-field-pulse 1.5s ease-in-out infinite 0.44s; }',
+    '.ex2-root .ex2-field-arcs.is-active .ex2-field-arc { stroke: #F59E0B; opacity: 0.95; }',
+    '.ex2-root .ex2-air-pulse { --kd-flow-duration: 0.95s; }',
+    '@media (prefers-reduced-motion: reduce) {',
+    '  .ex2-root .ex2-piston, .ex2-root .ex2-workpiece, .ex2-root .ex2-term .ex2-term-ring, .ex2-root .ex2-field-arcs .ex2-field-arc, .ex2-root .ex2-air-pulse {',
+    '    animation: none !important;',
+    '    animation-play-state: paused !important;',
+    '    transition: none !important;',
+    '  }',
+    '}'
   ].join('\n');
 
   function pairKey(a, b) {
     return a < b ? a + '|' + b : b + '|' + a;
   }
 
-  function buildSvg() {
+  /* Canonical source -> sink waypoint table (duct lanes y=226..244, zero label collisions) */
+  var ROUTE_TABLE = {};
+  ROUTE_TABLE[pairKey('psu-24', 'sen-bn')] = [[64, 182], [64, 226], [632, 226], [632, 182]];
+  ROUTE_TABLE[pairKey('sen-bk', 'plc-i00')] = [[780, 182], [780, 230], [320, 230], [320, 182]];
+  ROUTE_TABLE[pairKey('psu-0', 'sen-bu')] = [[132, 182], [132, 234], [706, 234], [706, 182]];
+  ROUTE_TABLE[pairKey('psu-0', 'plc-m')] = [[132, 182], [132, 237], [396, 237], [396, 182]];
+  ROUTE_TABLE[pairKey('psu-0', 'coil-y1-b')] = [[132, 182], [132, 238], [137, 238], [137, 463], [190, 463]];
+  ROUTE_TABLE[pairKey('plc-q00', 'coil-y1-a')] = [[472, 182], [472, 240], [154, 240], [154, 332], [190, 332]];
+  ROUTE_TABLE[pairKey('psu-pe', 'frame-pe')] = [[200, 182], [200, 244], [944, 244], [944, 463], [874, 463]];
+  ROUTE_TABLE[pairKey('p-src', 'v-1')] = [[71, 463], [125, 463], [125, 516], [336, 516], [336, 463], [378, 463]];
+  ROUTE_TABLE[pairKey('v-4', 'cyl-a')] = [[324, 332], [324, 358], [546, 358], [546, 332], [634, 332]];
+  ROUTE_TABLE[pairKey('v-2', 'cyl-b')] = [[432, 332], [560, 332], [560, 263], [916, 263], [916, 332], [742, 332]];
+  /* Swapped port fault routes (T2-2.3 demonstration) */
+  ROUTE_TABLE[pairKey('v-4', 'cyl-b')] = [[324, 332], [324, 358], [560, 358], [560, 263], [916, 263], [916, 332], [742, 332]];
+  ROUTE_TABLE[pairKey('v-2', 'cyl-a')] = [[432, 332], [634, 332]];
+
+  function roundedPath(pts, radius) {
+    var r = typeof radius === 'number' ? radius : 8;
+    if (!pts || pts.length < 2) return '';
+    var d = 'M ' + pts[0][0] + ' ' + pts[0][1];
+    if (pts.length === 2) {
+      return d + ' L ' + pts[1][0] + ' ' + pts[1][1];
+    }
+    for (var i = 1; i < pts.length - 1; i++) {
+      var prev = pts[i - 1];
+      var curr = pts[i];
+      var next = pts[i + 1];
+      var dx1 = curr[0] - prev[0];
+      var dy1 = curr[1] - prev[1];
+      var len1 = Math.sqrt(dx1 * dx1 + dy1 * dy1);
+      var dx2 = next[0] - curr[0];
+      var dy2 = next[1] - curr[1];
+      var len2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
+      if (len1 < 0.01 || len2 < 0.01) {
+        d += ' L ' + curr[0] + ' ' + curr[1];
+        continue;
+      }
+      var cr = Math.min(r, len1 * 0.45, len2 * 0.45);
+      var sx = curr[0] - (dx1 / len1) * cr;
+      var sy = curr[1] - (dy1 / len1) * cr;
+      var ex = curr[0] + (dx2 / len2) * cr;
+      var ey = curr[1] + (dy2 / len2) * cr;
+      d += ' L ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Q ' + curr[0] + ' ' + curr[1] + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1);
+    }
+    var last = pts[pts.length - 1];
+    d += ' L ' + last[0] + ' ' + last[1];
+    return d;
+  }
+
+  function buildSilencerMarkup(cx, dataName) {
+    return [
+      '  <g data-ex2="' + dataName + '" style="display:none;pointer-events:none" aria-hidden="true">',
+      '    <rect x="' + (cx - 9) + '" y="426" width="18" height="6" rx="1" fill="url(#ex2-brass)" stroke="#854D0E" stroke-width="1" />',
+      '    <line x1="' + (cx - 4) + '" y1="426" x2="' + (cx - 4) + '" y2="432" stroke="#854D0E" stroke-width="0.9" />',
+      '    <line x1="' + (cx + 4) + '" y1="426" x2="' + (cx + 4) + '" y2="432" stroke="#854D0E" stroke-width="0.9" />',
+      '    <path d="M ' + (cx - 7) + ' 432 L ' + (cx + 7) + ' 432 L ' + (cx + 5) + ' 446 Q ' + cx + ' 449 ' + (cx - 5) + ' 446 Z" fill="url(#ex2-bronze)" stroke="#78350F" stroke-width="1" />',
+      '    <circle cx="' + (cx - 2.5) + '" cy="436" r="0.9" fill="#FEF3C7" />',
+      '    <circle cx="' + (cx + 2.5) + '" cy="436" r="0.9" fill="#FEF3C7" />',
+      '    <circle cx="' + cx + '" cy="439.5" r="0.9" fill="#78350F" />',
+      '    <circle cx="' + (cx - 2) + '" cy="443" r="0.9" fill="#FEF3C7" />',
+      '    <circle cx="' + (cx + 2) + '" cy="443" r="0.9" fill="#78350F" />',
+      '  </g>'
+    ].join('\n');
+  }
+
+  function buildThrottleValveMarkup(cx) {
+    return [
+      '  <g pointer-events="none" aria-hidden="true">',
+      '    <line x1="' + cx + '" y1="343" x2="' + cx + '" y2="346" stroke="#0284C7" stroke-width="1.8" />',
+      '    <line x1="' + cx + '" y1="372" x2="' + cx + '" y2="376" stroke="#0284C7" stroke-width="1.8" />',
+      '    <rect x="' + (cx - 21) + '" y="346" width="42" height="26" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1" />',
+      '    <rect x="' + (cx - 26) + '" y="356" width="5" height="6" rx="1" fill="url(#ex2-brass)" stroke="#854D0E" stroke-width="0.9" />',
+      '    <line x1="' + (cx - 10) + '" y1="349" x2="' + (cx + 10) + '" y2="349" stroke="#0284C7" stroke-width="1.4" />',
+      '    <line x1="' + (cx - 10) + '" y1="369" x2="' + (cx + 10) + '" y2="369" stroke="#0284C7" stroke-width="1.4" />',
+      '    <\!-- Adjustable throttle branch (left) -->',
+      '    <line x1="' + (cx - 10) + '" y1="349" x2="' + (cx - 10) + '" y2="369" stroke="#0284C7" stroke-width="1.4" />',
+      '    <path d="M ' + (cx - 14) + ' 353 Q ' + (cx - 10.5) + ' 359 ' + (cx - 14) + ' 365" fill="none" stroke="#1E293B" stroke-width="1.2" />',
+      '    <path d="M ' + (cx - 6) + ' 353 Q ' + (cx - 9.5) + ' 359 ' + (cx - 6) + ' 365" fill="none" stroke="#1E293B" stroke-width="1.2" />',
+      '    <line x1="' + (cx - 16) + '" y1="365" x2="' + (cx - 4) + '" y2="353" stroke="#334155" stroke-width="1.2" stroke-linecap="round" />',
+      '    <path d="M ' + (cx - 7.5) + ' 353 L ' + (cx - 4) + ' 353 L ' + (cx - 4) + ' 356.5" fill="none" stroke="#334155" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />',
+      '    <\!-- Meter-out check branch (right: free supply down, blocks exhaust up) -->',
+      '    <line x1="' + (cx + 10) + '" y1="349" x2="' + (cx + 10) + '" y2="355" stroke="#0284C7" stroke-width="1.4" />',
+      '    <path d="M ' + (cx + 5) + ' 361 L ' + (cx + 10) + ' 355 L ' + (cx + 15) + ' 361" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-linejoin="round" />',
+      '    <circle cx="' + (cx + 10) + '" cy="360" r="2.8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4" />',
+      '    <line x1="' + (cx + 10) + '" y1="363" x2="' + (cx + 10) + '" y2="369" stroke="#0284C7" stroke-width="1.4" />',
+      '  </g>'
+    ].join('\n');
+  }
+
+  function buildTerminalGraphic(t) {
+    var x = t.x;
+    var y = t.y;
+    if (t.domain === 'air') {
+      var pts = [
+        (x - 12.5) + ',' + y,
+        (x - 6.25) + ',' + (y - 10.8),
+        (x + 6.25) + ',' + (y - 10.8),
+        (x + 12.5) + ',' + y,
+        (x + 6.25) + ',' + (y + 10.8),
+        (x - 6.25) + ',' + (y + 10.8)
+      ].join(' ');
+      return (
+        '<polygon points="' + pts + '" fill="url(#ex2-steel-v)" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" class="ex2-term-ring" />' +
+        '<circle cx="' + x + '" cy="' + y + '" r="8.2" fill="url(#ex2-pneumatic-blue)" stroke="#0369A1" stroke-width="1.2" />' +
+        '<circle cx="' + x + '" cy="' + y + '" r="3.6" fill="#0F172A" />'
+      );
+    }
+    if (t.domain === 'pe') {
+      return (
+        '<circle cx="' + x + '" cy="' + y + '" r="11.5" fill="url(#ex2-pe-stripe)" stroke="#15803D" stroke-width="2" class="ex2-term-ring" />' +
+        '<circle cx="' + x + '" cy="' + y + '" r="6.5" fill="url(#ex2-brass)" stroke="#854D0E" stroke-width="1.2" />' +
+        '<circle cx="' + x + '" cy="' + y + '" r="2.4" fill="#713F12" />'
+      );
+    }
+    /* Electrical recessed screw terminal */
+    return (
+      '<rect x="' + (x - 11) + '" y="' + (y - 11) + '" width="22" height="22" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1.8" class="ex2-term-ring" />' +
+      '<circle cx="' + x + '" cy="' + y + '" r="7.2" fill="url(#ex2-brass)" stroke="#854D0E" stroke-width="1.1" />' +
+      '<line x1="' + (x - 4.5) + '" y1="' + (y - 3.5) + '" x2="' + (x + 4.5) + '" y2="' + (y + 3.5) + '" stroke="#713F12" stroke-width="1.8" stroke-linecap="round" />'
+    );
+  }
+
+  function buildSvg(hostApi) {
+    var defsApi = (hostApi && typeof hostApi.buildIndustrialDefs === 'function')
+      ? hostApi.buildIndustrialDefs
+      : global.KDShell.buildIndustrialDefs;
+    var sharedDefs = defsApi('ex2', EX2_SHARED_DEFS);
+
     var termNodes = [];
     var ids = Object.keys(TERMINALS);
     for (var i = 0; i < ids.length; i++) {
       var id = ids[i];
       var t = TERMINALS[id];
-      var stroke = t.domain === 'air' ? '#0284C7' : (t.domain === 'pe' ? '#16A34A' : '#475569');
-      var fill = t.domain === 'pe' ? '#FEF9C3' : '#FFFFFF';
-      var lblY = t.y < 260 ? t.y + 24 : (t.y < 400 ? t.y - 18 : t.y + 24);
       termNodes.push(
         '<g class="ex2-term" role="button" tabindex="0" aria-label="' + t.label + '" data-terminal="' + id + '">' +
+          buildTerminalGraphic(t) +
+          '<text x="' + t.x + '" y="' + t.lblY + '" text-anchor="middle" fill="#1B1918" font-family="ui-monospace, monospace" font-size="12" font-weight="700">' + t.short + '</text>' +
           '<rect x="' + (t.x - 24) + '" y="' + (t.y - 24) + '" width="48" height="48" rx="8" fill="transparent" />' +
-          '<circle cx="' + t.x + '" cy="' + t.y + '" r="11" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5" class="ex2-term-ring" />' +
-          '<circle cx="' + t.x + '" cy="' + t.y + '" r="4" fill="' + stroke + '" />' +
-          '<text x="' + t.x + '" y="' + lblY + '" text-anchor="middle" fill="#1B1918" font-family="ui-monospace, monospace" font-size="11" font-weight="700">' + t.short + '</text>' +
         '</g>'
       );
     }
@@ -3918,116 +4961,281 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
     return [
       '<svg data-testid="workplace-svg" viewBox="0 0 960 540" role="img" aria-label="Elektropneumatische montageplaat met 24V voeding, PLC, inductieve PNP-sensor, 5/2-ventiel en dubbelwerkende cilinder">',
       '  <defs>',
-      '    <linearGradient id="ex2-plate" x1="0" y1="0" x2="0" y2="1">',
-      '      <stop offset="0%" stop-color="#E2E8F0" />',
-      '      <stop offset="100%" stop-color="#CBD5E1" />',
+      '    ' + sharedDefs,
+      '    <linearGradient id="ex2-plate-sheen" x1="0" y1="0" x2="0" y2="1">',
+      '      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />',
+      '      <stop offset="50%" stop-color="#E2E8F0" stop-opacity="0.06" />',
+      '      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.18" />',
       '    </linearGradient>',
-      '    <linearGradient id="ex2-cyl" x1="0" y1="0" x2="0" y2="1">',
-      '      <stop offset="0%" stop-color="#F8FAFC" />',
-      '      <stop offset="50%" stop-color="#CBD5E1" />',
-      '      <stop offset="100%" stop-color="#94A3B8" />',
+      '    <linearGradient id="ex2-duct-pvc" x1="0" y1="0" x2="0" y2="1">',
+      '      <stop offset="0%" stop-color="#CBD5E1" />',
+      '      <stop offset="50%" stop-color="#94A3B8" />',
+      '      <stop offset="100%" stop-color="#64748B" />',
       '    </linearGradient>',
+      '    <pattern id="ex2-duct-comb" width="16" height="6" patternUnits="userSpaceOnUse">',
+      '      <rect x="0" y="0" width="9" height="6" fill="#CBD5E1" />',
+      '      <rect x="9" y="0" width="7" height="6" fill="#475569" />',
+      '    </pattern>',
+      '    <linearGradient id="ex2-air-press" x1="0" y1="0" x2="0" y2="1">',
+      '      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.92" />',
+      '      <stop offset="48%" stop-color="#38BDF8" stop-opacity="0.82" />',
+      '      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.78" />',
+      '    </linearGradient>',
+      '    <clipPath id="ex2-bore-clip" clipPathUnits="userSpaceOnUse">',
+      '      <rect x="617" y="381" width="140" height="34" rx="2" />',
+      '    </clipPath>',
       '  </defs>',
       '',
-      '  <\!-- Galvanized Mounting Plate -->',
-      '  <rect x="8" y="8" width="944" height="524" rx="12" fill="url(#ex2-plate)" stroke="#64748B" stroke-width="2.5" />',
-      '  <\!-- Top Header -->',
-      '  <rect x="20" y="18" width="920" height="32" rx="6" fill="#1B1918" />',
-      '  <text x="34" y="39" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">MONTAGEPLAAT ELEKTROPNEUMATIEK — ISO 1219 / IEC 60947-5-2 / NEN-EN 60204-1</text>',
-      '  <text x="926" y="39" text-anchor="end" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="13" font-weight="700" data-ex2="sim-status">MONTAGEMODUS</text>',
-      '',
-      '  <\!-- DIN Rail -->',
-      '  <rect x="24" y="106" width="912" height="16" fill="#94A3B8" stroke="#475569" stroke-width="1.5" />',
-      '  <\!-- Cable Duct -->',
-      '  <rect x="24" y="224" width="912" height="22" rx="4" fill="#64748B" opacity="0.28" />',
-      '  <text x="480" y="239" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11" font-weight="700">BEDRADINGSKANAAL (24V DC STUURSTROOM &amp; PERSLUCHT)</text>',
-      '',
-      '  <\!-- 1. 24V DC Voeding (PSU) -->',
-      '  <rect x="30" y="64" width="204" height="148" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="2" />',
-      '  <rect x="30" y="64" width="204" height="28" rx="7" fill="#1E293B" />',
-      '  <text x="132" y="83" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">24V DC VOEDING (G1)</text>',
-      '  <circle cx="52" cy="112" r="6" fill="#10B981" />',
-      '  <text x="66" y="116" fill="#065F46" font-family="ui-monospace, monospace" font-size="12" font-weight="700">DC OK · 24.0 V</text>',
-      '  <text x="132" y="142" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Klemmen uitgang:</text>',
-      '',
-      '  <\!-- 2. PLC Module -->',
-      '  <rect x="274" y="64" width="240" height="148" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="2" />',
-      '  <rect x="274" y="64" width="240" height="28" rx="7" fill="#0F172A" />',
-      '  <text x="394" y="83" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">PLC CPU 1212C (K1)</text>',
-      '  <\!-- PLC Status LEDs -->',
-      '  <circle cx="300" cy="112" r="6" fill="#10B981" />',
-      '  <text x="312" y="116" fill="#1B1918" font-family="ui-monospace, monospace" font-size="12" font-weight="700">RUN</text>',
-      '  <circle cx="366" cy="112" r="6" fill="#CBD5E1" stroke="#475569" stroke-width="1.5" data-ex2="led-i00" />',
-      '  <text x="378" y="116" fill="#1B1918" font-family="ui-monospace, monospace" font-size="12" font-weight="700">I0.0</text>',
-      '  <circle cx="436" cy="112" r="6" fill="#CBD5E1" stroke="#475569" stroke-width="1.5" data-ex2="led-q00" />',
-      '  <text x="448" y="116" fill="#1B1918" font-family="ui-monospace, monospace" font-size="12" font-weight="700">Q0.0</text>',
-      '  <text x="394" y="142" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Logica: I0.0 = 1 → Q0.0 = 1</text>',
-      '',
-      '  <\!-- 3. Inductieve PNP Sensor B1 + Metal Workpiece -->',
-      '  <rect x="590" y="64" width="346" height="148" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="2" />',
-      '  <rect x="590" y="64" width="346" height="28" rx="7" fill="#334155" />',
-      '  <text x="763" y="83" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">INDUCTIEVE SENSOR B1 (3-DRAADS PNP)</text>',
-      '  <\!-- M18 Barrel -->',
-      '  <rect x="614" y="106" width="114" height="26" rx="4" fill="#94A3B8" stroke="#334155" stroke-width="2" />',
-      '  <rect x="728" y="106" width="16" height="26" rx="2" fill="#2563EB" />',
-      '  <circle cx="634" cy="119" r="6" fill="#CBD5E1" stroke="#334155" stroke-width="1.5" data-ex2="led-sen" />',
-      '  <text x="676" y="123" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="11" font-weight="700">M18 PNP</text>',
-      '  <\!-- Metal Workpiece -->',
-      '  <g data-ex2="workpiece" transform="translate(836, 102)">',
-      '    <rect x="0" y="0" width="76" height="34" rx="4" fill="#64748B" stroke="#1E293B" stroke-width="2" />',
-      '    <text x="38" y="21" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">WERKSTUK</text>',
-      '  </g>',
-      '  <text x="874" y="158" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11" data-ex2="wp-label">Op afstand</text>',
-      '',
-      '  <\!-- 4. Persluchtbron P (6 bar) -->',
-      '  <rect x="30" y="346" width="88" height="156" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" />',
-      '  <text x="74" y="374" text-anchor="middle" fill="#0369A1" font-family="system-ui, sans-serif" font-size="13" font-weight="700">BRON</text>',
-      '  <text x="74" y="396" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, monospace" font-size="14" font-weight="700">6.0 bar</text>',
-      '  <text x="74" y="420" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Perslucht</text>',
-      '',
-      '  <\!-- 5. 5/2-Magneetventiel Y1 (ISO 1219-1) -->',
-      '  <rect x="144" y="286" width="380" height="216" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="2" />',
-      '  <rect x="144" y="286" width="380" height="28" rx="8" fill="#1E293B" />',
-      '  <text x="334" y="305" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">5/2-MAGNEETVENTIEL Y1 (ISO 1219-1)</text>',
-      '  <\!-- Solenoid Y1 body -->',
-      '  <rect x="160" y="374" width="60" height="54" rx="4" fill="#F8FAFC" stroke="#1E293B" stroke-width="2" data-ex2="coil-box" />',
-      '  <line x1="166" y1="422" x2="214" y2="380" stroke="#1E293B" stroke-width="2" />',
-      '  <text x="190" y="406" text-anchor="middle" fill="#1B1918" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Y1</text>',
-      '  <\!-- Dual 5/2 valve ISO symbol -->',
-      '  <rect x="278" y="374" width="100" height="54" fill="#F8FAFC" stroke="#1E293B" stroke-width="2" data-ex2="valve-left" />',
-      '  <rect x="378" y="374" width="100" height="54" fill="#EFF6FF" stroke="#1E293B" stroke-width="2" data-ex2="valve-right" />',
-      '  <line x1="324" y1="382" x2="324" y2="420" stroke="#0284C7" stroke-width="2.5" />',
-      '  <line x1="428" y1="382" x2="404" y2="420" stroke="#0284C7" stroke-width="2.5" />',
-      '  <\!-- Spring return -->',
-      '  <path d="M 478 401 L 486 388 L 494 414 L 502 388 L 510 414 L 516 401" fill="none" stroke="#475569" stroke-width="2.5" />',
-      '  <\!-- Silencer visuals on ports 5 and 3 -->',
-      '  <g data-ex2="silencer-v5" style="display:none">',
-      '    <rect x="282" y="428" width="24" height="16" rx="4" fill="#D97706" stroke="#92400E" stroke-width="1.5" />',
-      '  </g>',
-      '  <g data-ex2="silencer-v3" style="display:none">',
-      '    <rect x="450" y="428" width="24" height="16" rx="4" fill="#D97706" stroke="#92400E" stroke-width="1.5" />',
+      '  <\!-- Festo-Style T-Slotted Anodized Aluminum Mounting Plate -->',
+      '  <rect x="8" y="8" width="944" height="524" rx="12" fill="url(#ex2-t-slot)" stroke="#64748B" stroke-width="2.5" />',
+      '  <rect x="9" y="9" width="942" height="522" rx="11" fill="url(#ex2-plate-sheen)" pointer-events="none" />',
+      '  <rect x="11" y="11" width="938" height="518" rx="10" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.55" pointer-events="none" />',
+      '  <\!-- 4 Corner M6 Allen Mounting Bolts -->',
+      '  <g pointer-events="none" aria-hidden="true">',
+      '    <circle cx="20" cy="22" r="4.5" fill="url(#ex2-steel-v)" stroke="#475569" stroke-width="1" /><circle cx="20" cy="22" r="2" fill="#334155" />',
+      '    <circle cx="940" cy="22" r="4.5" fill="url(#ex2-steel-v)" stroke="#475569" stroke-width="1" /><circle cx="940" cy="22" r="2" fill="#334155" />',
+      '    <circle cx="20" cy="518" r="4.5" fill="url(#ex2-steel-v)" stroke="#475569" stroke-width="1" /><circle cx="20" cy="518" r="2" fill="#334155" />',
+      '    <circle cx="940" cy="518" r="4.5" fill="url(#ex2-steel-v)" stroke="#475569" stroke-width="1" /><circle cx="940" cy="518" r="2" fill="#334155" />',
       '  </g>',
       '',
-      '  <\!-- 6. Dubbelwerkende Cilinder C1 + Frame PE -->',
-      '  <rect x="576" y="286" width="360" height="216" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="2" />',
-      '  <rect x="576" y="286" width="360" height="28" rx="8" fill="#334155" />',
-      '  <text x="756" y="305" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">CILINDER C1 (DUBBELW. + SMORING)</text>',
-      '  <\!-- Cylinder Barrel -->',
-      '  <rect x="612" y="384" width="184" height="54" rx="6" fill="url(#ex2-cyl)" stroke="#334155" stroke-width="2.5" />',
-      '  <\!-- Piston & Sliding Rod -->',
-      '  <g data-ex2="piston-group" transform="translate(0, 0)">',
-      '    <rect x="626" y="390" width="18" height="42" rx="2" fill="#1E293B" />',
-      '    <rect x="644" y="405" width="194" height="12" rx="3" fill="#64748B" stroke="#1E293B" stroke-width="1.5" />',
-      '    <rect x="836" y="398" width="12" height="26" rx="2" fill="#ED1A3B" />',
-      '  </g>',
-      '  <text x="704" y="464" text-anchor="middle" fill="#334155" font-family="ui-monospace, monospace" font-size="12" font-weight="700" data-ex2="cyl-state">CILINDER: INGETROKKEN</text>',
-      '  <\!-- Frame PE lug housing -->',
-      '  <rect x="836" y="424" width="80" height="68" rx="8" fill="#FEF9C3" stroke="#16A34A" stroke-width="2" />',
+      '  <\!-- Top Header Banner -->',
+      '  <rect x="32" y="16" width="896" height="32" rx="6" fill="url(#ex2-anthracite)" stroke="#334155" stroke-width="1" />',
+      '  <rect x="32" y="16" width="5" height="32" rx="2.5" fill="#ED1A3B" />',
+      '  <text x="46" y="37" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">MONTAGEPLAAT ELEKTROPNEUMATIEK — ISO 1219 / IEC 60947-5-2 / NEN-EN 60204-1</text>',
+      '  <text x="914" y="37" text-anchor="end" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="13" font-weight="700" data-ex2="sim-status">MONTAGEMODUS</text>',
       '',
-      '  <\!-- Rendered Wires & Air Hoses Layer (under terminal hit zones) -->',
+      '  <\!-- TH35 Metallic DIN Rail + Slotted Ovals + End Clamps -->',
+      '  <g pointer-events="none">',
+      '    <rect x="18" y="98" width="924" height="22" rx="2" fill="url(#ex2-steel-v)" stroke="#475569" stroke-width="1.5" />',
+      '    <rect x="20" y="103" width="920" height="12" fill="#94A3B8" stroke="#64748B" stroke-width="0.8" />',
+      '    <rect x="248" y="106.5" width="12" height="5" rx="2.5" fill="#475569" />',
+      '    <rect x="532" y="106.5" width="12" height="5" rx="2.5" fill="#475569" />',
+      '    <rect x="550" y="106.5" width="12" height="5" rx="2.5" fill="#475569" />',
+      '    <rect x="568" y="106.5" width="12" height="5" rx="2.5" fill="#475569" />',
+      '    <rect x="18" y="94" width="10" height="30" rx="2" fill="#64748B" stroke="#334155" stroke-width="1.2" />',
+      '    <circle cx="23" cy="109" r="2.2" fill="#CBD5E1" />',
+      '    <rect x="932" y="94" width="10" height="30" rx="2" fill="#64748B" stroke="#334155" stroke-width="1.2" />',
+      '    <circle cx="937" cy="109" r="2.2" fill="#CBD5E1" />',
+      '  </g>',
+      '',
+      '  <\!-- Central Grey PVC Comb-Finger Cable Duct (y=218..252) -->',
+      '  <g pointer-events="none">',
+      '    <rect x="20" y="218" width="920" height="34" rx="4" fill="url(#ex2-duct-pvc)" stroke="#475569" stroke-width="1.5" />',
+      '    <rect x="24" y="218" width="912" height="6" fill="url(#ex2-duct-comb)" />',
+      '    <rect x="24" y="246" width="912" height="6" fill="url(#ex2-duct-comb)" />',
+      '    <rect x="22" y="224" width="916" height="22" fill="#1E293B" fill-opacity="0.14" />',
+      '  </g>',
+      '  <rect x="260" y="254" width="200" height="17" rx="4" fill="#F1F5F9" fill-opacity="0.95" stroke="#94A3B8" stroke-width="0.9" pointer-events="none" />',
+      '  <text x="360" y="266.5" text-anchor="middle" fill="#334155" font-family="system-ui, sans-serif" font-size="12" font-weight="700">BEDRADINGSKANAAL (24V DC)</text>',
+      '',
+      '  <\!-- 1. SITOP-Style 24V DC Voeding (G1) -->',
+      '  <rect x="30" y="60" width="204" height="148" rx="8" fill="url(#ex2-cabinet)" stroke="#334155" stroke-width="2" filter="url(#ex2-shadow-sm)" />',
+      '  <path d="M 31 68 Q 31 61 38 61 H 226 Q 233 61 233 68 V 88 H 31 Z" fill="url(#ex2-anthracite)" />',
+      '  <text x="132" y="80" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">24V DC VOEDING (G1)</text>',
+      '  <circle cx="46" cy="109" r="7.5" fill="#1E293B" />',
+      '  <circle cx="46" cy="109" r="5.5" fill="url(#ex2-led-green)" filter="url(#ex2-glow-green)" />',
+      '  <text x="58" y="113" fill="#065F46" font-family="ui-monospace, monospace" font-size="12" font-weight="700">DC OK · 24.0 V</text>',
+      '  <\!-- Voltage Trim Pot Dial & Cooling Louvers -->',
+      '  <g pointer-events="none">',
+      '    <circle cx="176" cy="109" r="7.5" fill="url(#ex2-safety-yellow)" stroke="#854D0E" stroke-width="1.2" />',
+      '    <line x1="173" y1="109" x2="179" y2="109" stroke="#713F12" stroke-width="1.4" stroke-linecap="round" />',
+      '    <line x1="176" y1="106" x2="176" y2="112" stroke="#713F12" stroke-width="1.4" stroke-linecap="round" />',
+      '    <rect x="194" y="97" width="30" height="3" rx="1.5" fill="#64748B" />',
+      '    <rect x="194" y="103" width="30" height="3" rx="1.5" fill="#64748B" />',
+      '    <rect x="194" y="109" width="30" height="3" rx="1.5" fill="#64748B" />',
+      '    <rect x="194" y="115" width="30" height="3" rx="1.5" fill="#64748B" />',
+      '  </g>',
+      '  <text x="132" y="138" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Klemmen uitgang:</text>',
+      '  <rect x="38" y="148" width="188" height="54" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />',
+      '',
+      '  <\!-- 2. S7-1200-Style PLC CPU 1212C (K1) -->',
+      '  <rect x="274" y="60" width="240" height="148" rx="8" fill="url(#ex2-cabinet)" stroke="#334155" stroke-width="2" filter="url(#ex2-shadow-sm)" />',
+      '  <path d="M 275 68 Q 275 61 282 61 H 506 Q 513 61 513 68 V 88 H 275 Z" fill="#0F172A" />',
+      '  <rect x="275" y="86" width="238" height="2" fill="#0284C7" />',
+      '  <text x="394" y="80" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">PLC CPU 1212C (K1)</text>',
+      '  <\!-- Recessed PLC Status LED Bezel Strip -->',
+      '  <rect x="284" y="95" width="184" height="28" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />',
+      '  <circle cx="297" cy="109" r="7" fill="#1E293B" />',
+      '  <circle cx="297" cy="109" r="5.5" fill="url(#ex2-led-green)" filter="url(#ex2-glow-green)" />',
+      '  <text x="308" y="113" fill="#1B1918" font-family="ui-monospace, monospace" font-size="12" font-weight="700">RUN</text>',
+      '  <circle cx="352" cy="109" r="7" fill="#1E293B" />',
+      '  <circle cx="352" cy="109" r="5.5" fill="url(#ex2-led-off)" data-ex2="led-i00" />',
+      '  <text x="363" y="113" fill="#1B1918" font-family="ui-monospace, monospace" font-size="12" font-weight="700">I0.0</text>',
+      '  <circle cx="414" cy="109" r="7" fill="#1E293B" />',
+      '  <circle cx="414" cy="109" r="5.5" fill="url(#ex2-led-off)" data-ex2="led-q00" />',
+      '  <text x="425" y="113" fill="#1B1918" font-family="ui-monospace, monospace" font-size="12" font-weight="700">Q0.0</text>',
+      '  <\!-- RJ45 PROFINET Port -->',
+      '  <g pointer-events="none" aria-hidden="true">',
+      '    <rect x="477" y="96" width="26" height="26" rx="3" fill="url(#ex2-steel-v)" stroke="#475569" stroke-width="1.2" />',
+      '    <path d="M 482 103 H 498 V 115 H 494 V 118 H 486 V 115 H 482 Z" fill="#1E293B" />',
+      '    <line x1="485" y1="104" x2="485" y2="108" stroke="#FACC15" stroke-width="1" />',
+      '    <line x1="488" y1="104" x2="488" y2="108" stroke="#FACC15" stroke-width="1" />',
+      '    <line x1="491" y1="104" x2="491" y2="108" stroke="#FACC15" stroke-width="1" />',
+      '    <line x1="494" y1="104" x2="494" y2="108" stroke="#FACC15" stroke-width="1" />',
+      '    <circle cx="481" cy="99" r="1.5" fill="#22C55E" />',
+      '  </g>',
+      '  <text x="394" y="138" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Logica: I0.0 = 1 → Q0.0 = 1</text>',
+      '  <rect x="282" y="148" width="224" height="54" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />',
+      '',
+      '  <\!-- 3. Threaded M18 Inductive PNP Sensor B1 + Brushed-Steel Workpiece -->',
+      '  <rect x="590" y="60" width="346" height="148" rx="8" fill="url(#ex2-cabinet)" stroke="#334155" stroke-width="2" filter="url(#ex2-shadow-sm)" />',
+      '  <path d="M 591 68 Q 591 61 598 61 H 928 Q 935 61 935 68 V 88 H 591 Z" fill="#334155" />',
+      '  <text x="763" y="80" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">INDUCTIEVE SENSOR B1 (3-DRAADS PNP)</text>',
+      '  <\!-- M18 Threaded Barrel + Mounting Bracket + Locknuts -->',
+      '  <rect x="598" y="106" width="10" height="14" rx="3" fill="#1E293B" />',
+      '  <rect x="608" y="100" width="120" height="26" rx="3" fill="url(#ex2-steel-v)" stroke="#334155" stroke-width="1.6" />',
+      '  <line x1="631" y1="101" x2="631" y2="125" stroke="#64748B" stroke-width="0.9" />',
+      '  <line x1="634" y1="101" x2="634" y2="125" stroke="#64748B" stroke-width="0.9" />',
+      '  <line x1="725" y1="101" x2="725" y2="125" stroke="#64748B" stroke-width="0.9" />',
+      '  <line x1="727" y1="101" x2="727" y2="125" stroke="#64748B" stroke-width="0.9" />',
+      '  <circle cx="620" cy="113" r="7" fill="#1E293B" />',
+      '  <circle cx="620" cy="113" r="5.5" fill="url(#ex2-led-off)" data-ex2="led-sen" />',
+      '  <rect x="636" y="103" width="64" height="20" rx="3" fill="#334155" />',
+      '  <text x="668" y="117" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">M18 PNP</text>',
+      '  <rect x="703" y="96" width="7" height="34" rx="1.5" fill="url(#ex2-steel-v)" stroke="#334155" stroke-width="1.1" />',
+      '  <rect x="710" y="94" width="7" height="40" rx="1.5" fill="url(#ex2-steel-h)" stroke="#334155" stroke-width="1.2" />',
+      '  <rect x="717" y="96" width="7" height="34" rx="1.5" fill="url(#ex2-steel-v)" stroke="#334155" stroke-width="1.1" />',
+      '  <rect x="728" y="100" width="12" height="26" rx="2" fill="url(#ex2-pneumatic-blue)" stroke="#1E40AF" stroke-width="1.4" />',
+      '  <\!-- Animated Electromagnetic Sensing Field Arcs (pointer-events none) -->',
+      '  <g data-ex2="field-arcs" class="ex2-field-arcs" aria-hidden="true" pointer-events="none" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round">',
+      '    <path class="ex2-field-arc ex2-arc-1" d="M 745 106 A 9 9 0 0 1 745 120" />',
+      '    <path class="ex2-field-arc ex2-arc-2" d="M 749 102 A 14 14 0 0 1 749 124" />',
+      '    <path class="ex2-field-arc ex2-arc-3" d="M 754 98 A 19 19 0 0 1 754 128" />',
+      '  </g>',
+      '  <\!-- Smooth Sliding Brushed-Steel Metal Workpiece (CSS transform only, zero inline transform) -->',
+      '  <g data-ex2="workpiece" class="ex2-workpiece">',
+      '    <rect x="836" y="96" width="82" height="34" rx="4" fill="url(#ex2-steel-v)" stroke="#1E293B" stroke-width="2" />',
+      '    <rect x="840" y="100" width="74" height="26" rx="2.5" fill="#334155" />',
+      '    <text x="877" y="117" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">WERKSTUK</text>',
+      '  </g>',
+      '  <\!-- Workpiece Status Pill -->',
+      '  <rect x="822" y="142" width="106" height="24" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" data-ex2="wp-pill" />',
+      '  <text x="875" y="158" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="12" font-weight="700" data-ex2="wp-label">Op afstand</text>',
+      '  <rect x="598" y="148" width="216" height="54" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />',
+      '',
+      '  <\!-- 4. Compact 6.0 bar Pneumatic Manifold (Bron P) -->',
+      '  <rect x="24" y="324" width="94" height="184" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" filter="url(#ex2-shadow-sm)" />',
+      '  <path d="M 25 332 Q 25 325 32 325 H 110 Q 117 325 117 332 V 350 H 25 Z" fill="#0369A1" />',
+      '  <text x="71" y="342" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">BRON P</text>',
+      '  <\!-- Mini Analog Pressure Dial (pure vector) -->',
+      '  <g pointer-events="none" aria-hidden="true">',
+      '    <circle cx="71" cy="378" r="22" fill="url(#ex2-steel-v)" stroke="#334155" stroke-width="1.5" />',
+      '    <circle cx="71" cy="378" r="17.5" fill="url(#ex2-gauge-face)" stroke="#475569" stroke-width="0.9" />',
+      '    <path d="M 60 369 A 14 14 0 0 1 82 369" fill="none" stroke="#10B981" stroke-width="3" />',
+      '    <path d="M 82 369 A 14 14 0 0 1 82 387" fill="none" stroke="#EF4444" stroke-width="3" />',
+      '    <line x1="60.4" y1="388.6" x2="57.8" y2="391.2" stroke="#1E293B" stroke-width="1.2" />',
+      '    <line x1="56.4" y1="378" x2="53.6" y2="378" stroke="#1E293B" stroke-width="1.2" />',
+      '    <line x1="60.4" y1="367.4" x2="57.8" y2="364.8" stroke="#1E293B" stroke-width="1.2" />',
+      '    <line x1="71" y1="363.4" x2="71" y2="360.6" stroke="#1E293B" stroke-width="1.2" />',
+      '    <line x1="81.6" y1="367.4" x2="84.2" y2="364.8" stroke="#B91C1C" stroke-width="1.2" />',
+      '    <line x1="85.6" y1="378" x2="88.4" y2="378" stroke="#B91C1C" stroke-width="1.2" />',
+      '    <line x1="81.6" y1="388.6" x2="84.2" y2="391.2" stroke="#B91C1C" stroke-width="1.2" />',
+      '    <line x1="71" y1="378" x2="77" y2="364" stroke="#ED1A3B" stroke-width="2" stroke-linecap="round" />',
+      '    <circle cx="71" cy="378" r="2.6" fill="#1B1918" />',
+      '    <path d="M 57 374 A 16 16 0 0 1 84 370 A 22 22 0 0 0 57 374 Z" fill="url(#ex2-glass-sheen)" />',
+      '  </g>',
+      '  <text x="71" y="419" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, monospace" font-size="13" font-weight="700">6.0 bar</text>',
+      '  <text x="71" y="439" text-anchor="middle" fill="#334155" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Perslucht</text>',
+      '',
+      '  <\!-- 5. True ISO 1219-1 5/2-Magneetventiel Y1 -->',
+      '  <rect x="144" y="274" width="380" height="234" rx="10" fill="url(#ex2-cabinet)" stroke="#334155" stroke-width="2" filter="url(#ex2-shadow-sm)" />',
+      '  <path d="M 145 284 Q 145 275 154 275 H 514 Q 523 275 523 284 V 302 H 145 Z" fill="url(#ex2-anthracite)" />',
+      '  <text x="334" y="293" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">5/2-MAGNEETVENTIEL Y1 (ISO 1219-1)</text>',
+      '  <\!-- Solenoid Copper Leads & Port Manifold Stems -->',
+      '  <g pointer-events="none">',
+      '    <line x1="190" y1="343" x2="190" y2="372" stroke="#92400E" stroke-width="2" />',
+      '    <line x1="190" y1="426" x2="190" y2="452" stroke="#92400E" stroke-width="2" />',
+      '    <line x1="324" y1="343" x2="324" y2="372" stroke="#64748B" stroke-width="1.6" />',
+      '    <line x1="432" y1="343" x2="432" y2="372" stroke="#64748B" stroke-width="1.6" />',
+      '    <line x1="294" y1="426" x2="294" y2="452" stroke="#64748B" stroke-width="1.6" />',
+      '    <line x1="378" y1="426" x2="378" y2="452" stroke="#64748B" stroke-width="1.6" />',
+      '    <line x1="462" y1="426" x2="462" y2="452" stroke="#64748B" stroke-width="1.6" />',
+      '  </g>',
+      '  <\!-- Solenoid Y1 Body + Non-Intersecting Y1 Pill Badge -->',
+      '  <rect x="158" y="370" width="64" height="58" rx="6" fill="none" stroke="#F59E0B" stroke-width="3" filter="url(#ex2-glow-amber)" data-ex2="coil-glow" style="display:none;pointer-events:none" />',
+      '  <rect x="160" y="372" width="60" height="54" rx="4" fill="#F8FAFC" stroke="#1E293B" stroke-width="2" data-ex2="coil-box" />',
+      '  <line x1="168" y1="420" x2="212" y2="378" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" pointer-events="none" />',
+      '  <rect x="231" y="372" width="36" height="20" rx="5" fill="#1E293B" data-ex2="y1-pill" />',
+      '  <text x="249" y="386" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">Y1</text>',
+      '  <g pointer-events="none">',
+      '    <rect x="220" y="403" width="58" height="8" fill="url(#ex2-steel-v)" stroke="#475569" stroke-width="1.2" />',
+      '    <polygon points="266,401 277,407 266,413" fill="#475569" />',
+      '  </g>',
+      '  <\!-- Accurate ISO 1219-1 Dual 5/2 Switching Chambers -->',
+      '  <\!-- Left Chamber (Energized: 1->4 supply, 2->3 exhaust, 5 blocked) -->',
+      '  <rect x="278" y="372" width="100" height="54" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6" data-ex2="valve-left" />',
+      '  <g data-ex2="valve-left-flows" pointer-events="none" opacity="0.42">',
+      '    <line x1="328" y1="424" x2="307" y2="376" stroke="#0284C7" stroke-width="1.9" stroke-linecap="butt" marker-end="url(#ex2-arrow-blue)" />',
+      '    <line x1="350" y1="374" x2="360" y2="422" stroke="#1B1918" stroke-width="1.9" stroke-linecap="butt" marker-end="url(#ex2-arrow-dark)" />',
+      '    <path d="M 296 425 V 414 M 289 414 H 303" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" />',
+      '  </g>',
+      '  <\!-- Right Chamber (Spring-Return Rest: 1->2 supply, 4->5 exhaust, 3 blocked) -->',
+      '  <rect x="378" y="372" width="100" height="54" fill="#DBEAFE" stroke="#0284C7" stroke-width="2.6" data-ex2="valve-right" />',
+      '  <g data-ex2="valve-right-flows" pointer-events="none" opacity="1">',
+      '    <line x1="428" y1="424" x2="449" y2="376" stroke="#0284C7" stroke-width="1.9" stroke-linecap="butt" marker-end="url(#ex2-arrow-blue)" />',
+      '    <line x1="406" y1="374" x2="396" y2="422" stroke="#1B1918" stroke-width="1.9" stroke-linecap="butt" marker-end="url(#ex2-arrow-dark)" />',
+      '    <path d="M 460 425 V 414 M 453 414 H 467" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" />',
+      '  </g>',
+      '  <\!-- Mechanical Spring Return -->',
+      '  <g pointer-events="none">',
+      '    <path d="M 478 399 L 484 386 L 491 412 L 498 386 L 505 412 L 512 386 L 515 399" fill="none" stroke="#334155" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />',
+      '    <rect x="514" y="384" width="4" height="30" rx="1" fill="url(#ex2-steel-v)" stroke="#475569" stroke-width="1" />',
+      '  </g>',
+      '  <\!-- Sintered Bronze Silencers on Exhaust Ports 5 & 3 -->',
+      buildSilencerMarkup(294, 'silencer-v5'),
+      buildSilencerMarkup(462, 'silencer-v3'),
+      '',
+      '  <\!-- 6. Dubbelwerkende Cilinder C1 + Meter-Out Smoor-Terugslagkleppen + Collision-Free Frame PE -->',
+      '  <rect x="576" y="274" width="360" height="234" rx="10" fill="url(#ex2-cabinet)" stroke="#334155" stroke-width="2" filter="url(#ex2-shadow-sm)" />',
+      '  <path d="M 577 284 Q 577 275 586 275 H 926 Q 935 275 935 284 V 302 H 577 Z" fill="#334155" />',
+      '  <text x="756" y="293" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">CILINDER C1 (DUBBELW. + SMORING)</text>',
+      '  <\!-- Two ISO 1219-1 Meter-Out Smoor-Terugslagkleppen on Ports A & B -->',
+      buildThrottleValveMarkup(634),
+      buildThrottleValveMarkup(742),
+      '  <\!-- Anodized Tie-Rod Cylinder Body & Cutaway Bore (centerline y=398) -->',
+      '  <g pointer-events="none">',
+      '    <rect x="598" y="374" width="18" height="48" rx="3" fill="url(#ex2-steel-v)" stroke="#334155" stroke-width="1.8" />',
+      '    <rect x="616" y="376" width="142" height="44" fill="url(#ex2-steel-v)" stroke="#334155" stroke-width="1.8" />',
+      '    <rect x="617" y="381" width="140" height="34" rx="2" fill="#F1F5F9" stroke="#64748B" stroke-width="1" />',
+      '    <\!-- Pressurized Chamber Fills (clipped strictly to bore, ZERO text inside) -->',
+      '    <g clip-path="url(#ex2-bore-clip)">',
+      '      <g class="ex2-piston" data-ex2="chamber-group">',
+      '        <rect x="530" y="381" width="92" height="34" fill="#E0F2FE" opacity="0.22" data-ex2="chamber-a" />',
+      '        <rect x="642" y="381" width="116" height="34" fill="#E0F2FE" opacity="0.22" data-ex2="chamber-b" />',
+      '      </g>',
+      '    </g>',
+      '    <rect x="758" y="374" width="18" height="48" rx="3" fill="url(#ex2-steel-v)" stroke="#334155" stroke-width="1.8" />',
+      '    <rect x="776" y="387" width="9" height="22" rx="2" fill="url(#ex2-brass)" stroke="#854D0E" stroke-width="1.2" />',
+      '    <\!-- Top & Bottom Steel Tie-Rods + Hex Nuts -->',
+      '    <line x1="602" y1="378" x2="772" y2="378" stroke="url(#ex2-steel-h)" stroke-width="2" />',
+      '    <line x1="602" y1="418" x2="772" y2="418" stroke="url(#ex2-steel-h)" stroke-width="2" />',
+      '    <rect x="595" y="375.5" width="4" height="5" rx="0.8" fill="#475569" />',
+      '    <rect x="595" y="415.5" width="4" height="5" rx="0.8" fill="#475569" />',
+      '    <rect x="775" y="375.5" width="4" height="5" rx="0.8" fill="#475569" />',
+      '    <rect x="775" y="415.5" width="4" height="5" rx="0.8" fill="#475569" />',
+      '    <\!-- Piston Head (O-Rings + Magnetic Ring), Gleaming Chrome Rod & Red Clevis End -->',
+      '    <g class="ex2-piston" data-ex2="piston-group">',
+      '      <rect x="622" y="382" width="20" height="32" rx="2" fill="#1E293B" />',
+      '      <rect x="625" y="381.5" width="3" height="33" rx="1" fill="#0F172A" />',
+      '      <rect x="630" y="382" width="4" height="32" fill="#94A3B8" />',
+      '      <rect x="636" y="381.5" width="3" height="33" rx="1" fill="#0F172A" />',
+      '      <rect x="642" y="392" width="176" height="12" rx="2" fill="url(#ex2-chrome-rod)" stroke="#475569" stroke-width="1.2" />',
+      '      <rect x="818" y="388" width="14" height="20" rx="3" fill="url(#ex2-roc-red)" stroke="#9F1239" stroke-width="1.4" />',
+      '      <circle cx="825" cy="398" r="3.2" fill="url(#ex2-steel-v)" stroke="#334155" stroke-width="1" />',
+      '    </g>',
+      '  </g>',
+      '  <\!-- Cylinder Status Pill -->',
+      '  <rect x="594" y="454" width="196" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" data-ex2="cyl-state-bg" />',
+      '  <text x="692" y="472" text-anchor="middle" fill="#334155" font-family="ui-monospace, monospace" font-size="12" font-weight="700" data-ex2="cyl-state">CILINDER: INGETROKKEN</text>',
+      '  <\!-- Collision-Free Frame PE Brass Earthing Stud Housing (28px clear below rod clevis y=408) -->',
+      '  <rect x="824" y="436" width="100" height="62" rx="8" fill="#FEFCE8" stroke="#16A34A" stroke-width="2" />',
+      '  <rect x="825" y="437" width="98" height="6" rx="3" fill="url(#ex2-pe-stripe)" pointer-events="none" />',
+      '  <path d="M 842 454 V 463 M 834 463 H 850 M 837 467 H 847 M 840 471 H 844" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" pointer-events="none" aria-hidden="true" />',
+      '',
+      '  <\!-- Rendered Duct-Routed Wires & Pressurized Air Hoses Layer (under terminals, pointer-events none) -->',
       '  <g data-ex2="connections-layer" style="pointer-events:none"></g>',
       '',
-      '  <\!-- Interactive Terminals Layer -->',
+      '  <\!-- Interactive Terminals Layer (ALWAYS LAST in DOM so clicks never get blocked) -->',
       '  <g data-ex2="terminals-layer">' + termNodes.join('') + '</g>',
       '</svg>'
     ].join('\n');
@@ -4125,9 +5333,9 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
         initialFeedback: initialMsg
       });
 
-      frame.workplaceEl.innerHTML = buildSvg();
+      frame.workplaceEl.innerHTML = buildSvg(hostApi);
 
-      /* Controls: Tool Palette + Test Actions + Compact Schema Guide */
+      /* Controls: Tool Palette with Distinct 18x18 SVG Icons + Test Actions + Compact Schema Guide */
       var toolCard = document.createElement('section');
       toolCard.className = 'kd-card no-print';
       toolCard.style.display = 'flex';
@@ -4145,14 +5353,16 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
           btn.className = 'kd-btn ex2-tool-btn';
           btn.setAttribute('data-tool', tool.id);
           btn.setAttribute('aria-pressed', tool.id === activeTool ? 'true' : 'false');
-          var sw = document.createElement('span');
-          sw.className = 'ex2-swatch' + (tool.id === 'pe' ? ' ex2-swatch-pe' : '');
-          if (tool.id !== 'pe') {
-            sw.style.backgroundColor = tool.color;
-          }
+
+          var iconWrap = document.createElement('span');
+          iconWrap.setAttribute('aria-hidden', 'true');
+          iconWrap.style.display = 'inline-flex';
+          iconWrap.style.pointerEvents = 'none';
+          iconWrap.innerHTML = TOOL_ICONS[tool.id] || '';
+
           var txt = document.createElement('span');
           txt.textContent = tool.label;
-          btn.appendChild(sw);
+          btn.appendChild(iconWrap);
           btn.appendChild(txt);
 
           function onPick() {
@@ -4176,13 +5386,30 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       wpBtn.className = 'kd-btn kd-btn-secondary';
       wpBtn.setAttribute('data-action', 'toggle-workpiece');
       wpBtn.setAttribute('aria-pressed', 'false');
-      wpBtn.textContent = 'Metalen werkstuk voor sensor';
+      var wpIco = document.createElement('span');
+      wpIco.setAttribute('aria-hidden', 'true');
+      wpIco.style.display = 'inline-flex';
+      wpIco.style.pointerEvents = 'none';
+      wpIco.innerHTML = ACTION_ICONS.workpiece;
+      var wpTxt = document.createElement('span');
+      wpTxt.className = 'ex2-wp-txt';
+      wpTxt.textContent = 'Metalen werkstuk voor sensor';
+      wpBtn.appendChild(wpIco);
+      wpBtn.appendChild(wpTxt);
 
       var testBtn = document.createElement('button');
       testBtn.type = 'button';
       testBtn.className = 'kd-btn kd-btn-primary';
       testBtn.setAttribute('data-action', 'test-circuit');
-      testBtn.textContent = 'Test schakeling';
+      var testIco = document.createElement('span');
+      testIco.setAttribute('aria-hidden', 'true');
+      testIco.style.display = 'inline-flex';
+      testIco.style.pointerEvents = 'none';
+      testIco.innerHTML = ACTION_ICONS.test;
+      var testTxt = document.createElement('span');
+      testTxt.textContent = 'Test schakeling';
+      testBtn.appendChild(testIco);
+      testBtn.appendChild(testTxt);
 
       actionRow.appendChild(wpBtn);
       actionRow.appendChild(testBtn);
@@ -4304,7 +5531,7 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
           return;
         }
 
-        /* Note: we deliberately allow swapped v-4->cyl-b / v-2->cyl-a so live test demonstrates the real ISO 1219 fault! */
+        /* Deliberately allow swapped v-4->cyl-b / v-2->cyl-a so live test demonstrates the real ISO 1219 fault */
         connections.push({ a: a, b: b, tool: tool });
         frame.setChecklist(getChecklist());
         syncUi();
@@ -4369,18 +5596,22 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
         var hasPe = hasConn('psu-pe', 'frame-pe', 'pe');
 
         if (!hasAirSrc) {
+          syncUi();
           recordError('Geen perslucht op het ventiel! Sluit persluchtbron P (6 bar) aan op poort 1 (P) volgens ISO 1219-1.', 'ISO 1219-1');
           return;
         }
         if (!hasSensor) {
+          syncUi();
           recordError('3-draads PNP-sensor is niet volledig aangesloten: controleer Bruin (+24V), Blauw (0V) en Zwart (signaal naar PLC I0.0).', 'IEC 60947-5-2');
           return;
         }
         if (!hasPlcM || !hasCoil0) {
+          syncUi();
           recordError('De 0V-retour ontbreekt (Voeding 0V → PLC M en/of Y1 A2)! Zonder gesloten stroomkring (0V-retour) kan de magneetspoel niet aantrekken.', 'NEN-EN 60204-1');
           return;
         }
         if (!hasCoil24) {
+          syncUi();
           recordError('Stuurstroomleiding ontbreekt: verbind PLC-uitgang Q0.0 met magneetspoel Y1 A1 (+24V).', 'NEN-EN 60204-1');
           return;
         }
@@ -4394,10 +5625,12 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
           return;
         }
         if (!hasCorrectPorts) {
+          syncUi();
           recordError('Cilinderslangen ontbreken: verbind poort 4 (A) met Cilinder A (Uit) en poort 2 (B) met Cilinder B (In) volgens ISO 1219-1.', 'ISO 1219-1');
           return;
         }
         if (!hasSilencers) {
+          syncUi();
           recordError(
             'ONVEILIG GELUIDSNIVEAU (ISO 1219-1): De schakeling werkt, maar de geluiddempers op ontluchtingspoorten 3 (R) en 5 (S) ontbreken (> 80 dB(A) uitblaaslawaai en vervuiling)!',
             'ISO 1219-1'
@@ -4414,16 +5647,16 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
           return;
         }
 
-        /* All 11 connections + 2 silencers valid! Run short crisp live cycle */
+        /* All 11 connections + 2 silencers valid: extend cylinder immediately (0.30s CSS transition) and confirm completion at 380ms */
         testing = true;
         workpiecePresent = true;
+        cylinderExtended = true;
         testBtn.disabled = true;
         testBtn.setAttribute('data-running', 'true');
         syncUi();
         hostApi.sound.play('hiss');
 
         schedule(function () {
-          cylinderExtended = true;
           testing = false;
           completed = true;
           testBtn.disabled = false;
@@ -4453,7 +5686,7 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
             score: Math.max(0, 100 - frame.getMistakes() * 10),
             passed: true
           });
-        }, 320);
+        }, 380);
       }
 
       function onToggleWorkpiece() {
@@ -4502,7 +5735,24 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
         return svg.querySelector('[data-ex2="' + name + '"]');
       }
 
-      function renderConnections() {
+      function appendFerrule(layer, svgNs, p0, p1) {
+        var dx = p1[0] - p0[0];
+        var dy = p1[1] - p0[1];
+        var len = Math.sqrt(dx * dx + dy * dy);
+        if (len < 14) return;
+        var fx = p0[0] + (dx / len) * 12;
+        var fy = p0[1] + (dy / len) * 12;
+        var fer = document.createElementNS(svgNs, 'circle');
+        fer.setAttribute('cx', fx.toFixed(1));
+        fer.setAttribute('cy', fy.toFixed(1));
+        fer.setAttribute('r', '3.2');
+        fer.setAttribute('fill', '#E2E8F0');
+        fer.setAttribute('stroke', '#334155');
+        fer.setAttribute('stroke-width', '0.9');
+        layer.appendChild(fer);
+      }
+
+      function renderConnections(airSupplied, coilActive) {
         var layer = q('connections-layer');
         if (!layer) return;
         var svgNs = layer.namespaceURI;
@@ -4513,38 +5763,105 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
           bn: '#92400E',
           bu: '#2563EB',
           bk: '#1B1918',
-          ctrl24: '#1D4ED8',
+          ctrl24: '#1E3A8A',
           pe: '#16A34A'
         };
 
         for (var i = 0; i < connections.length; i++) {
           var c = connections[i];
-          var ta = TERMINALS[c.a];
-          var tb = TERMINALS[c.b];
-          var midY = (ta.y < 240 && tb.y < 240)
-            ? 234 + (i % 3) * 4 - 4
-            : (ta.y > 300 && tb.y > 300 ? (ta.y + tb.y) / 2 - 22 : 235);
-          var d = 'M ' + ta.x + ' ' + ta.y + ' C ' + ta.x + ' ' + midY + ', ' + tb.x + ' ' + midY + ', ' + tb.x + ' ' + tb.y;
+          var key = pairKey(c.a, c.b);
+          var pts = ROUTE_TABLE[key];
+          if (!pts) {
+            var ta = TERMINALS[c.a];
+            var tb = TERMINALS[c.b];
+            var midY = (c.tool === 'air') ? 358 : 235;
+            pts = [[ta.x, ta.y], [ta.x, midY], [tb.x, midY], [tb.x, tb.y]];
+          }
+          var d = roundedPath(pts, 8);
+          var isAir = c.tool === 'air';
 
+          /* Subtle drop shadow underneath cable/hose */
+          var sh = document.createElementNS(svgNs, 'path');
+          sh.setAttribute('d', d);
+          sh.setAttribute('fill', 'none');
+          sh.setAttribute('stroke', 'rgba(15,23,42,0.22)');
+          sh.setAttribute('stroke-width', isAir ? '7.5' : '5.0');
+          sh.setAttribute('stroke-linecap', 'round');
+          sh.setAttribute('stroke-linejoin', 'round');
+          sh.setAttribute('transform', 'translate(0, 1.2)');
+          layer.appendChild(sh);
+
+          /* Main wire or pneumatic hose */
           var p = document.createElementNS(svgNs, 'path');
           p.setAttribute('d', d);
           p.setAttribute('fill', 'none');
           p.setAttribute('stroke', colorMap[c.tool] || '#334155');
-          p.setAttribute('stroke-width', c.tool === 'air' ? '5.5' : '3.5');
+          p.setAttribute('stroke-width', isAir ? '5.5' : '3.2');
           p.setAttribute('stroke-linecap', 'round');
+          p.setAttribute('stroke-linejoin', 'round');
           layer.appendChild(p);
 
-          if (c.tool === 'pe') {
-            var p2 = document.createElementNS(svgNs, 'path');
-            p2.setAttribute('d', d);
-            p2.setAttribute('fill', 'none');
-            p2.setAttribute('stroke', '#FACC15');
-            p2.setAttribute('stroke-width', '3.5');
-            p2.setAttribute('stroke-dasharray', '7 7');
-            p2.setAttribute('stroke-linecap', 'round');
-            layer.appendChild(p2);
+          if (isAir) {
+            /* Glossy polyurethane hose specular highlight */
+            var hi = document.createElementNS(svgNs, 'path');
+            hi.setAttribute('d', d);
+            hi.setAttribute('fill', 'none');
+            hi.setAttribute('stroke', '#38BDF8');
+            hi.setAttribute('stroke-width', '1.6');
+            hi.setAttribute('stroke-linecap', 'round');
+            hi.setAttribute('stroke-linejoin', 'round');
+            hi.setAttribute('stroke-opacity', '0.78');
+            layer.appendChild(hi);
+
+            /* Live animated airflow pulse along pressurized pneumatic hoses */
+            var isLiveAir = false;
+            if (key === pairKey('p-src', 'v-1')) {
+              isLiveAir = true;
+            } else if (airSupplied && (key === pairKey('v-4', 'cyl-a') || key === pairKey('v-4', 'cyl-b'))) {
+              isLiveAir = Boolean(coilActive || cylinderExtended);
+            } else if (airSupplied && (key === pairKey('v-2', 'cyl-b') || key === pairKey('v-2', 'cyl-a'))) {
+              isLiveAir = Boolean(!coilActive && !cylinderExtended);
+            }
+            if (isLiveAir) {
+              var pulse = document.createElementNS(svgNs, 'path');
+              pulse.setAttribute('d', d);
+              pulse.setAttribute('fill', 'none');
+              pulse.setAttribute('stroke', '#E0F2FE');
+              pulse.setAttribute('stroke-width', '2.1');
+              pulse.setAttribute('stroke-dasharray', '6 18');
+              pulse.setAttribute('stroke-linecap', 'round');
+              pulse.setAttribute('class', 'kd-anim-flow ex2-air-pulse');
+              layer.appendChild(pulse);
+            }
+          } else {
+            if (c.tool === 'pe') {
+              var p2 = document.createElementNS(svgNs, 'path');
+              p2.setAttribute('d', d);
+              p2.setAttribute('fill', 'none');
+              p2.setAttribute('stroke', '#FACC15');
+              p2.setAttribute('stroke-width', '3.2');
+              p2.setAttribute('stroke-dasharray', '7 7');
+              p2.setAttribute('stroke-linecap', 'round');
+              p2.setAttribute('stroke-linejoin', 'round');
+              layer.appendChild(p2);
+            }
+            /* Silver crimp ferrule collars near both ends */
+            appendFerrule(layer, svgNs, pts[0], pts[1]);
+            appendFerrule(layer, svgNs, pts[pts.length - 1], pts[pts.length - 2]);
           }
         }
+      }
+
+      function setAmberLed(name, isActive) {
+        var el = q(name);
+        if (!el) return;
+        el.setAttribute('fill', isActive ? 'url(#ex2-led-amber)' : 'url(#ex2-led-off)');
+        if (isActive) {
+          el.setAttribute('filter', 'url(#ex2-glow-amber)');
+        } else {
+          el.removeAttribute('filter');
+        }
+        el.classList.toggle('kd-anim-led-pulse', Boolean(isActive));
       }
 
       function syncUi() {
@@ -4553,42 +5870,114 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
           toolButtons[tid].setAttribute('aria-pressed', activeTool === tid ? 'true' : 'false');
         }
         wpBtn.setAttribute('aria-pressed', workpiecePresent ? 'true' : 'false');
-        wpBtn.textContent = workpiecePresent ? 'Werkstuk voor sensor (ACTIEF)' : 'Metalen werkstuk voor sensor';
+        wpTxt.textContent = workpiecePresent ? 'Werkstuk voor sensor (ACTIEF)' : 'Metalen werkstuk voor sensor';
 
-        /* Terminal highlight */
+        /* Terminal selection highlight */
         var allT = svg.querySelectorAll('[data-terminal]');
         for (var i = 0; i < allT.length; i++) {
           var id = allT[i].getAttribute('data-terminal');
           allT[i].classList.toggle('is-selected', id === selectedTerminal);
         }
 
-        renderConnections();
-
-        /* Silencers */
-        if (q('silencer-v3')) q('silencer-v3').style.display = silencers['v-3'] ? '' : 'none';
-        if (q('silencer-v5')) q('silencer-v5').style.display = silencers['v-5'] ? '' : 'none';
-
-        /* Workpiece & LEDs */
+        /* Live signal & pneumatic state calculation */
+        var airSupplied = hasConn('p-src', 'v-1', 'air');
         var senPowered = hasConn('psu-24', 'sen-bn', 'bn') && hasConn('psu-0', 'sen-bu', 'bu');
         var senActive = workpiecePresent && senPowered;
         var plcInput = senActive && hasConn('sen-bk', 'plc-i00', 'bk') && hasConn('psu-0', 'plc-m', 'bu');
         var plcOut = plcInput;
         var coilActive = plcOut && hasConn('plc-q00', 'coil-y1-a', 'ctrl24') && hasConn('psu-0', 'coil-y1-b', 'bu');
 
-        if (q('workpiece')) q('workpiece').setAttribute('transform', workpiecePresent ? 'translate(752, 102)' : 'translate(836, 102)');
-        if (q('wp-label')) q('wp-label').textContent = workpiecePresent ? 'Gedetecteerd!' : 'Op afstand';
-        if (q('led-sen')) q('led-sen').setAttribute('fill', senActive ? '#F59E0B' : '#CBD5E1');
-        if (q('led-i00')) q('led-i00').setAttribute('fill', plcInput ? '#F59E0B' : '#CBD5E1');
-        if (q('led-q00')) q('led-q00').setAttribute('fill', plcOut ? '#F59E0B' : '#CBD5E1');
-        if (q('coil-box')) q('coil-box').setAttribute('fill', coilActive ? '#FEF3C7' : '#F8FAFC');
-        if (q('piston-group')) q('piston-group').setAttribute('transform', cylinderExtended ? 'translate(82, 0)' : 'translate(0, 0)');
+        renderConnections(airSupplied, coilActive);
+
+        /* Sintered bronze silencers */
+        if (q('silencer-v3')) q('silencer-v3').style.display = silencers['v-3'] ? '' : 'none';
+        if (q('silencer-v5')) q('silencer-v5').style.display = silencers['v-5'] ? '' : 'none';
+
+        /* Sensor field, sliding workpiece & status pill */
+        var fArcs = q('field-arcs');
+        if (fArcs) {
+          fArcs.classList.toggle('is-powered', senPowered);
+          fArcs.classList.toggle('is-active', senActive);
+        }
+        if (q('workpiece')) {
+          q('workpiece').classList.toggle('is-present', workpiecePresent);
+        }
+        if (q('wp-label')) {
+          q('wp-label').textContent = workpiecePresent ? 'Gedetecteerd!' : 'Op afstand';
+          q('wp-label').setAttribute('fill', workpiecePresent ? '#92400E' : '#475569');
+        }
+        if (q('wp-pill')) {
+          q('wp-pill').setAttribute('fill', workpiecePresent ? '#FEF3C7' : '#F1F5F9');
+          q('wp-pill').setAttribute('stroke', workpiecePresent ? '#F59E0B' : '#CBD5E1');
+        }
+
+        /* Glowing status LEDs */
+        setAmberLed('led-sen', senActive);
+        setAmberLed('led-i00', plcInput);
+        setAmberLed('led-q00', plcOut);
+
+        /* Solenoid Y1 + active ISO 1219-1 switching chamber highlight */
+        if (q('coil-box')) {
+          q('coil-box').setAttribute('fill', coilActive ? '#FEF3C7' : '#F8FAFC');
+          q('coil-box').setAttribute('stroke', coilActive ? '#D97706' : '#1E293B');
+        }
+        if (q('coil-glow')) {
+          q('coil-glow').style.display = coilActive ? '' : 'none';
+        }
+        if (q('y1-pill')) {
+          q('y1-pill').setAttribute('fill', coilActive ? '#D97706' : '#1E293B');
+        }
+        if (q('valve-left')) {
+          q('valve-left').setAttribute('fill', coilActive ? '#DBEAFE' : '#F8FAFC');
+          q('valve-left').setAttribute('stroke', coilActive ? '#0284C7' : '#64748B');
+          q('valve-left').setAttribute('stroke-width', coilActive ? '2.6' : '1.6');
+        }
+        if (q('valve-left-flows')) {
+          q('valve-left-flows').setAttribute('opacity', coilActive ? '1' : '0.42');
+        }
+        if (q('valve-right')) {
+          q('valve-right').setAttribute('fill', coilActive ? '#F8FAFC' : '#DBEAFE');
+          q('valve-right').setAttribute('stroke', coilActive ? '#64748B' : '#0284C7');
+          q('valve-right').setAttribute('stroke-width', coilActive ? '1.6' : '2.6');
+        }
+        if (q('valve-right-flows')) {
+          q('valve-right-flows').setAttribute('opacity', coilActive ? '0.42' : '1');
+        }
+
+        /* Double-acting cylinder piston stroke & pressurized chamber fills */
+        if (q('piston-group')) {
+          q('piston-group').classList.toggle('is-extended', cylinderExtended);
+        }
+        if (q('chamber-group')) {
+          q('chamber-group').classList.toggle('is-extended', cylinderExtended);
+        }
+        var pressA = airSupplied && (
+          (hasConn('v-4', 'cyl-a', 'air') && (coilActive || cylinderExtended)) ||
+          (hasConn('v-2', 'cyl-a', 'air') && !coilActive && !cylinderExtended)
+        );
+        var pressB = airSupplied && (
+          (hasConn('v-2', 'cyl-b', 'air') && !coilActive && !cylinderExtended) ||
+          (hasConn('v-4', 'cyl-b', 'air') && (coilActive || cylinderExtended))
+        );
+        if (q('chamber-a')) {
+          q('chamber-a').setAttribute('fill', pressA ? 'url(#ex2-air-press)' : '#E0F2FE');
+          q('chamber-a').setAttribute('opacity', pressA ? '0.84' : '0.22');
+        }
+        if (q('chamber-b')) {
+          q('chamber-b').setAttribute('fill', pressB ? 'url(#ex2-air-press)' : '#E0F2FE');
+          q('chamber-b').setAttribute('opacity', pressB ? '0.84' : '0.22');
+        }
         if (q('cyl-state')) {
           q('cyl-state').textContent = cylinderExtended ? 'CILINDER: UITGESCHOVEN ✓' : 'CILINDER: INGETROKKEN';
           q('cyl-state').setAttribute('fill', cylinderExtended ? '#065F46' : '#334155');
         }
+        if (q('cyl-state-bg')) {
+          q('cyl-state-bg').setAttribute('fill', cylinderExtended ? '#ECFDF5' : '#F1F5F9');
+          q('cyl-state-bg').setAttribute('stroke', cylinderExtended ? '#6EE7B7' : '#CBD5E1');
+        }
         if (q('sim-status')) {
           q('sim-status').textContent = completed ? 'TEST GESLAAGD ✓' : (workpiecePresent ? 'WERKSTUK ACTIEF' : 'MONTAGEMODUS');
-          q('sim-status').setAttribute('fill', completed ? '#34D399' : '#93C5FD');
+          q('sim-status').setAttribute('fill', completed ? '#34D399' : (workpiecePresent ? '#FCD34D' : '#93C5FD'));
         }
       }
 

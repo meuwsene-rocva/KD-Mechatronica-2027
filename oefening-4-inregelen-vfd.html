@@ -88,6 +88,26 @@
   --kd-touch-min: 44px;
   --kd-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Liberation Sans', Arial, sans-serif;
   --kd-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  /* Industrial Elevation & Surface Polish Tokens (Westpoort Vector System) */
+  --kd-surface-muted: #F8FAFC;
+  --kd-surface-bezel: #F1F5F9;
+  --kd-metal-edge: #CBD5E1;
+  --kd-metal-edge-strong: #94A3B8;
+  --kd-metal-highlight: rgba(255, 255, 255, 0.88);
+
+  --kd-info-accent: #2563EB;
+  --kd-success-accent: #059669;
+  --kd-warning-accent: #D97706;
+  --kd-error-accent: #ED1A3B;
+
+  --kd-shadow-xs: 0 1px 2px rgba(27, 25, 24, 0.05);
+  --kd-shadow-card: 0 1px 2px rgba(27, 25, 24, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  --kd-shadow-card-hover: 0 2px 4px rgba(27, 25, 24, 0.06), 0 10px 22px -4px rgba(15, 23, 42, 0.11);
+  --kd-shadow-inset: inset 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 0 0 1px rgba(148, 163, 184, 0.14);
+  --kd-shadow-header: 0 2px 8px rgba(27, 25, 24, 0.06), 0 1px 2px rgba(27, 25, 24, 0.04);
+  --kd-shadow-btn: 0 1px 2px rgba(27, 25, 24, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --kd-shadow-btn-hover: 0 3px 8px -1px rgba(27, 25, 24, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 *,
@@ -144,9 +164,10 @@ svg [role="button"]:focus-visible {
   position: relative;
   z-index: 20;
   background-color: var(--roc-surface);
+  background-image: none;
   color: var(--roc-dark);
   border-bottom: 2px solid var(--roc-red);
-  box-shadow: var(--kd-shadow-sm);
+  box-shadow: var(--kd-shadow-header);
 }
 
 .kd-header-inner {
@@ -211,7 +232,7 @@ svg [role="button"]:focus-visible {
   aspect-ratio: 1 / 1;
   object-fit: contain;
   border-radius: 6px;
-  box-shadow: 0 1px 2px rgba(27, 25, 24, 0.14);
+  box-shadow: 0 0 0 1px rgba(27, 25, 24, 0.08), 0 2px 6px -1px rgba(27, 25, 24, 0.16);
   flex-shrink: 0;
   border: 0;
   user-select: none;
@@ -229,7 +250,7 @@ svg [role="button"]:focus-visible {
   display: none;
   width: 1px;
   height: 36px;
-  background-color: var(--roc-border);
+  background-color: var(--kd-metal-edge);
   flex-shrink: 0;
 }
 
@@ -251,7 +272,7 @@ svg [role="button"]:focus-visible {
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--roc-red);
   line-height: 1.25;
 }
@@ -353,7 +374,16 @@ svg [role="button"]:focus-visible {
   user-select: none;
   touch-action: manipulation;
   text-decoration: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+
+.kd-btn:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .kd-btn svg {
@@ -364,54 +394,67 @@ svg [role="button"]:focus-visible {
 .kd-btn-primary {
   background-color: var(--roc-red);
   color: #FFFFFF;
-  border-color: var(--roc-red);
+  border-color: var(--roc-red-dark);
+  box-shadow: 0 1px 2px rgba(200, 16, 46, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-.kd-btn-primary:hover {
+.kd-btn-primary:hover:not(:disabled) {
   background-color: var(--roc-red-dark);
   border-color: var(--roc-red-dark);
+  box-shadow: 0 3px 8px -1px rgba(200, 16, 46, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.kd-btn-primary:active:not(:disabled) {
+  box-shadow: 0 1px 2px rgba(200, 16, 46, 0.24);
 }
 
 .kd-btn-dark {
   background-color: var(--roc-dark);
   color: #FFFFFF;
   border-color: var(--roc-dark);
+  box-shadow: 0 1px 2px rgba(27, 25, 24, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-.kd-btn-dark:hover {
+.kd-btn-dark:hover:not(:disabled) {
   background-color: var(--roc-dark-soft);
   border-color: var(--roc-dark-soft);
+  box-shadow: 0 3px 8px -1px rgba(27, 25, 24, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .kd-btn-secondary {
   background-color: var(--roc-surface);
   color: var(--roc-dark);
   border-color: var(--roc-border-strong);
+  box-shadow: var(--kd-shadow-xs);
 }
 
-.kd-btn-secondary:hover {
-  background-color: #F8FAFC;
-  border-color: #94A3B8;
+.kd-btn-secondary:hover:not(:disabled) {
+  background-color: var(--kd-surface-muted);
+  border-color: var(--kd-metal-edge-strong);
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
 }
 
 .kd-btn-reset {
   background-color: var(--roc-surface);
   color: var(--roc-red-dark);
   border-color: var(--roc-red-border);
+  box-shadow: var(--kd-shadow-xs);
 }
 
-.kd-btn-reset:hover {
+.kd-btn-reset:hover:not(:disabled) {
   background-color: var(--roc-red-soft);
   border-color: var(--roc-red);
+  box-shadow: 0 2px 6px rgba(237, 26, 59, 0.14);
 }
 
 .kd-btn-ghost {
   background-color: transparent;
   color: var(--roc-dark);
   border-color: transparent;
+  box-shadow: none;
 }
 
-.kd-btn-ghost:hover {
+.kd-btn-ghost:hover:not(:disabled) {
   background-color: #EEF0F3;
 }
 
@@ -419,11 +462,20 @@ svg [role="button"]:focus-visible {
   background-color: var(--roc-dark);
   color: #FFFFFF;
   border-color: var(--roc-dark);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.26);
+}
+
+.kd-btn-toggle[aria-pressed="true"]:hover:not(:disabled) {
+  background-color: var(--roc-dark-soft);
+  border-color: var(--roc-dark-soft);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
 }
 
 .kd-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 
 /* ==========================================================================
@@ -488,7 +540,7 @@ svg [role="button"]:focus-visible {
 .kd-mistake-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-height: var(--kd-touch-min);
   padding: 6px 12px;
   border-radius: var(--kd-radius-sm);
@@ -497,8 +549,33 @@ svg [role="button"]:focus-visible {
   color: var(--roc-dark);
   font-size: 0.875rem;
   font-weight: 600;
-  box-shadow: var(--kd-shadow-sm);
+  box-shadow: var(--kd-shadow-xs);
   white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.kd-mistake-pill.is-nonzero,
+.kd-mistake-pill[data-has-mistakes="true"],
+.kd-mistake-pill:has(.is-nonzero) {
+  border-color: var(--roc-red-border);
+  background-color: var(--roc-red-soft);
+}
+
+.kd-mistake-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  background-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.kd-mistake-pill.is-nonzero .kd-mistake-dot,
+.kd-mistake-pill[data-has-mistakes="true"] .kd-mistake-dot,
+.kd-mistake-pill:has(.is-nonzero) .kd-mistake-dot {
+  background-color: var(--roc-red);
+  box-shadow: 0 0 0 3px rgba(237, 26, 59, 0.18);
 }
 
 .kd-mistake-label {
@@ -507,13 +584,22 @@ svg [role="button"]:focus-visible {
 }
 
 .kd-mistake-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  background-color: var(--roc-bg);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--roc-dark);
+  line-height: 1.3;
 }
 
 .kd-mistake-value.is-nonzero {
-  color: var(--roc-red-dark);
+  background-color: var(--roc-red-dark);
+  color: #FFFFFF;
 }
 
 /* Workbench Grid — strictly 1 column below 1024px so 960-wide SVGs stay >=718px on 768x1024 iPad */
@@ -547,15 +633,24 @@ svg [role="button"]:focus-visible {
   background-color: var(--roc-surface);
   border: 1px solid var(--roc-border);
   border-radius: var(--kd-radius-md);
-  box-shadow: var(--kd-shadow-sm);
+  box-shadow: var(--kd-shadow-card);
   padding: 14px;
   min-width: 0;
   overflow-wrap: break-word;
 }
 
+.kd-checklist-card,
+.kd-side-card {
+  border-color: var(--roc-border);
+  box-shadow: var(--kd-shadow-card);
+}
+
 .kd-workplace-card {
   padding: 8px;
   overflow: hidden;
+  background-color: var(--kd-surface-muted);
+  border-color: var(--kd-metal-edge);
+  box-shadow: var(--kd-shadow-card), inset 0 1px 0 var(--kd-metal-highlight);
 }
 
 @media (min-width: 1024px) {
@@ -569,6 +664,11 @@ svg [role="button"]:focus-visible {
   width: 100%;
   height: auto;
   max-width: 100%;
+}
+
+.kd-workplace-card > svg[data-testid="workplace-svg"] {
+  border-radius: calc(var(--kd-radius-md) - 4px);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
 }
 
 .kd-controls-slot,
@@ -587,7 +687,8 @@ svg [role="button"]:focus-visible {
 /* ==========================================================================
    Feedback Banner (Attribute-driven for 100% online + offline parity)
    ========================================================================== */
-[data-testid="feedback-banner"] {
+[data-testid="feedback-banner"],
+.kd-feedback {
   flex: 1 1 auto;
   min-width: 0;
   max-width: 100%;
@@ -597,45 +698,87 @@ svg [role="button"]:focus-visible {
   padding: 10px 14px;
   border-radius: var(--kd-radius-md);
   border: 1px solid var(--kd-info-border);
+  border-left-width: 4px;
+  border-left-color: var(--kd-info-accent);
   background-color: var(--kd-info-bg);
   color: var(--kd-info-text);
   font-size: 0.9rem;
   line-height: 1.45;
   overflow-wrap: anywhere;
+  box-shadow: var(--kd-shadow-xs);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
-[data-testid="feedback-banner"][data-tone="info"] {
+[data-testid="feedback-banner"][data-tone="info"],
+.kd-feedback[data-tone="info"] {
   background-color: var(--kd-info-bg);
   border-color: var(--kd-info-border);
+  border-left-color: var(--kd-info-accent);
   color: var(--kd-info-text);
 }
 
-[data-testid="feedback-banner"][data-tone="success"] {
+[data-testid="feedback-banner"][data-tone="success"],
+.kd-feedback[data-tone="success"] {
   background-color: var(--kd-success-bg);
   border-color: var(--kd-success-border);
+  border-left-color: var(--kd-success-accent);
   color: var(--kd-success-text);
 }
 
-[data-testid="feedback-banner"][data-tone="warning"] {
+[data-testid="feedback-banner"][data-tone="warning"],
+.kd-feedback[data-tone="warning"] {
   background-color: var(--kd-warning-bg);
   border-color: var(--kd-warning-border);
+  border-left-color: var(--kd-warning-accent);
   color: var(--kd-warning-text);
 }
 
-[data-testid="feedback-banner"][data-tone="error"] {
+[data-testid="feedback-banner"][data-tone="error"],
+.kd-feedback[data-tone="error"] {
   background-color: var(--kd-error-bg);
-  border-color: var(--roc-red);
+  border-color: var(--kd-error-border);
+  border-left-color: var(--roc-red);
   color: var(--kd-error-text);
 }
 
 .kd-feedback-icon {
   flex-shrink: 0;
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 1px;
+  margin-top: 0;
+  background-color: var(--kd-info-accent);
+  color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+}
+
+.kd-feedback-icon svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+[data-testid="feedback-banner"][data-tone="info"] .kd-feedback-icon,
+.kd-feedback[data-tone="info"] .kd-feedback-icon {
+  background-color: var(--kd-info-accent);
+}
+
+[data-testid="feedback-banner"][data-tone="success"] .kd-feedback-icon,
+.kd-feedback[data-tone="success"] .kd-feedback-icon {
+  background-color: var(--kd-success-accent);
+}
+
+[data-testid="feedback-banner"][data-tone="warning"] .kd-feedback-icon,
+.kd-feedback[data-tone="warning"] .kd-feedback-icon {
+  background-color: var(--kd-warning-accent);
+}
+
+[data-testid="feedback-banner"][data-tone="error"] .kd-feedback-icon,
+.kd-feedback[data-tone="error"] .kd-feedback-icon {
+  background-color: var(--roc-red);
 }
 
 .kd-feedback-content {
@@ -667,7 +810,7 @@ svg [role="button"]:focus-visible {
   font-family: var(--kd-font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  background-color: rgba(255, 255, 255, 0.75);
+  background-color: rgba(255, 255, 255, 0.88);
   border: 1px solid currentColor;
   overflow-wrap: anywhere;
 }
@@ -708,13 +851,20 @@ svg [role="button"]:focus-visible {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--roc-muted);
+  transition: color 0.2s ease;
+}
+
+.kd-checklist-card[data-complete="true"] .kd-checklist-progress,
+.kd-checklist-card.is-complete .kd-checklist-progress {
+  color: var(--kd-success-text);
 }
 
 .kd-progress-track {
-  height: 6px;
+  height: 7px;
   width: 100%;
   border-radius: 9999px;
-  background-color: #E5E7EB;
+  background-color: #E2E8F0;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
   overflow: hidden;
   margin-bottom: 10px;
 }
@@ -724,10 +874,21 @@ svg [role="button"]:focus-visible {
   width: 0%;
   border-radius: 9999px;
   background-color: var(--roc-red);
-  transition: width 0.25s ease;
+  background-image: linear-gradient(90deg, var(--roc-red), #F43F5E);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
 }
 
-[data-testid="progress-checklist"] {
+.kd-progress-fill[data-complete="true"],
+.kd-progress-fill.is-complete,
+.kd-progress-fill[style*="width: 100%"],
+.kd-checklist-card[data-complete="true"] .kd-progress-fill,
+.kd-checklist-card.is-complete .kd-progress-fill {
+  background-color: var(--kd-success-accent);
+  background-image: linear-gradient(90deg, #059669, #10B981);
+}
+
+[data-testid="progress-checklist"],
+.kd-checklist {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -736,7 +897,8 @@ svg [role="button"]:focus-visible {
   gap: 6px;
 }
 
-[data-testid="checklist-item"] {
+[data-testid="checklist-item"],
+.kd-check-item {
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -749,6 +911,18 @@ svg [role="button"]:focus-visible {
   font-size: 0.84rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+[data-testid="checklist-item"][data-active="true"],
+[data-testid="checklist-item"].kd-step-active,
+[data-testid="checklist-item"][data-done="false"]:not([data-active]):first-child {
+  background-color: var(--roc-surface);
+  border-color: var(--roc-red-border);
+  border-left: 3px solid var(--roc-red);
+  color: var(--roc-dark);
+  font-weight: 600;
+  box-shadow: var(--kd-shadow-xs);
 }
 
 [data-testid="checklist-item"][data-done="true"] {
@@ -766,18 +940,52 @@ svg [role="button"]:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   border: 1.5px solid #94A3B8;
   background-color: var(--roc-surface);
   color: transparent;
   margin-top: 1px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kd-check-icon svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+[data-testid="checklist-item"][data-active="true"] .kd-check-icon,
+[data-testid="checklist-item"].kd-step-active .kd-check-icon,
+[data-testid="checklist-item"][data-done="false"]:not([data-active]):first-child .kd-check-icon {
+  border-color: var(--roc-red);
+  background-color: var(--roc-red-soft);
+}
+
+[data-testid="checklist-item"][data-active="true"] .kd-check-icon::after,
+[data-testid="checklist-item"].kd-step-active .kd-check-icon::after,
+[data-testid="checklist-item"][data-done="false"]:not([data-active]):first-child .kd-check-icon::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--roc-red);
+  animation: kd-active-dot 1.8s ease-in-out infinite;
 }
 
 [data-testid="checklist-item"][data-done="true"] .kd-check-icon {
   background-color: #059669;
   border-color: #059669;
   color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(5, 150, 105, 0.28);
+}
+
+[data-testid="checklist-item"][data-done="true"] .kd-check-icon::after {
+  content: none;
 }
 
 .kd-check-text {
@@ -924,7 +1132,9 @@ svg [role="button"]:focus-visible {
   align-items: center;
   justify-content: center;
   padding: 12px;
-  background-color: rgba(27, 25, 24, 0.58);
+  background-color: rgba(27, 25, 24, 0.56);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
 }
 
 @media (min-width: 640px) {
@@ -934,7 +1144,8 @@ svg [role="button"]:focus-visible {
   }
 }
 
-.kd-modal-panel {
+.kd-modal-panel,
+.kd-modal {
   width: 100%;
   max-width: 760px;
   max-height: calc(100vh - 28px);
@@ -943,9 +1154,37 @@ svg [role="button"]:focus-visible {
   background-color: var(--roc-surface);
   color: var(--roc-dark);
   border-radius: var(--kd-radius-lg);
-  border: 1px solid var(--roc-border);
-  box-shadow: var(--kd-shadow-md);
+  border: 1px solid var(--kd-metal-edge);
+  box-shadow: var(--kd-shadow-md), 0 0 0 1px rgba(15, 23, 42, 0.06);
   overflow: hidden;
+}
+
+@keyframes kd-backdrop-in {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+@keyframes kd-modal-in {
+  from {
+    opacity: 0.15;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kd-modal-backdrop,
+  [data-testid="glossary-modal"] {
+    animation: kd-backdrop-in 0.14s ease-out;
+  }
+
+  .kd-modal-panel,
+  .kd-modal {
+    animation: kd-modal-in 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 .kd-modal-header {
@@ -1066,15 +1305,18 @@ svg [role="button"]:focus-visible {
   color: var(--roc-muted);
 }
 
-.kd-glossary-card {
+.kd-glossary-card,
+.kd-norm-card {
   padding: 12px 14px;
   border-radius: var(--kd-radius-sm);
   border: 1px solid var(--roc-border);
   border-left: 4px solid var(--roc-border-strong);
   background-color: var(--roc-surface);
+  box-shadow: var(--kd-shadow-xs);
 }
 
-.kd-glossary-card.is-relevant {
+.kd-glossary-card.is-relevant,
+.kd-norm-card.is-relevant {
   border-left-color: var(--roc-red);
   background-color: #FFFDFD;
 }
@@ -1084,7 +1326,7 @@ svg [role="button"]:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .kd-glossary-norm {
@@ -1092,6 +1334,7 @@ svg [role="button"]:focus-visible {
   padding: 1px 7px;
   border-radius: 6px;
   background-color: #F3F4F6;
+  border: 1px solid var(--roc-border);
   color: var(--roc-dark);
   font-family: var(--kd-font-mono);
   font-size: 0.74rem;
@@ -1100,12 +1343,80 @@ svg [role="button"]:focus-visible {
 
 .kd-glossary-cat {
   display: inline-block;
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: 9999px;
   background-color: var(--roc-red-soft);
+  border: 1px solid var(--roc-red-border);
   color: var(--roc-red-dark);
   font-size: 0.72rem;
   font-weight: 600;
+}
+
+/* Normalized category color accents (6 KD Mechatronica domains) */
+.kd-glossary-card[data-category="veiligheid"],
+.kd-norm-card[data-category="veiligheid"] {
+  border-left-color: var(--roc-red);
+}
+.kd-glossary-card[data-category="veiligheid"] .kd-glossary-cat,
+.kd-norm-card[data-category="veiligheid"] .kd-glossary-cat {
+  background-color: #FEF2F4;
+  border-color: #FACCD3;
+  color: #B91C1C;
+}
+
+.kd-glossary-card[data-category="pneumatiek"],
+.kd-norm-card[data-category="pneumatiek"] {
+  border-left-color: #0284C7;
+}
+.kd-glossary-card[data-category="pneumatiek"] .kd-glossary-cat,
+.kd-norm-card[data-category="pneumatiek"] .kd-glossary-cat {
+  background-color: #E0F2FE;
+  border-color: #BAE6FD;
+  color: #0369A1;
+}
+
+.kd-glossary-card[data-category="elektrotechniek"],
+.kd-norm-card[data-category="elektrotechniek"] {
+  border-left-color: #4F46E5;
+}
+.kd-glossary-card[data-category="elektrotechniek"] .kd-glossary-cat,
+.kd-norm-card[data-category="elektrotechniek"] .kd-glossary-cat {
+  background-color: #EEF2FF;
+  border-color: #C7D2FE;
+  color: #3730A3;
+}
+
+.kd-glossary-card[data-category="aandrijftechniek"],
+.kd-norm-card[data-category="aandrijftechniek"] {
+  border-left-color: #0D9488;
+}
+.kd-glossary-card[data-category="aandrijftechniek"] .kd-glossary-cat,
+.kd-norm-card[data-category="aandrijftechniek"] .kd-glossary-cat {
+  background-color: #CCFBF1;
+  border-color: #99F6E4;
+  color: #115E59;
+}
+
+.kd-glossary-card[data-category="storingzoeken"],
+.kd-norm-card[data-category="storingzoeken"] {
+  border-left-color: #D97706;
+}
+.kd-glossary-card[data-category="storingzoeken"] .kd-glossary-cat,
+.kd-norm-card[data-category="storingzoeken"] .kd-glossary-cat {
+  background-color: #FEF3C7;
+  border-color: #FDE68A;
+  color: #92400E;
+}
+
+.kd-glossary-card[data-category="wet-milieuregelgeving"],
+.kd-norm-card[data-category="wet-milieuregelgeving"] {
+  border-left-color: #059669;
+}
+.kd-glossary-card[data-category="wet-milieuregelgeving"] .kd-glossary-cat,
+.kd-norm-card[data-category="wet-milieuregelgeving"] .kd-glossary-cat {
+  background-color: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #065F46;
 }
 
 .kd-glossary-title {
@@ -1206,7 +1517,8 @@ html.embed-mode .kd-workplace-card {
   padding: 8px 10px;
 }
 
-html.embed-mode [data-testid="feedback-banner"] {
+html.embed-mode [data-testid="feedback-banner"],
+html.embed-mode .kd-feedback {
   padding: 8px 12px;
 }
 
@@ -1245,14 +1557,148 @@ html.embed-mode [data-testid="feedback-banner"] {
   animation: kd-check-pop 0.28s ease-out;
 }
 
+/* ==========================================================================
+   Industrial SVG Micro-Animations & Interactive Hotspot Utilities (Pure CSS)
+   ========================================================================== */
+@keyframes kd-active-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes kd-belt-scroll {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes kd-flow-dash {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes kd-beacon-pulse {
+  0%, 100% {
+    opacity: 1;
+    stroke-opacity: 0.95;
+    stroke-width: 2px;
+  }
+  50% {
+    opacity: 0.55;
+    stroke-opacity: 0.4;
+    stroke-width: 3.5px;
+  }
+}
+
+@keyframes kd-led-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.62; }
+}
+
+@keyframes kd-spin-360 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kd-air-bleed {
+  0% {
+    opacity: 0.85;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 0.35;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes kd-heat-shimmer {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(-4px);
+  }
+}
+
+.kd-anim-belt {
+  animation: kd-belt-scroll var(--kd-belt-duration, 0.9s) linear infinite;
+}
+
+.kd-anim-flow {
+  animation: kd-flow-dash var(--kd-flow-duration, 1.1s) linear infinite;
+}
+
+/* Strictly opacity & stroke ONLY (zero transform scale) to protect SVG text bounds & hitboxes */
+.kd-anim-beacon {
+  animation: kd-beacon-pulse 1.6s ease-in-out infinite;
+}
+
+/* Opacity-only pulse so SVG presentation filter glow effects are never overridden */
+.kd-anim-led-pulse {
+  animation: kd-led-breathe 2s ease-in-out infinite;
+}
+
+/* Apply only to symmetrical graphic shapes without <text> children */
+.kd-anim-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kd-spin-360 var(--kd-spin-duration, 2.4s) linear infinite;
+}
+
+.kd-anim-bleed {
+  pointer-events: none;
+  animation: kd-air-bleed 1.2s ease-out infinite;
+}
+
+.kd-anim-shimmer {
+  pointer-events: none;
+  animation: kd-heat-shimmer 1.8s ease-in-out infinite;
+}
+
+/* Interactive SVG Hotspot — highlights .kd-hs-ring without shifting getBBox() or hit probes */
+.kd-svg-hotspot {
+  cursor: pointer;
+}
+
+.kd-svg-hotspot .kd-hs-ring {
+  transition: stroke 0.15s ease, stroke-width 0.15s ease, stroke-opacity 0.15s ease;
+}
+
+.kd-svg-hotspot:hover .kd-hs-ring,
+.kd-svg-hotspot:focus-visible .kd-hs-ring {
+  stroke: var(--roc-red);
+  stroke-width: 2.8;
+  stroke-opacity: 1;
+}
+
+.kd-svg-hotspot:focus-visible {
+  outline: 3px solid var(--roc-red);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kd-anim-shake,
   .kd-anim-pulse-ok,
   .kd-anim-check-pop,
+  .kd-anim-belt,
+  .kd-anim-flow,
+  .kd-anim-beacon,
+  .kd-anim-led-pulse,
+  .kd-anim-spin,
+  .kd-anim-bleed,
+  .kd-anim-shimmer,
+  .kd-modal-backdrop,
+  .kd-modal-panel,
+  .kd-modal,
   *,
   *::before,
   *::after {
     animation: none !important;
+    animation-play-state: paused !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
@@ -1261,6 +1707,11 @@ html.embed-mode [data-testid="feedback-banner"] {
 /* ==========================================================================
    Certificate & A4 Portrait Print Support
    ========================================================================== */
+[data-testid="certificate-view"] {
+  background-color: var(--roc-surface);
+  background-image: none;
+}
+
 [data-testid="cert-logo"] {
   display: block;
   height: 68px;
@@ -1268,6 +1719,7 @@ html.embed-mode [data-testid="feedback-banner"] {
   aspect-ratio: 1 / 1;
   object-fit: contain;
   border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(27, 25, 24, 0.14);
   border: 0;
 }
 
@@ -1327,12 +1779,27 @@ html.embed-mode [data-testid="feedback-banner"] {
   .no-print,
   [data-testid="app-header"],
   [data-testid="app-footer"],
-  [data-testid="glossary-modal"] {
+  [data-testid="glossary-modal"],
+  .kd-modal-backdrop {
     display: none !important;
+  }
+
+  .kd-anim-belt,
+  .kd-anim-flow,
+  .kd-anim-beacon,
+  .kd-anim-led-pulse,
+  .kd-anim-spin,
+  .kd-anim-bleed,
+  .kd-anim-shimmer {
+    animation: none !important;
   }
 
   .print-only {
     display: block !important;
+  }
+
+  [data-testid="cert-logo"] {
+    box-shadow: none !important;
   }
 
   [data-testid="completion-banner"] {
@@ -1353,6 +1820,7 @@ html.embed-mode [data-testid="feedback-banner"] {
     border-radius: 6px !important;
     box-shadow: none !important;
     background: #FFFFFF !important;
+    background-image: none !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
@@ -2527,8 +2995,9 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
     return node;
   }
 
-  function makeIcon(paths, size) {
+  function makeIcon(paths, size, strokeWidth) {
     var sz = size || 18;
+    var sw = strokeWidth || 2;
     var ns = getSvgNs();
     var svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('width', String(sz));
@@ -2536,7 +3005,7 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('fill', 'none');
     svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-width', String(sw));
     svg.setAttribute('stroke-linecap', 'round');
     svg.setAttribute('stroke-linejoin', 'round');
     svg.setAttribute('aria-hidden', 'true');
@@ -2579,27 +3048,31 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
 
   function iconTone(tone) {
     if (tone === 'success') {
-      return makeIcon(['M20 6L9 17l-5-5'], 18);
+      return makeIcon(['M20 6L9 17l-5-5'], 16, 2.2);
     }
     if (tone === 'error') {
       return makeIcon([
         'M12 9v4',
         'M12 17h.01',
         'M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'
-      ], 18);
+      ], 16, 2.2);
     }
     if (tone === 'warning') {
       return makeIcon([
         'M12 9v4',
         'M12 17h.01',
         'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z'
-      ], 18);
+      ], 16, 2.2);
     }
     return makeIcon([
       'M12 16v-4',
       'M12 8h.01',
       'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z'
-    ], 18);
+    ], 16, 2.2);
+  }
+
+  function iconCheck() {
+    return makeIcon(['M20 6L9 17l-5-5'], 13, 3);
   }
 
   function resolveLogoUri(explicitUri) {
@@ -2658,6 +3131,277 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
   }
 
   /* ------------------------------------------------------------------------
+     4b. Shared Prefixed Industrial SVG <defs> Library (39 Canonical Keys)
+         Zero external URIs; every emitted element id is strictly prefix + '-' + key.
+     ------------------------------------------------------------------------ */
+  var INDUSTRIAL_DEF_PREFIX_RE = /^[A-Za-z](?:[A-Za-z0-9_-]*[A-Za-z0-9])?$/;
+
+  var INDUSTRIAL_DEF_KEYS = Object.freeze([
+    'wall-shop',
+    'floor-shop',
+    'cabinet',
+    'anthracite',
+    'steel-v',
+    'steel-h',
+    'chrome-rod',
+    'motor-blue',
+    'brass',
+    'bronze',
+    'roc-red',
+    'safety-yellow',
+    'pneumatic-blue',
+    'oled-screen',
+    'conveyor-belt',
+    'cardboard',
+    'glass-sheen',
+    'ceramic',
+    'led-green',
+    'led-amber',
+    'led-red',
+    'led-off',
+    'estop-cap',
+    'oil-sheen',
+    'gauge-face',
+    'heat-tint',
+    'hazard-stripe',
+    'pe-stripe',
+    'grid-blueprint',
+    't-slot',
+    'shadow-sm',
+    'shadow-md',
+    'glow-green',
+    'glow-amber',
+    'glow-red',
+    'glow-cyan',
+    'arrow-blue',
+    'arrow-dark',
+    'arrow-red'
+  ]);
+
+  function svgStops(stops) {
+    var out = '';
+    for (var i = 0; i < stops.length; i++) {
+      var st = stops[i];
+      out += '<stop offset="' + st[0] + '" stop-color="' + st[1] + '"';
+      if (st.length > 2 && st[2] !== null && typeof st[2] !== 'undefined') {
+        out += ' stop-opacity="' + st[2] + '"';
+      }
+      out += '/>';
+    }
+    return out;
+  }
+
+  function svgLinGrad(id, x1, y1, x2, y2, stops) {
+    return (
+      '<linearGradient id="' + id + '" x1="' + x1 + '" y1="' + y1 +
+      '" x2="' + x2 + '" y2="' + y2 + '">' + svgStops(stops) + '</linearGradient>'
+    );
+  }
+
+  function svgRadGrad(id, cx, cy, r, stops) {
+    return (
+      '<radialGradient id="' + id + '" cx="' + cx + '" cy="' + cy +
+      '" r="' + r + '">' + svgStops(stops) + '</radialGradient>'
+    );
+  }
+
+  function svgDropShadow(id, dy, stdDev, opacity) {
+    return (
+      '<filter id="' + id + '" x="-20%" y="-20%" width="140%" height="140%">' +
+      '<feDropShadow dx="0" dy="' + dy + '" stdDeviation="' + stdDev +
+      '" flood-color="#0F172A" flood-opacity="' + opacity + '"/>' +
+      '</filter>'
+    );
+  }
+
+  function svgGlowFilter(id, color, opacity, stdDev) {
+    return (
+      '<filter id="' + id + '" x="-20%" y="-20%" width="140%" height="140%">' +
+      '<feGaussianBlur in="SourceAlpha" stdDeviation="' + stdDev + '" result="b"/>' +
+      '<feFlood flood-color="' + color + '" flood-opacity="' + opacity + '" result="c"/>' +
+      '<feComposite in="c" in2="b" operator="in" result="g"/>' +
+      '<feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+      '</filter>'
+    );
+  }
+
+  function svgArrowMarker(id, fill) {
+    return (
+      '<marker id="' + id + '" viewBox="0 0 9 9" refX="7.5" refY="4.5" ' +
+      'markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">' +
+      '<path d="M1,1 L8,4.5 L1,8 Z" fill="' + fill + '"/>' +
+      '</marker>'
+    );
+  }
+
+  var INDUSTRIAL_DEF_BUILDERS = Object.create(null);
+  /* 18 Linear Gradients */
+  INDUSTRIAL_DEF_BUILDERS['wall-shop'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#F8FAFC'], ['65%', '#F1F5F9'], ['100%', '#E2E8F0']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['floor-shop'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#E2E8F0'], ['55%', '#CBD5E1'], ['100%', '#B8C4D4']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['cabinet'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#F8FAFC'], ['35%', '#EEF2F6'], ['82%', '#E2E8F0'], ['100%', '#CBD5E1']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['anthracite'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#3A3735'], ['40%', '#262423'], ['82%', '#1B1918'], ['100%', '#111010']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['steel-v'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#E2E8F0'], ['22%', '#F8FAFC'], ['52%', '#CBD5E1'], ['84%', '#94A3B8'], ['100%', '#B8C4D4']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['steel-h'] = function (id) {
+    return svgLinGrad(id, 0, 0, 1, 0, [['0%', '#CBD5E1'], ['25%', '#F8FAFC'], ['55%', '#E2E8F0'], ['85%', '#94A3B8'], ['100%', '#CBD5E1']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['chrome-rod'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#94A3B8'], ['26%', '#FFFFFF'], ['48%', '#E2E8F0'], ['76%', '#64748B'], ['100%', '#CBD5E1']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['motor-blue'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#60A5FA'], ['24%', '#2563EB'], ['62%', '#1D4ED8'], ['100%', '#1E3A8A']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['brass'] = function (id) {
+    return svgLinGrad(id, 0, 0, 1, 1, [['0%', '#FEF08A'], ['32%', '#EAB308'], ['68%', '#CA8A04'], ['100%', '#854D0E']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['bronze'] = function (id) {
+    return svgLinGrad(id, 0, 0, 1, 0, [['0%', '#FDE68A'], ['30%', '#D97706'], ['68%', '#B45309'], ['100%', '#78350F']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['roc-red'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#F43F5E'], ['42%', '#ED1A3B'], ['85%', '#C8102E'], ['100%', '#9F1239']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['safety-yellow'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#FEF08A'], ['42%', '#FACC15'], ['85%', '#EAB308'], ['100%', '#CA8A04']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['pneumatic-blue'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#7DD3FC'], ['35%', '#0EA5E9'], ['75%', '#0284C7'], ['100%', '#0369A1']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['oled-screen'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#1E293B'], ['35%', '#0F172A'], ['100%', '#020617']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['conveyor-belt'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#475569'], ['25%', '#334155'], ['75%', '#1E293B'], ['100%', '#0F172A']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['cardboard'] = function (id) {
+    return svgLinGrad(id, 0, 0, 1, 1, [['0%', '#E6B887'], ['45%', '#D49B63'], ['85%', '#B87D44'], ['100%', '#9A6330']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['glass-sheen'] = function (id) {
+    return svgLinGrad(id, 0, 0, 1, 1, [['0%', '#FFFFFF', '0.72'], ['40%', '#E0F2FE', '0.32'], ['75%', '#BAE6FD', '0.18'], ['100%', '#FFFFFF', '0.45']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['ceramic'] = function (id) {
+    return svgLinGrad(id, 0, 0, 0, 1, [['0%', '#FFFDF7'], ['48%', '#F5EFE0'], ['86%', '#E7DEC8'], ['100%', '#D6C9AD']]);
+  };
+
+  /* 8 Radial Gradients */
+  INDUSTRIAL_DEF_BUILDERS['led-green'] = function (id) {
+    return svgRadGrad(id, '38%', '35%', '65%', [['0%', '#DCFCE7'], ['35%', '#4ADE80'], ['72%', '#16A34A'], ['100%', '#14532D']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['led-amber'] = function (id) {
+    return svgRadGrad(id, '38%', '35%', '65%', [['0%', '#FEF9C3'], ['35%', '#FBBF24'], ['74%', '#D97706'], ['100%', '#78350F']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['led-red'] = function (id) {
+    return svgRadGrad(id, '38%', '35%', '65%', [['0%', '#FEE2E2'], ['34%', '#F87171'], ['72%', '#DC2626'], ['100%', '#7F1D1D']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['led-off'] = function (id) {
+    return svgRadGrad(id, '38%', '35%', '65%', [['0%', '#64748B'], ['45%', '#475569'], ['100%', '#1E293B']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['estop-cap'] = function (id) {
+    return svgRadGrad(id, '35%', '30%', '70%', [['0%', '#FCA5A5'], ['26%', '#EF4444'], ['66%', '#DC2626'], ['100%', '#991B1B']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['oil-sheen'] = function (id) {
+    return svgRadGrad(id, '42%', '40%', '62%', [['0%', '#FDE68A', '0.88'], ['34%', '#D97706', '0.8'], ['68%', '#78350F', '0.78'], ['100%', '#312E81', '0.62']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['gauge-face'] = function (id) {
+    return svgRadGrad(id, '48%', '42%', '58%', [['0%', '#FFFFFF'], ['68%', '#F8FAFC'], ['92%', '#E2E8F0'], ['100%', '#CBD5E1']]);
+  };
+  INDUSTRIAL_DEF_BUILDERS['heat-tint'] = function (id) {
+    return svgRadGrad(id, '50%', '50%', '55%', [['0%', '#F59E0B', '0.65'], ['45%', '#A855F7', '0.55'], ['78%', '#2563EB', '0.45'], ['100%', '#1E3A8A', '0']]);
+  };
+
+  /* 4 Patterns */
+  INDUSTRIAL_DEF_BUILDERS['hazard-stripe'] = function (id) {
+    return (
+      '<pattern id="' + id + '" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<rect width="14" height="14" fill="#FACC15"/>' +
+      '<rect width="7" height="14" fill="#1B1918"/>' +
+      '</pattern>'
+    );
+  };
+  INDUSTRIAL_DEF_BUILDERS['pe-stripe'] = function (id) {
+    return (
+      '<pattern id="' + id + '" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<rect width="10" height="10" fill="#FACC15"/>' +
+      '<rect width="5" height="10" fill="#16A34A"/>' +
+      '</pattern>'
+    );
+  };
+  INDUSTRIAL_DEF_BUILDERS['grid-blueprint'] = function (id) {
+    return (
+      '<pattern id="' + id + '" width="20" height="20" patternUnits="userSpaceOnUse">' +
+      '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="#94A3B8" stroke-width="0.6" stroke-opacity="0.22"/>' +
+      '</pattern>'
+    );
+  };
+  INDUSTRIAL_DEF_BUILDERS['t-slot'] = function (id) {
+    return (
+      '<pattern id="' + id + '" width="24" height="28" patternUnits="userSpaceOnUse">' +
+      '<rect width="24" height="28" fill="#E2E8F0"/>' +
+      '<rect y="0" width="24" height="2" fill="#F8FAFC" fill-opacity="0.7"/>' +
+      '<rect y="11" width="24" height="6" fill="#94A3B8"/>' +
+      '<rect y="12.5" width="24" height="3" fill="#475569"/>' +
+      '<rect y="17" width="24" height="1.5" fill="#F8FAFC" fill-opacity="0.8"/>' +
+      '</pattern>'
+    );
+  };
+
+  /* 6 Filters (all strictly x="-20%" y="-20%" width="140%" height="140%") */
+  INDUSTRIAL_DEF_BUILDERS['shadow-sm'] = function (id) { return svgDropShadow(id, '1.5', '1.8', '0.16'); };
+  INDUSTRIAL_DEF_BUILDERS['shadow-md'] = function (id) { return svgDropShadow(id, '4', '3.5', '0.22'); };
+  INDUSTRIAL_DEF_BUILDERS['glow-green'] = function (id) { return svgGlowFilter(id, '#22C55E', '0.72', '2.4'); };
+  INDUSTRIAL_DEF_BUILDERS['glow-amber'] = function (id) { return svgGlowFilter(id, '#F59E0B', '0.72', '2.4'); };
+  INDUSTRIAL_DEF_BUILDERS['glow-red'] = function (id) { return svgGlowFilter(id, '#EF4444', '0.75', '2.5'); };
+  INDUSTRIAL_DEF_BUILDERS['glow-cyan'] = function (id) { return svgGlowFilter(id, '#38BDF8', '0.75', '2.4'); };
+
+  /* 3 Markers */
+  INDUSTRIAL_DEF_BUILDERS['arrow-blue'] = function (id) { return svgArrowMarker(id, '#0284C7'); };
+  INDUSTRIAL_DEF_BUILDERS['arrow-dark'] = function (id) { return svgArrowMarker(id, '#1B1918'); };
+  INDUSTRIAL_DEF_BUILDERS['arrow-red'] = function (id) { return svgArrowMarker(id, '#ED1A3B'); };
+
+  function buildIndustrialDefs(prefix, keys) {
+    if (typeof prefix !== 'string' || !INDUSTRIAL_DEF_PREFIX_RE.test(prefix)) {
+      throw new TypeError(
+        'KDShell.buildIndustrialDefs: prefix must be a non-empty alphanumeric/hyphen identifier starting with a letter.'
+      );
+    }
+
+    var requested;
+    if (typeof keys === 'undefined' || keys === null) {
+      requested = INDUSTRIAL_DEF_KEYS;
+    } else if (Array.isArray(keys)) {
+      requested = keys;
+    } else if (typeof keys === 'string') {
+      requested = [keys];
+    } else {
+      return '';
+    }
+
+    var parts = [];
+    var seen = Object.create(null);
+    for (var i = 0; i < requested.length; i++) {
+      var key = requested[i];
+      if (typeof key !== 'string' || seen[key]) {
+        continue;
+      }
+      var builder = INDUSTRIAL_DEF_BUILDERS[key];
+      if (typeof builder !== 'function') {
+        continue;
+      }
+      seen[key] = true;
+      parts.push(builder(prefix + '-' + key));
+    }
+    return parts.join('');
+  }
+
+  /* ------------------------------------------------------------------------
      5. Tap-Accessible Glossary Modal (Singleton, Focus Trap, Escape & Backdrop)
      ------------------------------------------------------------------------ */
   var glossaryState = {
@@ -2712,6 +3456,17 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
     }
   }
 
+  function normalizeCategorySlug(category) {
+    if (typeof category !== 'string' || !category.trim()) {
+      return '';
+    }
+    return category
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
   function buildGlossaryCard(entry, isRelevant) {
     var pointsEl = null;
     if (Array.isArray(entry.keyPoints) && entry.keyPoints.length > 0) {
@@ -2731,11 +3486,14 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       codesEl = el('div', { className: 'kd-glossary-codes' }, codeNodes);
     }
 
+    var catSlug = normalizeCategorySlug(entry && entry.category);
+
     return el(
       'article',
       {
         className: 'kd-glossary-card' + (isRelevant ? ' is-relevant' : ''),
-        'data-glossary-id': entry.id
+        'data-glossary-id': entry.id,
+        'data-category': catSlug || null
       },
       [
         el('div', { className: 'kd-glossary-meta' }, [
@@ -3045,6 +3803,7 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       storage: storage,
       kdMeta: kdMeta,
       mode: mode,
+      buildIndustrialDefs: buildIndustrialDefs,
       openGlossary: function (topicIds) {
         var topics = typeof topicIds !== 'undefined' ? topicIds : defaultTopics;
         return openGlossary(topics, { sound: sound, kdCodes: activeKdCodes });
@@ -3378,10 +4137,18 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       className: 'kd-mistake-value',
       text: '0'
     });
-    var mistakePillEl = el('div', { className: 'kd-mistake-pill' }, [
-      el('span', { className: 'kd-mistake-label', text: 'Fouten:' }),
-      mistakeCountEl
-    ]);
+    var mistakePillEl = el(
+      'div',
+      {
+        className: 'kd-mistake-pill',
+        'data-has-mistakes': 'false'
+      },
+      [
+        el('span', { className: 'kd-mistake-dot', 'aria-hidden': 'true' }),
+        el('span', { className: 'kd-mistake-label', text: 'Fouten:' }),
+        mistakeCountEl
+      ]
+    );
 
     var statusBarEl = el('div', { className: 'kd-status-bar no-print' }, [
       feedbackBannerEl,
@@ -3405,19 +4172,29 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       className: 'kd-checklist-progress',
       text: '0 / 0'
     });
-    var progressFillEl = el('div', { className: 'kd-progress-fill' });
+    var progressFillEl = el('div', {
+      className: 'kd-progress-fill',
+      'data-complete': 'false'
+    });
     var checklistListEl = el('ol', {
       'data-testid': 'progress-checklist',
       className: 'kd-checklist'
     });
-    var checklistCardEl = el('div', { className: 'kd-card kd-checklist-card' }, [
-      el('div', { className: 'kd-checklist-header' }, [
-        el('h2', { className: 'kd-checklist-title', text: 'Voortgangschecklist' }),
-        progressTextEl
-      ]),
-      el('div', { className: 'kd-progress-track', 'aria-hidden': 'true' }, [progressFillEl]),
-      checklistListEl
-    ]);
+    var checklistCardEl = el(
+      'div',
+      {
+        className: 'kd-card kd-checklist-card',
+        'data-complete': 'false'
+      },
+      [
+        el('div', { className: 'kd-checklist-header' }, [
+          el('h2', { className: 'kd-checklist-title', text: 'Voortgangschecklist' }),
+          progressTextEl
+        ]),
+        el('div', { className: 'kd-progress-track', 'aria-hidden': 'true' }, [progressFillEl]),
+        checklistListEl
+      ]
+    );
 
     var sidebarExtraEl = el('div', { className: 'kd-sidebar-extra' });
     var sidebarColEl = el('aside', { className: 'kd-sidebar-col no-print' }, [
@@ -3463,27 +4240,37 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
 
       checklistListEl.textContent = '';
       var doneCount = 0;
+      var foundActive = false;
 
       for (var i = 0; i < stepsState.length; i++) {
         var step = stepsState[i];
         if (step.done) {
           doneCount++;
         }
+        var isActive = !step.done && !foundActive;
+        if (isActive) {
+          foundActive = true;
+        }
         var wasDone = Boolean(prevDoneById[step.id]);
         var justDone = step.done && !wasDone;
         prevDoneById[step.id] = step.done;
 
-        var iconEl = el('span', {
-          className: 'kd-check-icon' + (justDone ? ' kd-anim-check-pop' : ''),
-          'aria-hidden': 'true',
-          text: step.done ? '✓' : ''
-        });
+        var iconEl = el(
+          'span',
+          {
+            className: 'kd-check-icon' + (justDone ? ' kd-anim-check-pop' : ''),
+            'aria-hidden': 'true'
+          },
+          step.done ? [iconCheck()] : null
+        );
         var itemEl = el(
           'li',
           {
             'data-testid': 'checklist-item',
             'data-step-id': step.id,
-            'data-done': step.done ? 'true' : 'false'
+            'data-done': step.done ? 'true' : 'false',
+            'data-active': isActive ? 'true' : 'false',
+            className: isActive ? 'kd-step-active' : null
           },
           [iconEl, el('span', { className: 'kd-check-text', text: step.label })]
         );
@@ -3493,7 +4280,12 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       var total = stepsState.length;
       progressTextEl.textContent = doneCount + ' / ' + total;
       var pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+      var isComplete = total > 0 && doneCount === total;
       progressFillEl.style.width = pct + '%';
+      progressFillEl.setAttribute('data-complete', isComplete ? 'true' : 'false');
+      progressFillEl.classList.toggle('is-complete', isComplete);
+      checklistCardEl.setAttribute('data-complete', isComplete ? 'true' : 'false');
+      checklistCardEl.classList.toggle('is-complete', isComplete);
     }
 
     function setStepDone(stepId, done) {
@@ -3511,13 +4303,12 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
     function setMistakes(count) {
       var raw = Number(count);
       var n = Number.isFinite(raw) ? Math.max(0, Math.floor(raw)) : 0;
+      var hasMistakes = n > 0;
       mistakes = n;
       mistakeCountEl.textContent = String(n);
-      if (n > 0) {
-        mistakeCountEl.classList.add('is-nonzero');
-      } else {
-        mistakeCountEl.classList.remove('is-nonzero');
-      }
+      mistakeCountEl.classList.toggle('is-nonzero', hasMistakes);
+      mistakePillEl.classList.toggle('is-nonzero', hasMistakes);
+      mistakePillEl.setAttribute('data-has-mistakes', hasMistakes ? 'true' : 'false');
       return mistakes;
     }
 
@@ -3823,6 +4614,8 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
     openGlossary: openGlossary,
     closeGlossary: closeGlossary,
     injectExerciseCss: injectExerciseCss,
+    INDUSTRIAL_DEF_KEYS: INDUSTRIAL_DEF_KEYS,
+    buildIndustrialDefs: buildIndustrialDefs,
     bindActivate: bindActivate,
     bootLocked: bootLocked,
     _activeApp: null
@@ -3837,110 +4630,547 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
 
   global.KD_EXERCISES = global.KD_EXERCISES || {};
 
+  var EX4_SHARED_DEF_KEYS = [
+    'wall-shop',
+    'floor-shop',
+    'anthracite',
+    'steel-v',
+    'steel-h',
+    'chrome-rod',
+    'motor-blue',
+    'brass',
+    'pneumatic-blue',
+    'oled-screen',
+    'conveyor-belt',
+    'cardboard',
+    'glass-sheen',
+    'led-green',
+    'led-amber',
+    'led-red',
+    'led-off',
+    'gauge-face',
+    'pe-stripe',
+    't-slot',
+    'grid-blueprint',
+    'shadow-sm',
+    'shadow-md',
+    'glow-green',
+    'glow-red'
+  ];
+
+  function makeBtnIcon(innerSvg) {
+    return (
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ex4-btn-ico" aria-hidden="true">' +
+      innerSvg +
+      '</svg>'
+    );
+  }
+
+  var BTN_ICONS = {
+    nameplate: makeBtnIcon(
+      '<rect x="3" y="4" width="14" height="11" rx="2" />' +
+      '<line x1="6" y1="8" x2="14" y2="8" />' +
+      '<line x1="6" y1="11.5" x2="11" y2="11.5" />' +
+      '<circle cx="16.5" cy="16.5" r="3.5" fill="none" />' +
+      '<line x1="19.2" y1="19.2" x2="21.5" y2="21.5" />'
+    ),
+    sensor: makeBtnIcon(
+      '<circle cx="12" cy="12" r="7" />' +
+      '<circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />' +
+      '<line x1="12" y1="2.5" x2="12" y2="6" />' +
+      '<line x1="12" y1="18" x2="12" y2="21.5" />' +
+      '<line x1="2.5" y1="12" x2="6" y2="12" />' +
+      '<line x1="18" y1="12" x2="21.5" y2="12" />'
+    ),
+    emc: makeBtnIcon(
+      '<path d="M 12 3 L 19 6 V 12 C 19 16.5 15.8 19.8 12 21 C 8.2 19.8 5 16.5 5 12 V 6 Z" />' +
+      '<line x1="12" y1="8" x2="12" y2="12.5" />' +
+      '<line x1="8.5" y1="12.5" x2="15.5" y2="12.5" />' +
+      '<line x1="9.8" y1="15" x2="14.2" y2="15" />' +
+      '<line x1="11" y1="17.3" x2="13" y2="17.3" />'
+    ),
+    proefrun: makeBtnIcon(
+      '<polygon points="7,4.5 19.5,12 7,19.5" fill="currentColor" stroke="currentColor" stroke-linejoin="round" />'
+    ),
+    logbook: makeBtnIcon(
+      '<rect x="5" y="4" width="14" height="17" rx="2" />' +
+      '<path d="M 9 4 V 2.8 H 15 V 4" />' +
+      '<path d="M 8.5 13 L 11 15.5 L 15.8 10.5" />'
+    )
+  };
+
   var CSS = [
     '.ex4-root .ex4-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }',
-    '.ex4-root .ex4-param-card { padding: 10px 12px; border: 1px solid #E2E5EA; border-radius: 10px; background: #F8FAFC; display: flex; flex-direction: column; gap: 6px; }',
+    '.ex4-root .ex4-param-card { position: relative; padding: 10px 12px; border: 1px solid #E2E5EA; border-radius: 10px; background: #F8FAFC; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.18s ease, background-color 0.18s ease; }',
+    '.ex4-root .ex4-param-card.is-fault { border-color: #FCA5A5; background: #FEF2F2; }',
+    '.ex4-root .ex4-param-card.is-verified { border-color: #6EE7B7; background: #ECFDF5; }',
     '.ex4-root .ex4-param-label { font-size: 0.82rem; font-weight: 700; color: #1B1918; }',
     '.ex4-root .ex4-param-sub { font-size: 0.74rem; color: #52525B; }',
     '.ex4-root .ex4-stepper { display: flex; align-items: center; gap: 6px; }',
     '.ex4-root .ex4-num-input { width: 88px; min-height: 44px; padding: 6px 8px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-family: var(--kd-font-mono); font-size: 0.92rem; font-weight: 700; text-align: center; background: #FFFFFF; color: #1B1918; }',
     '.ex4-root .ex4-step-btn { min-width: 44px; min-height: 44px; padding: 6px 10px; font-size: 1rem; font-weight: 700; }',
+    '.ex4-root .ex4-meter-track { position: relative; height: 5px; border-radius: 9999px; background: #E2E8F0; overflow: hidden; margin-top: 2px; }',
+    '.ex4-root .ex4-meter-zone { position: absolute; top: 0; bottom: 0; background: rgba(16, 185, 129, 0.28); }',
+    '.ex4-root .ex4-meter-fill { position: relative; height: 100%; border-radius: 9999px; background: #2563EB; transition: width 0.2s ease, background-color 0.2s ease; }',
+    '.ex4-root .ex4-param-card.is-fault .ex4-meter-fill { background: #DC2626; }',
+    '.ex4-root .ex4-param-card.is-verified .ex4-meter-fill { background: #059669; }',
     '.ex4-root .ex4-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }',
-    '.ex4-root .ex4-nameplate { background: #1E293B; color: #F8FAFC; border: 3px solid #94A3B8; border-radius: 10px; padding: 14px 16px; font-family: var(--kd-font-mono); font-size: 0.86rem; line-height: 1.55; }',
-    '.ex4-root .ex4-spec-banner { padding: 10px 12px; border-radius: 8px; background: #EFF6FF; border: 1px solid #93C5FD; color: #1E3A8A; font-size: 0.83rem; }'
+    '.ex4-root .ex4-action-btn { gap: 8px; }',
+    '.ex4-root .ex4-btn-ico { flex-shrink: 0; pointer-events: none; display: block; }',
+    '.ex4-root .ex4-pkg { transform-box: fill-box; transform-origin: center; transition: transform 0.40s cubic-bezier(0.22, 1, 0.36, 1); }',
+    '.ex4-root .ex4-dial-needle, .ex4-root .ex4-emc-saddle { transform-origin: 0 0; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }',
+    '.ex4-root .ex4-pad { transition: transform 0.28s ease; }',
+    '.ex4-root .ex4-rod { transition: height 0.28s ease; }',
+    '@keyframes ex4-emi-flash { 0%, 100% { opacity: 0.92; } 50% { opacity: 0.22; } }',
+    '.ex4-root .ex4-emi-pulse { animation: ex4-emi-flash 1.15s ease-in-out infinite; }',
+    '@media (prefers-reduced-motion: reduce) { .ex4-root .ex4-emi-pulse, .ex4-root .ex4-pkg, .ex4-root .ex4-dial-needle, .ex4-root .ex4-emc-saddle, .ex4-root .ex4-pad, .ex4-root .ex4-rod { animation: none !important; animation-play-state: paused !important; transition: none !important; } }',
+    '.ex4-root .ex4-nameplate { position: relative; background: linear-gradient(145deg, #273449 0%, #1E293B 45%, #0F172A 100%); color: #F8FAFC; border: 2.5px solid #94A3B8; border-radius: 10px; padding: 16px 20px; font-family: var(--kd-font-mono); font-size: 0.84rem; line-height: 1.5; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 12px rgba(15, 23, 42, 0.24); }',
+    '.ex4-root .ex4-rivet { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F8FAFC, #94A3B8 60%, #475569); border: 1px solid #334155; }',
+    '.ex4-root .ex4-rivet-tl { top: 8px; left: 8px; }',
+    '.ex4-root .ex4-rivet-tr { top: 8px; right: 8px; }',
+    '.ex4-root .ex4-rivet-bl { bottom: 8px; left: 8px; }',
+    '.ex4-root .ex4-rivet-br { bottom: 8px; right: 8px; }',
+    '.ex4-root .ex4-plate-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1.5px solid #475569; }',
+    '.ex4-root .ex4-plate-brand { font-size: 0.92rem; font-weight: 800; letter-spacing: 0.04em; color: #FFFFFF; }',
+    '.ex4-root .ex4-plate-badges { display: flex; flex-wrap: wrap; gap: 5px; }',
+    '.ex4-root .ex4-plate-badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 4px; border: 1px solid #64748B; background: rgba(15, 23, 42, 0.65); color: #E2E8F0; font-size: 0.72rem; font-weight: 700; }',
+    '.ex4-root .ex4-plate-badge-ie { border-color: #34D399; color: #6EE7B7; }',
+    '.ex4-root .ex4-plate-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(165px, 0.9fr); gap: 14px; align-items: center; }',
+    '@media (max-width: 560px) { .ex4-root .ex4-plate-grid { grid-template-columns: minmax(0, 1fr); } }',
+    '.ex4-root .ex4-plate-specs { display: flex; flex-direction: column; gap: 5px; }',
+    '.ex4-root .ex4-plate-row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 8px; border-radius: 4px; background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(148, 163, 184, 0.22); }',
+    '.ex4-root .ex4-plate-row-hi { background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.45); }',
+    '.ex4-root .ex4-plate-k { color: #94A3B8; font-size: 0.78rem; }',
+    '.ex4-root .ex4-plate-v { color: #F8FAFC; font-weight: 700; text-align: right; }',
+    '.ex4-root .ex4-plate-diag { background: rgba(15, 23, 42, 0.6); border: 1px solid #475569; border-radius: 8px; padding: 8px; display: flex; justify-content: center; }',
+    '.ex4-root .ex4-spec-banner { padding: 10px 12px; border-radius: 8px; background: #EFF6FF; border: 1px solid #93C5FD; color: #1E3A8A; font-size: 0.83rem; line-height: 1.45; }'
   ].join('\n');
 
-  function buildSvg() {
+  function buildHeatsinkFins() {
+    var out = [];
+    for (var x = 36; x <= 231; x += 15) {
+      out.push('    <rect x="' + x + '" y="58" width="8" height="10" rx="1" fill="url(#ex4-heatsink)" />');
+    }
+    return out.join('\n');
+  }
+
+  function buildDialTicks() {
+    var out = [];
+    var pcts = [10, 25, 40, 50, 60, 75, 90, 100];
+    for (var i = 0; i < pcts.length; i++) {
+      var rad = (-125 + (pcts[i] / 100) * 250) * Math.PI / 180;
+      var x1 = (824 + 22.8 * Math.sin(rad)).toFixed(1);
+      var y1 = (114 - 22.8 * Math.cos(rad)).toFixed(1);
+      var x2 = (824 + 25.3 * Math.sin(rad)).toFixed(1);
+      var y2 = (114 - 25.3 * Math.cos(rad)).toFixed(1);
+      out.push('    <line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#475569" stroke-width="1.2" />');
+    }
+    return out.join('\n');
+  }
+
+  function buildPackageMarkup(attrName, x, y, fillId, strokeColor, labelText) {
     return [
-      '<svg data-testid="workplace-svg" viewBox="0 0 960 470" role="img" aria-label="Transportband met 400V motor, frequentieregelaar, fotocel en pneumatische uitwerper">',
+      '  <g data-ex4="' + attrName + '" class="ex4-pkg" style="transform: translate(' + x + 'px, ' + y + 'px);">',
+      '    <polygon points="0,7 6,0 44,0 38,7" fill="#F3D5B5" stroke="' + strokeColor + '" stroke-width="1.2" stroke-linejoin="round" />',
+      '    <polygon points="38,7 44,0 44,39 38,46" fill="#9A6330" stroke="' + strokeColor + '" stroke-width="1.2" stroke-linejoin="round" />',
+      '    <rect x="0" y="7" width="38" height="39" rx="2.5" fill="url(#' + fillId + ')" stroke="' + strokeColor + '" stroke-width="1.6" filter="url(#ex4-shadow-sm)" />',
+      '    <rect x="15" y="7" width="8" height="10" fill="#FEF3C7" fill-opacity="0.82" />',
+      '    <path d="M 6 19 L 6 14 M 4 16 L 6 14 L 8 16 M 11 19 L 11 14 M 9 16 L 11 14 L 13 16" fill="none" stroke="' + strokeColor + '" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />',
+      '    <rect x="6" y="22" width="26" height="17" rx="3" fill="#1E293B" fill-opacity="0.84" />',
+      '    <text x="19" y="35" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">' + labelText + '</text>',
+      '  </g>'
+    ].join('\n');
+  }
+
+  function buildSvg(hostApi) {
+    var defsBuilder =
+      (hostApi && typeof hostApi.buildIndustrialDefs === 'function')
+        ? hostApi.buildIndustrialDefs
+        : (global.KDShell && typeof global.KDShell.buildIndustrialDefs === 'function'
+            ? global.KDShell.buildIndustrialDefs
+            : null);
+    var sharedDefs = defsBuilder ? defsBuilder('ex4', EX4_SHARED_DEF_KEYS) : '';
+
+    return [
+      '<svg data-testid="workplace-svg" viewBox="0 0 960 480" role="img" aria-label="Transportband met 400V motor, frequentieregelaar, fotocel en pneumatische uitwerper">',
       '  <defs>',
-      '    <linearGradient id="ex4-bg" x1="0" y1="0" x2="0" y2="1">',
-      '      <stop offset="0%" stop-color="#F8FAFC" />',
-      '      <stop offset="100%" stop-color="#E2E8F0" />',
+      sharedDefs,
+      '    <pattern id="ex4-braid" width="8" height="8" patternUnits="userSpaceOnUse">',
+      '      <rect width="8" height="8" fill="#64748B" />',
+      '      <path d="M 0 4 L 4 0 M 4 8 L 8 4" stroke="#E2E8F0" stroke-width="1.6" />',
+      '      <path d="M 0 4 L 4 8 M 4 0 L 8 4" stroke="#D97706" stroke-width="1.2" stroke-opacity="0.85" />',
+      '      <path d="M 0 0 L 8 8" stroke="#334155" stroke-width="0.6" stroke-opacity="0.6" />',
+      '    </pattern>',
+      '    <linearGradient id="ex4-cardboard-dark" x1="0" y1="0" x2="1" y2="1">',
+      '      <stop offset="0%" stop-color="#D4A373" />',
+      '      <stop offset="48%" stop-color="#B87D44" />',
+      '      <stop offset="100%" stop-color="#854D1E" />',
       '    </linearGradient>',
-      '    <linearGradient id="ex4-vfd" x1="0" y1="0" x2="0" y2="1">',
-      '      <stop offset="0%" stop-color="#334155" />',
-      '      <stop offset="100%" stop-color="#1E293B" />',
+      '    <pattern id="ex4-reflector" width="8" height="8" patternUnits="userSpaceOnUse">',
+      '      <rect width="8" height="8" fill="#E2E8F0" />',
+      '      <polygon points="4,0 8,4 4,8 0,4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.7" />',
+      '      <polygon points="4,1.5 6.5,4 4,6.5 1.5,4" fill="#FEF08A" fill-opacity="0.45" />',
+      '    </pattern>',
+      '    <linearGradient id="ex4-heatsink" x1="0" y1="0" x2="1" y2="0">',
+      '      <stop offset="0%" stop-color="#475569" />',
+      '      <stop offset="35%" stop-color="#94A3B8" />',
+      '      <stop offset="68%" stop-color="#334155" />',
+      '      <stop offset="100%" stop-color="#0F172A" />',
+      '    </linearGradient>',
+      '    <linearGradient id="ex4-plate-alu" x1="0" y1="0" x2="1" y2="1">',
+      '      <stop offset="0%" stop-color="#F8FAFC" />',
+      '      <stop offset="36%" stop-color="#E2E8F0" />',
+      '      <stop offset="72%" stop-color="#CBD5E1" />',
+      '      <stop offset="100%" stop-color="#94A3B8" />',
       '    </linearGradient>',
       '  </defs>',
       '',
-      '  <rect x="6" y="6" width="948" height="458" rx="12" fill="url(#ex4-bg)" stroke="#64748B" stroke-width="2" />',
-      '  <rect x="18" y="16" width="924" height="34" rx="6" fill="#1B1918" />',
-      '  <text x="32" y="38" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">INREGELEN TRANSPORTBAND — VFD, AFVOERSMORING, FOTOCEL &amp; EMC</text>',
-      '  <text x="928" y="38" text-anchor="end" fill="#FDE047" font-family="ui-monospace, monospace" font-size="13" font-weight="700" data-ex4="run-badge">STANDBY</text>',
+      '  <\!-- Outer Workshop Backdrop & Top Header Strip -->',
+      '  <rect x="6" y="6" width="948" height="468" rx="12" fill="url(#ex4-wall-shop)" stroke="#64748B" stroke-width="2" />',
+      '  <rect x="18" y="14" width="924" height="34" rx="6" fill="url(#ex4-anthracite)" />',
+      '  <rect x="22" y="18" width="4" height="26" rx="2" fill="#ED1A3B" />',
+      '  <text x="34" y="36" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">INREGELEN TRANSPORTBAND — VFD, AFVOERSMORING, FOTOCEL &amp; EMC</text>',
+      '  <text x="928" y="36" text-anchor="end" fill="#FDE047" font-family="ui-monospace, monospace" font-size="13" font-weight="700" data-ex4="run-badge">STANDBY</text>',
       '',
-      '  <\!-- LEFT: FREQUENTIEREGELAAR (VFD) PANEL -->',
-      '  <rect x="24" y="66" width="240" height="310" rx="10" fill="url(#ex4-vfd)" stroke="#0F172A" stroke-width="2.5" />',
-      '  <text x="144" y="92" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">FREQUENTIEREGELAAR</text>',
-      '  <\!-- LCD Screen -->',
-      '  <rect x="42" y="106" width="204" height="110" rx="8" fill="#0F172A" stroke="#475569" stroke-width="2" />',
-      '  <text x="56" y="132" fill="#34D399" font-family="ui-monospace, monospace" font-size="14" font-weight="700" data-ex4="vfd-f">f_max: 50.0 Hz</text>',
-      '  <text x="56" y="156" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="13" font-weight="700" data-ex4="vfd-i">I_nom: 5.7 A</text>',
-      '  <text x="56" y="180" fill="#FDE047" font-family="ui-monospace, monospace" font-size="13" data-ex4="vfd-ramp">Ramp: 0.5s / 0.5s</text>',
-      '  <text x="56" y="204" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="12" data-ex4="vfd-state">STATUS: READY</text>',
-      '',
-      '  <\!-- EMC Shield Clamp visual at bottom of VFD -->',
-      '  <rect x="42" y="234" width="204" height="58" rx="8" fill="#1E293B" stroke="#64748B" stroke-width="1.5" />',
-      '  <text x="144" y="256" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Motorkabel EMC-afscherming</text>',
-      '  <rect x="64" y="266" width="160" height="18" rx="4" fill="#991B1B" data-ex4="emc-bar" />',
-      '  <text x="144" y="279" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="11" font-weight="700" data-ex4="emc-text">EMC-KLEM LOS</text>',
-      '',
-      '  <\!-- Motor Typeplaatje Badge -->',
-      '  <rect x="42" y="304" width="204" height="58" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" />',
-      '  <text x="144" y="324" text-anchor="middle" fill="#1B1918" font-family="ui-monospace, monospace" font-size="11" font-weight="700">1.5 kW · 230/400V Δ/Y</text>',
-      '  <text x="144" y="342" text-anchor="middle" fill="#C8102E" font-family="ui-monospace, monospace" font-size="11" font-weight="700">5.7/3.3 A · 1440 rpm</text>',
-      '  <text x="144" y="356" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="10">Netspanning: 400V Ster (Y)</text>',
-      '',
-      '  <\!-- Shielded Motor Cable from VFD to Motor -->',
-      '  <path d="M 264 334 L 316 334" fill="none" stroke="#334155" stroke-width="7" />',
-      '',
-      '  <\!-- RIGHT: CONVEYOR LINE, MOTOR, PHOTOELECTRIC SENSOR & EJECTOR -->',
-      '  <rect x="292" y="66" width="644" height="310" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="2" />',
-      '',
-      '  <\!-- Pneumatic Ejector Unit (Top of Conveyor) -->',
-      '  <rect x="630" y="84" width="134" height="54" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" />',
-      '  <text x="697" y="106" text-anchor="middle" fill="#0369A1" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Uitwerper C1</text>',
-      '  <text x="697" y="126" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, monospace" font-size="12" font-weight="700" data-ex4="smor-text">Smoring: 95%</text>',
-      '  <rect x="691" y="138" width="12" height="30" rx="2" fill="#64748B" data-ex4="ejector-rod" />',
-      '',
-      '  <\!-- Photoelectric Sensor B1 -->',
-      '  <rect x="462" y="88" width="136" height="50" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="2" data-ex4="sensor-box" />',
-      '  <text x="530" y="109" text-anchor="middle" fill="#1B1918" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Fotocel B1</text>',
-      '  <text x="530" y="128" text-anchor="middle" fill="#C8102E" font-family="ui-monospace, monospace" font-size="11" font-weight="700" data-ex4="sensor-text">NIET GEKALIBREERD</text>',
-      '  <line x1="530" y1="138" x2="530" y2="236" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="5 4" data-ex4="sensor-beam" />',
-      '',
-      '  <\!-- Conveyor Bed -->',
-      '  <rect x="316" y="236" width="596" height="44" rx="12" fill="#334155" stroke="#1E293B" stroke-width="2" />',
-      '  <circle cx="338" cy="258" r="14" fill="#94A3B8" stroke="#1E293B" stroke-width="2" />',
-      '  <circle cx="890" cy="258" r="14" fill="#94A3B8" stroke="#1E293B" stroke-width="2" />',
-      '  <line x1="358" y1="258" x2="870" y2="258" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="18 14" />',
-      '',
-      '  <\!-- Moving Packages on Conveyor -->',
-      '  <g data-ex4="pkg-1" transform="translate(362, 186)">',
-      '    <rect x="0" y="0" width="44" height="50" rx="4" fill="#D97706" stroke="#92400E" stroke-width="2" />',
-      '    <text x="22" y="30" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">P1</text>',
+      '  <\!-- ============================================================ -->',
+      '  <\!-- LEFT COLUMN: STUDIO-GRADE VFD PANEL (x=20..264, y=58..326)   -->',
+      '  <\!-- ============================================================ -->',
+      '  <\!-- Top & Side Anodized Cooling Heatsink Fins -->',
+      '  <rect x="32" y="58" width="220" height="10" rx="2" fill="#0F172A" />',
+      buildHeatsinkFins(),
+      '  <rect x="20" y="72" width="7" height="244" rx="2" fill="url(#ex4-steel-h)" stroke="#475569" stroke-width="1" />',
+      '  <rect x="257" y="72" width="7" height="244" rx="2" fill="url(#ex4-steel-h)" stroke="#475569" stroke-width="1" />',
+      '  <\!-- Anthracite VFD Enclosure -->',
+      '  <rect x="26" y="66" width="232" height="260" rx="8" fill="url(#ex4-anthracite)" stroke="#0F172A" stroke-width="2" filter="url(#ex4-shadow-md)" />',
+      '  <rect x="30" y="70" width="224" height="252" rx="6" fill="none" stroke="#475569" stroke-opacity="0.45" stroke-width="1" />',
+      '  <text x="38" y="91" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12" font-weight="700">VFD DRIVE</text>',
+      '  <\!-- 3 Glowing Status LEDs (PWR / RUN / ERR) -->',
+      '  <circle cx="158" cy="83" r="7.2" fill="#0F172A" stroke="#475569" stroke-width="1" />',
+      '  <circle cx="158" cy="83" r="5.5" fill="url(#ex4-led-green)" filter="url(#ex4-glow-green)" data-ex4="led-pwr" />',
+      '  <circle cx="196" cy="83" r="7.2" fill="#0F172A" stroke="#475569" stroke-width="1" />',
+      '  <circle cx="196" cy="83" r="5.5" fill="url(#ex4-led-off)" data-ex4="led-run" />',
+      '  <circle cx="234" cy="83" r="7.2" fill="#0F172A" stroke="#475569" stroke-width="1" />',
+      '  <circle cx="234" cy="83" r="5.5" fill="url(#ex4-led-off)" data-ex4="led-err" />',
+      '  <g aria-hidden="true" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" text-anchor="middle">',
+      '    <text x="158" y="99">PWR</text>',
+      '    <text x="196" y="99">RUN</text>',
+      '    <text x="234" y="99">ERR</text>',
       '  </g>',
-      '  <g data-ex4="pkg-2" transform="translate(432, 186)">',
-      '    <rect x="0" y="0" width="44" height="50" rx="4" fill="#B45309" stroke="#78350F" stroke-width="2" />',
-      '    <text x="22" y="30" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">P2</text>',
+      '  <\!-- Recessed Backlit OLED/LCD Display -->',
+      '  <rect x="34" y="104" width="216" height="108" rx="7" fill="#090D16" stroke="#475569" stroke-width="1.8" />',
+      '  <rect x="38" y="108" width="208" height="100" rx="5" fill="url(#ex4-oled-screen)" />',
+      '  <polygon points="38,108 164,108 104,208 38,208" fill="url(#ex4-glass-sheen)" opacity="0.10" pointer-events="none" />',
+      '  <line x1="44" y1="183" x2="240" y2="183" stroke="#334155" stroke-width="1" />',
+      '  <text x="46" y="128" fill="#34D399" font-family="ui-monospace, monospace" font-size="14" font-weight="700" data-ex4="vfd-f">f_max: 50.0 Hz</text>',
+      '  <text x="46" y="151" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="13" font-weight="700" data-ex4="vfd-i">I_nom: 5.7 A</text>',
+      '  <text x="46" y="174" fill="#FDE047" font-family="ui-monospace, monospace" font-size="13" data-ex4="vfd-ramp">Ramp: 0.5s / 0.5s</text>',
+      '  <text x="46" y="199" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="12" font-weight="700" data-ex4="vfd-state">STATUS: READY</text>',
+      '  <\!-- Miniature Industrial Keypad & Potentiometer Dial -->',
+      '  <g aria-hidden="true" pointer-events="none">',
+      '    <rect x="36" y="220" width="212" height="68" rx="6" fill="#1E293B" stroke="#475569" stroke-width="1" />',
+      '    <rect x="46" y="228" width="44" height="22" rx="4" fill="#15803D" stroke="#22C55E" stroke-width="1.2" />',
+      '    <text x="68" y="242" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9" font-weight="700">RUN</text>',
+      '    <rect x="46" y="256" width="44" height="22" rx="4" fill="#B91C1C" stroke="#F87171" stroke-width="1.2" />',
+      '    <text x="68" y="270" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9" font-weight="700">STOP</text>',
+      '    <rect x="100" y="228" width="44" height="22" rx="4" fill="#334155" stroke="#64748B" stroke-width="1.1" />',
+      '    <text x="122" y="242" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="9" font-weight="700">MENU</text>',
+      '    <rect x="100" y="256" width="44" height="22" rx="4" fill="#334155" stroke="#64748B" stroke-width="1.1" />',
+      '    <text x="122" y="270" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="9" font-weight="700">OK</text>',
+      '    <rect x="152" y="228" width="26" height="22" rx="4" fill="#334155" stroke="#64748B" stroke-width="1.1" />',
+      '    <text x="165" y="242" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="9" font-weight="700">▲</text>',
+      '    <rect x="152" y="256" width="26" height="22" rx="4" fill="#334155" stroke="#64748B" stroke-width="1.1" />',
+      '    <text x="165" y="270" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="9" font-weight="700">▼</text>',
+      '    <circle cx="214" cy="249" r="17" fill="#0F172A" stroke="#64748B" stroke-width="1.2" />',
+      '    <circle cx="214" cy="249" r="12" fill="url(#ex4-steel-v)" stroke="#334155" stroke-width="1" />',
+      '    <line x1="214" y1="249" x2="221" y2="241" stroke="#0F172A" stroke-width="2" stroke-linecap="round" />',
+      '    <text x="214" y="281" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">Hz</text>',
+      '  </g>',
+      '  <\!-- Bottom Power Terminal Strip (U V W | PE) -->',
+      '  <g aria-hidden="true" pointer-events="none">',
+      '    <rect x="36" y="294" width="212" height="26" rx="3" fill="#0F172A" stroke="#475569" stroke-width="1" />',
+      '    <circle cx="64" cy="303" r="4.2" fill="url(#ex4-brass)" stroke="#78350F" stroke-width="0.9" />',
+      '    <circle cx="108" cy="303" r="4.2" fill="url(#ex4-brass)" stroke="#78350F" stroke-width="0.9" />',
+      '    <circle cx="152" cy="303" r="4.2" fill="url(#ex4-brass)" stroke="#78350F" stroke-width="0.9" />',
+      '    <rect x="196" y="298" width="22" height="9" rx="1.5" fill="url(#ex4-pe-stripe)" stroke="#166534" stroke-width="0.9" />',
+      '    <text x="64" y="317" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">U</text>',
+      '    <text x="108" y="317" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">V</text>',
+      '    <text x="152" y="317" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">W</text>',
+      '    <text x="207" y="317" text-anchor="middle" fill="#FDE047" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">PE</text>',
       '  </g>',
       '',
-      '  <\!-- 400V Drive Motor underneath -->',
-      '  <rect x="316" y="302" width="112" height="54" rx="8" fill="#2563EB" stroke="#1E3A8A" stroke-width="2" />',
-      '  <text x="372" y="334" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">400V Y Motor</text>',
+      '  <\!-- ============================================================ -->',
+      '  <\!-- 360° BRAIDED EMC SHIELD CLAMP & SHIELDED MOTOR CABLE         -->',
+      '  <\!-- ============================================================ -->',
+      '  <rect x="82" y="324" width="20" height="11" rx="2" fill="url(#ex4-brass)" stroke="#78350F" stroke-width="1.2" />',
+      '  <\!-- Galvanized PE Earth Rail -->',
+      '  <rect x="108" y="338" width="156" height="20" rx="3" fill="url(#ex4-steel-v)" stroke="#475569" stroke-width="1.4" />',
+      '  <rect x="242" y="340" width="18" height="16" rx="2" fill="url(#ex4-pe-stripe)" stroke="#166534" stroke-width="1" />',
+      '  <circle cx="116" cy="348" r="2.8" fill="#475569" stroke="#CBD5E1" stroke-width="0.8" />',
+      '  <circle cx="234" cy="348" r="2.8" fill="#475569" stroke="#CBD5E1" stroke-width="0.8" />',
+      '  <\!-- Shielded Motor Cable (VFD Gland -> Exposed Braid -> 400V Motor) -->',
+      '  <path d="M 92 335 Q 92 348 110 348 L 136 348" fill="none" stroke="#1E293B" stroke-width="11" stroke-linecap="round" />',
+      '  <path d="M 92 335 Q 92 348 110 348 L 136 348" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" />',
+      '  <rect x="136" y="342" width="78" height="12" rx="2" fill="url(#ex4-braid)" stroke="#475569" stroke-width="1.2" />',
+      '  <path d="M 214 348 L 266 348 Q 278 348 278 336 L 278 286 Q 278 276 290 276 L 296 276" fill="none" stroke="#1E293B" stroke-width="11" stroke-linecap="round" />',
+      '  <path d="M 214 348 L 266 348 Q 278 348 278 336 L 278 286 Q 278 276 290 276 L 296 276" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" />',
+      '  <\!-- Animated 360° Stainless EMC U-Saddle Clamp -->',
+      '  <g transform="translate(175, 348)">',
+      '    <g data-ex4="emc-clamp-saddle" class="ex4-emc-saddle" style="transform: translate(0px, -13px) rotate(-7deg);">',
+      '      <path d="M -22 8 L -14 8 L -12 -9 L 12 -9 L 14 8 L 22 8" fill="none" stroke="#334155" stroke-width="8.4" stroke-linejoin="round" stroke-linecap="round" />',
+      '      <path d="M -22 8 L -14 8 L -12 -9 L 12 -9 L 14 8 L 22 8" fill="none" stroke="url(#ex4-steel-h)" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round" />',
+      '      <circle cx="-18" cy="8" r="2.6" fill="url(#ex4-steel-v)" stroke="#1E293B" stroke-width="0.9" />',
+      '      <circle cx="18" cy="8" r="2.6" fill="url(#ex4-steel-v)" stroke="#1E293B" stroke-width="0.9" />',
+      '    </g>',
+      '  </g>',
+      '  <\!-- Red EMI Interference Pulses (visible only while EMC clamp is loose) -->',
+      '  <g data-ex4="emi-waves" class="ex4-emi-pulse" pointer-events="none" stroke="#ED1A3B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">',
+      '    <path d="M 175 332 L 182 325 L 189 331 L 196 324" />',
+      '    <path d="M 268 330 L 276 322 L 272 315 L 282 306" />',
+      '    <path d="M 274 298 L 284 291 L 280 284 L 289 278" />',
+      '  </g>',
+      '  <\!-- EMC Status Pill -->',
+      '  <rect x="20" y="372" width="244" height="28" rx="6" fill="#991B1B" data-ex4="emc-bar" />',
+      '  <text x="142" y="391" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="12" font-weight="700" data-ex4="emc-text">EMC-KLEM LOS</text>',
       '',
-      '  <\!-- Live Telemetry Strip inside Right Panel -->',
-      '  <rect x="452" y="302" width="460" height="54" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />',
-      '  <text x="470" y="325" fill="#1B1918" font-family="ui-monospace, monospace" font-size="13" font-weight="700" data-ex4="speed-text">Bandsnelheid: 0.50 m/s (doel: 0.40 m/s)</text>',
-      '  <text x="470" y="346" fill="#475569" font-family="system-ui, sans-serif" font-size="12" data-ex4="run-summary">Stel alle parameters in en klik op "Start proefrun".</text>',
+      '  <\!-- ============================================================ -->',
+      '  <\!-- RIGHT MACHINE BAY: CONVEYOR, SENSOR, EJECTOR & 400V MOTOR    -->',
+      '  <\!-- ============================================================ -->',
+      '  <rect x="290" y="58" width="652" height="346" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="2" />',
+      '  <rect x="294" y="62" width="644" height="202" rx="6" fill="url(#ex4-grid-blueprint)" pointer-events="none" />',
+      '  <rect x="292" y="264" width="648" height="138" rx="6" fill="url(#ex4-floor-shop)" opacity="0.48" pointer-events="none" />',
       '',
-      '  <\!-- Bottom Customer Spec Bar -->',
-      '  <rect x="24" y="392" width="912" height="56" rx="8" fill="#1B1918" />',
-      '  <text x="40" y="415" fill="#FDE047" font-family="system-ui, sans-serif" font-size="13" font-weight="700">KLANTSPECIFICATIE &amp; TECHNISCH DOSSIER (P4-K1-W4):</text>',
-      '  <text x="40" y="436" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12">400V Ster (Y) · 0,40 m/s (40 Hz) · Ramp 2,5–4,0 s · Smoring 40–60% · Fotocel OK · EMC 360°</text>',
+      '  <\!-- Photoelectric Sensor B1 + Prismatic Diamond Reflector -->',
+      '  <rect x="490" y="58" width="14" height="62" fill="url(#ex4-steel-h)" stroke="#64748B" stroke-width="1" />',
+      '  <rect x="408" y="66" width="178" height="48" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.8" filter="url(#ex4-shadow-sm)" data-ex4="sensor-box" />',
+      '  <text x="497" y="85" text-anchor="middle" fill="#1B1918" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Fotocel B1</text>',
+      '  <text x="497" y="105" text-anchor="middle" fill="#C8102E" font-family="ui-monospace, monospace" font-size="12" font-weight="700" data-ex4="sensor-text">NIET GEKALIBREERD</text>',
+      '  <rect x="478" y="118" width="38" height="24" rx="3" fill="url(#ex4-anthracite)" stroke="#0F172A" stroke-width="1.4" />',
+      '  <rect x="489" y="138" width="16" height="5" rx="1.5" fill="#0F172A" />',
+      '  <rect x="491" y="139" width="12" height="3" rx="1" fill="url(#ex4-glass-sheen)" opacity="0.65" />',
+      '  <circle cx="508" cy="128" r="4" fill="url(#ex4-led-red)" filter="url(#ex4-glow-red)" data-ex4="sensor-led" />',
+      '',
+      '  <\!-- ISO 15552 Pneumatic Ejector C1 + Live Afvoersmoring Valve Dial -->',
+      '  <rect x="614" y="66" width="144" height="48" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8" filter="url(#ex4-shadow-sm)" />',
+      '  <text x="686" y="85" text-anchor="middle" fill="#0369A1" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Uitwerper C1</text>',
+      '  <text x="686" y="105" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, monospace" font-size="12" font-weight="700" data-ex4="smor-text">Smoring: 95%</text>',
+      '  <\!-- Blue PU Pneumatic Hoses to Needle-Valve Dial -->',
+      '  <path d="M 716 120 C 744 120 762 108 794 108" fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round" />',
+      '  <path d="M 716 144 C 744 144 762 132 796 126" fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round" />',
+      '  <\!-- ISO 15552 Cylinder Body -->',
+      '  <rect x="656" y="116" width="60" height="8" rx="2" fill="url(#ex4-pneumatic-blue)" stroke="#0369A1" stroke-width="1.2" />',
+      '  <rect x="660" y="124" width="52" height="18" fill="url(#ex4-steel-v)" stroke="#475569" stroke-width="1.2" filter="url(#ex4-shadow-sm)" />',
+      '  <line x1="665" y1="124" x2="665" y2="142" stroke="#475569" stroke-width="1.6" />',
+      '  <line x1="707" y1="124" x2="707" y2="142" stroke="#475569" stroke-width="1.6" />',
+      '  <rect x="656" y="142" width="60" height="7" rx="2" fill="url(#ex4-pneumatic-blue)" stroke="#0369A1" stroke-width="1.2" />',
+      '  <rect x="678" y="149" width="16" height="4" fill="#475569" />',
+      '  <\!-- Chrome Rod & Rubber Pusher Pad -->',
+      '  <rect x="681" y="152" width="10" height="16" rx="2" fill="url(#ex4-chrome-rod)" stroke="#475569" stroke-width="1" class="ex4-rod" data-ex4="ejector-rod" />',
+      '  <g data-ex4="ejector-pad" class="ex4-pad" style="transform: translateY(0px);">',
+      '    <rect x="668" y="166" width="36" height="7" rx="2" fill="#1E293B" stroke="#0F172A" stroke-width="1" />',
+      '    <rect x="670" y="171" width="32" height="2.2" fill="#ED1A3B" />',
+      '  </g>',
+      '  <\!-- Live Rotating Afvoersmoring Needle-Valve Dial (cx=824, cy=114) -->',
+      '  <circle cx="824" cy="114" r="31" fill="url(#ex4-brass)" stroke="#78350F" stroke-width="1.5" filter="url(#ex4-shadow-sm)" />',
+      '  <circle cx="824" cy="114" r="26" fill="url(#ex4-gauge-face)" stroke="#94A3B8" stroke-width="1" />',
+      '  <\!-- 3-Zone Calibrated Arc (r=21: 10-40% Amber, 40-60% Emerald, 60-100% Red) -->',
+      '  <path d="M 803.3 117.6 A 21 21 0 0 1 815.1 95.0" fill="none" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" />',
+      '  <path d="M 815.1 95.0 A 21 21 0 0 1 832.9 95.0" fill="none" stroke="#10B981" stroke-width="4.4" stroke-linecap="round" />',
+      '  <path d="M 832.9 95.0 A 21 21 0 0 1 841.2 126.0" fill="none" stroke="#EF4444" stroke-width="3.6" stroke-linecap="round" />',
+      buildDialTicks(),
+      '  <g aria-hidden="true" fill="#475569" font-family="ui-monospace, monospace" font-size="7" font-weight="700" text-anchor="middle">',
+      '    <text x="812" y="133">10</text>',
+      '    <text x="836" y="133">100</text>',
+      '  </g>',
+      '  <g transform="translate(824, 114)">',
+      '    <g data-ex4="smor-needle" class="ex4-dial-needle" style="transform: rotate(112.5deg);">',
+      '      <polygon points="-2.5,5 0,-19.5 2.5,5" fill="#0284C7" stroke="#0F172A" stroke-width="0.7" />',
+      '      <circle cx="0" cy="0" r="4.5" fill="url(#ex4-brass)" stroke="#78350F" stroke-width="1" />',
+      '    </g>',
+      '  </g>',
+      '  <text x="824" y="162" text-anchor="middle" fill="#334155" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Afvoersmoring</text>',
+      '',
+      '  <\!-- Shielded Motor Cable Entry into Right Machine Bay -> Motor Terminal Box -->',
+      '  <rect x="287" y="270" width="7" height="12" rx="1.5" fill="#334155" stroke="#0F172A" stroke-width="1" />',
+      '  <path d="M 294 276 L 365 276" fill="none" stroke="#1E293B" stroke-width="7" stroke-linecap="round" />',
+      '  <path d="M 294 276 L 365 276" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />',
+      '  <rect x="362" y="271.5" width="6" height="9" rx="1" fill="url(#ex4-brass)" stroke="#78350F" stroke-width="0.9" />',
+      '',
+      '  <\!-- Conveyor Support Legs & V-Belt Transmission -->',
+      '  <rect x="312" y="256" width="10" height="78" fill="url(#ex4-steel-h)" stroke="#64748B" stroke-width="1.2" />',
+      '  <rect x="306" y="330" width="22" height="5" rx="1" fill="#475569" />',
+      '  <rect x="888" y="256" width="10" height="78" fill="url(#ex4-steel-h)" stroke="#64748B" stroke-width="1.2" />',
+      '  <rect x="882" y="330" width="22" height="5" rx="1" fill="#475569" />',
+      '  <line x1="324" y1="244" x2="326" y2="304" stroke="#1E293B" stroke-width="3" />',
+      '  <line x1="348" y1="244" x2="346" y2="304" stroke="#1E293B" stroke-width="3" />',
+      '',
+      '  <\!-- Extruded Aluminum T-Slot Conveyor Bed, Cleats & Rotating Rollers -->',
+      '  <rect x="316" y="226" width="598" height="36" rx="18" fill="url(#ex4-conveyor-belt)" stroke="#0F172A" stroke-width="2" />',
+      '  <g transform="translate(0, 6)">',
+      '    <rect x="354" y="230" width="522" height="16" rx="3" fill="url(#ex4-t-slot)" stroke="#64748B" stroke-width="1.2" />',
+      '  </g>',
+      '  <line x1="340" y1="229" x2="890" y2="229" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="6 18" data-ex4="belt-top" />',
+      '  <line x1="890" y1="259" x2="340" y2="259" stroke="#64748B" stroke-width="2.5" stroke-dasharray="6 18" data-ex4="belt-bottom" />',
+      '  <\!-- Prismatic Diamond Reflector Mounted on Conveyor Rail Directly Opposite B1 -->',
+      '  <rect x="476" y="247" width="42" height="12" rx="2.5" fill="#334155" stroke="#0F172A" stroke-width="1.2" />',
+      '  <rect x="480" y="246" width="34" height="11" rx="2" fill="url(#ex4-reflector)" stroke="#64748B" stroke-width="1.2" />',
+      '  <\!-- Optical Beam Halo (non-zero rect) & Beam Line Terminating on Reflector -->',
+      '  <rect x="493" y="142" width="8" height="105" fill="#10B981" opacity="0" pointer-events="none" data-ex4="sensor-beam-halo" />',
+      '  <line x1="497" y1="142" x2="540" y2="222" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="6 4" data-ex4="sensor-beam" />',
+      '  <g data-ex4="sensor-miss" pointer-events="none">',
+      '    <circle cx="540" cy="222" r="5" fill="none" stroke="#EF4444" stroke-width="1.6" />',
+      '    <line x1="536.5" y1="218.5" x2="543.5" y2="225.5" stroke="#EF4444" stroke-width="1.6" />',
+      '    <line x1="543.5" y1="218.5" x2="536.5" y2="225.5" stroke="#EF4444" stroke-width="1.6" />',
+      '  </g>',
+      '  <\!-- Left Drive Roller -->',
+      '  <circle cx="336" cy="244" r="14" fill="url(#ex4-steel-v)" stroke="#1E293B" stroke-width="2" />',
+      '  <g data-ex4="roller-left">',
+      '    <circle cx="336" cy="244" r="10" fill="none" stroke="#475569" stroke-width="1.2" />',
+      '    <line x1="327" y1="244" x2="345" y2="244" stroke="#334155" stroke-width="1.6" />',
+      '    <line x1="336" y1="235" x2="336" y2="253" stroke="#334155" stroke-width="1.6" />',
+      '    <circle cx="336" cy="244" r="3.2" fill="#1E293B" />',
+      '  </g>',
+      '  <\!-- Right Tension Roller -->',
+      '  <circle cx="894" cy="244" r="14" fill="url(#ex4-steel-v)" stroke="#1E293B" stroke-width="2" />',
+      '  <g data-ex4="roller-right">',
+      '    <circle cx="894" cy="244" r="10" fill="none" stroke="#475569" stroke-width="1.2" />',
+      '    <line x1="885" y1="244" x2="903" y2="244" stroke="#334155" stroke-width="1.6" />',
+      '    <line x1="894" y1="235" x2="894" y2="253" stroke="#334155" stroke-width="1.6" />',
+      '    <circle cx="894" cy="244" r="3.2" fill="#1E293B" />',
+      '  </g>',
+      '',
+      '  <\!-- Stainless Rejection Chute (Uitwerpgoot) -->',
+      '  <rect x="674" y="262" width="84" height="68" rx="4" fill="url(#ex4-steel-v)" stroke="#64748B" stroke-width="1.4" />',
+      '  <rect x="670" y="262" width="6" height="72" rx="2" fill="#475569" />',
+      '  <rect x="758" y="262" width="6" height="72" rx="2" fill="#475569" />',
+      '  <rect x="670" y="328" width="94" height="6" rx="2" fill="#334155" />',
+      '  <text x="778" y="302" fill="#334155" font-family="system-ui, sans-serif" font-size="12" font-weight="700">← Uitwerpgoot</text>',
+      '',
+      '  <\!-- Realistic 400V Finned 3-Phase IEC Motor & V-Belt Pulley -->',
+      '  <circle cx="336" cy="304" r="10.5" fill="url(#ex4-steel-v)" stroke="#1E293B" stroke-width="1.6" />',
+      '  <g data-ex4="motor-pulley">',
+      '    <line x1="328" y1="304" x2="344" y2="304" stroke="#334155" stroke-width="1.5" />',
+      '    <line x1="336" y1="296" x2="336" y2="312" stroke="#334155" stroke-width="1.5" />',
+      '    <circle cx="336" cy="304" r="2.6" fill="#0F172A" />',
+      '  </g>',
+      '  <rect x="342" y="300" width="12" height="8" fill="url(#ex4-chrome-rod)" stroke="#475569" stroke-width="0.9" />',
+      '  <rect x="368" y="270" width="30" height="13" rx="2" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1.3" />',
+      '  <rect x="352" y="282" width="60" height="42" rx="5" fill="url(#ex4-motor-blue)" stroke="#1E3A8A" stroke-width="1.5" filter="url(#ex4-shadow-sm)" />',
+      '  <g pointer-events="none">',
+      '    <line x1="356" y1="287" x2="408" y2="287" stroke="#93C5FD" stroke-width="1.4" />',
+      '    <line x1="356" y1="288.8" x2="408" y2="288.8" stroke="#1E3A8A" stroke-width="1.1" />',
+      '    <line x1="356" y1="293" x2="408" y2="293" stroke="#93C5FD" stroke-width="1.4" />',
+      '    <line x1="356" y1="294.8" x2="408" y2="294.8" stroke="#1E3A8A" stroke-width="1.1" />',
+      '    <line x1="356" y1="299" x2="408" y2="299" stroke="#93C5FD" stroke-width="1.4" />',
+      '    <line x1="356" y1="300.8" x2="408" y2="300.8" stroke="#1E3A8A" stroke-width="1.1" />',
+      '    <line x1="356" y1="305" x2="408" y2="305" stroke="#93C5FD" stroke-width="1.4" />',
+      '    <line x1="356" y1="306.8" x2="408" y2="306.8" stroke="#1E3A8A" stroke-width="1.1" />',
+      '    <line x1="356" y1="311" x2="408" y2="311" stroke="#93C5FD" stroke-width="1.4" />',
+      '    <line x1="356" y1="312.8" x2="408" y2="312.8" stroke="#1E3A8A" stroke-width="1.1" />',
+      '    <line x1="356" y1="317" x2="408" y2="317" stroke="#93C5FD" stroke-width="1.4" />',
+      '    <line x1="356" y1="318.8" x2="408" y2="318.8" stroke="#1E3A8A" stroke-width="1.1" />',
+      '  </g>',
+      '  <rect x="412" y="284" width="20" height="38" rx="6" fill="url(#ex4-motor-blue)" stroke="#1E3A8A" stroke-width="1.4" />',
+      '  <g stroke="#0F172A" stroke-width="1.4" stroke-linecap="round" pointer-events="none">',
+      '    <line x1="418" y1="294" x2="426" y2="294" />',
+      '    <line x1="418" y1="303" x2="426" y2="303" />',
+      '    <line x1="418" y1="312" x2="426" y2="312" />',
+      '  </g>',
+      '  <rect x="358" y="324" width="12" height="9" rx="1" fill="#1E3A8A" />',
+      '  <rect x="396" y="324" width="12" height="9" rx="1" fill="#1E3A8A" />',
+      '  <rect x="350" y="331" width="66" height="4" rx="1" fill="#475569" />',
+      '  <line x1="432" y1="302" x2="446" y2="302" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 2" />',
+      '',
+      '  <\!-- Relocated Riveted Brushed-Aluminum IEC Nameplate (all font-size=12) -->',
+      '  <rect x="446" y="268" width="212" height="68" rx="5" fill="url(#ex4-plate-alu)" stroke="#64748B" stroke-width="1.5" filter="url(#ex4-shadow-sm)" />',
+      '  <g fill="#475569" pointer-events="none">',
+      '    <circle cx="453" cy="275" r="2.5" />',
+      '    <circle cx="651" cy="275" r="2.5" />',
+      '    <circle cx="453" cy="329" r="2.5" />',
+      '    <circle cx="651" cy="329" r="2.5" />',
+      '  </g>',
+      '  <text x="552" y="286" text-anchor="middle" fill="#0F172A" font-family="ui-monospace, monospace" font-size="12" font-weight="700">400V Y Motor · 1.5 kW</text>',
+      '  <text x="552" y="307" text-anchor="middle" fill="#C8102E" font-family="ui-monospace, monospace" font-size="12" font-weight="700">230/400V · 5.7/3.3 A</text>',
+      '  <text x="552" y="328" text-anchor="middle" fill="#334155" font-family="system-ui, sans-serif" font-size="12" font-weight="600">1440 rpm · Ster (Y) · IP55</text>',
+      '',
+      '  <\!-- Live Telemetry Strip -->',
+      '  <rect x="304" y="344" width="626" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />',
+      '  <rect x="304" y="344" width="6" height="52" rx="3" fill="#64748B" data-ex4="telemetry-accent" />',
+      '  <text x="320" y="365" fill="#1B1918" font-family="ui-monospace, monospace" font-size="13" font-weight="700" data-ex4="speed-text">Bandsnelheid: 0.50 m/s (doel: 0.40 m/s)</text>',
+      '  <text x="320" y="387" fill="#475569" font-family="system-ui, sans-serif" font-size="12" data-ex4="run-summary">Stel alle parameters in en klik op "Start proefrun".</text>',
+      '',
+      '  <\!-- 3D Corrugated Packages P1 & P2 + Visual Fault FX Overlays -->',
+      buildPackageMarkup('pkg-1', 358, 180, 'ex4-cardboard', '#92400E', 'P1'),
+      buildPackageMarkup('pkg-2', 426, 180, 'ex4-cardboard-dark', '#78350F', 'P2'),
+      '  <g data-ex4="impact-topple-1" opacity="0" pointer-events="none" fill="none" stroke-linecap="round">',
+      '    <path d="M 538 182 Q 550 188 552 201" stroke="#F59E0B" stroke-width="2.4" />',
+      '    <path d="M 544 176 Q 558 184 560 200" stroke="#ED1A3B" stroke-width="2" />',
+      '  </g>',
+      '  <g data-ex4="impact-topple-2" opacity="0" pointer-events="none" fill="none" stroke-linecap="round">',
+      '    <path d="M 678 182 Q 666 188 664 201" stroke="#F59E0B" stroke-width="2.4" />',
+      '    <path d="M 672 176 Q 658 184 656 200" stroke="#ED1A3B" stroke-width="2" />',
+      '  </g>',
+      '  <g data-ex4="impact-smash" opacity="0" pointer-events="none">',
+      '    <polygon points="704,211 708,219 717,216 712,224 719,231 709,229 706,238 701,229 691,232 696,224 690,217 699,219" fill="#FACC15" stroke="#ED1A3B" stroke-width="1.6" stroke-linejoin="round" />',
+      '  </g>',
+      '',
+      '  <\!-- Bottom Customer Specification & Technical Dossier Bar -->',
+      '  <rect x="20" y="412" width="920" height="54" rx="8" fill="url(#ex4-anthracite)" />',
+      '  <rect x="20" y="412" width="6" height="54" rx="3" fill="#ED1A3B" />',
+      '  <text x="38" y="434" fill="#FDE047" font-family="system-ui, sans-serif" font-size="13" font-weight="700">KLANTSPECIFICATIE &amp; TECHNISCH DOSSIER (P4-K1-W4):</text>',
+      '  <text x="38" y="455" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12">400V Ster (Y) · 0,40 m/s (40 Hz) · Ramp 2,5–4,0 s · Smoring 40–60% · Fotocel OK · EMC 360°</text>',
       '</svg>'
     ].join('\n');
   }
+
+  function buildDeltaStarSchematicSvg() {
+    return [
+      '<svg viewBox="0 0 180 120" aria-hidden="true" style="width:100%;max-width:190px;height:auto;display:block;">',
+      '  <\!-- Top Box: Delta (230V - 5.7 A) -->',
+      '  <rect x="4" y="4" width="172" height="52" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="1.2" />',
+      '  <text x="12" y="18" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">Δ  230 V (5.7 A)</text>',
+      '  <rect x="33" y="25" width="8" height="24" rx="3" fill="#EAB308" stroke="#92400E" stroke-width="1" />',
+      '  <rect x="86" y="25" width="8" height="24" rx="3" fill="#EAB308" stroke="#92400E" stroke-width="1" />',
+      '  <rect x="139" y="25" width="8" height="24" rx="3" fill="#EAB308" stroke="#92400E" stroke-width="1" />',
+      '  <circle cx="37" cy="29" r="3" fill="#FEF08A" stroke="#78350F" stroke-width="1" />',
+      '  <circle cx="90" cy="29" r="3" fill="#FEF08A" stroke="#78350F" stroke-width="1" />',
+      '  <circle cx="143" cy="29" r="3" fill="#FEF08A" stroke="#78350F" stroke-width="1" />',
+      '  <circle cx="37" cy="45" r="3" fill="#FEF08A" stroke="#78350F" stroke-width="1" />',
+      '  <circle cx="90" cy="45" r="3" fill="#FEF08A" stroke="#78350F" stroke-width="1" />',
+      '  <circle cx="143" cy="45" r="3" fill="#FEF08A" stroke="#78350F" stroke-width="1" />',
+      '  <\!-- Bottom Box: Star Y (400V - 3.3 A, Active Site Wiring) -->',
+      '  <rect x="4" y="64" width="172" height="52" rx="6" fill="#064E3B" fill-opacity="0.45" stroke="#34D399" stroke-width="1.6" />',
+      '  <text x="12" y="78" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">Y  400 V (3.3 A) ✓</text>',
+      '  <rect x="33" y="83" width="114" height="8" rx="4" fill="#EAB308" stroke="#92400E" stroke-width="1" />',
+      '  <circle cx="37" cy="87" r="3" fill="#FEF08A" stroke="#78350F" stroke-width="1" />',
+      '  <circle cx="90" cy="87" r="3" fill="#FEF08A" stroke="#78350F" stroke-width="1" />',
+      '  <circle cx="143" cy="87" r="3" fill="#FEF08A" stroke="#78350F" stroke-width="1" />',
+      '  <circle cx="37" cy="103" r="3" fill="#FEF08A" stroke="#78350F" stroke-width="1" />',
+      '  <circle cx="90" cy="103" r="3" fill="#FEF08A" stroke="#78350F" stroke-width="1" />',
+      '  <circle cx="143" cy="103" r="3" fill="#FEF08A" stroke="#78350F" stroke-width="1" />',
+      '  <text x="53" y="106" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">L1</text>',
+      '  <text x="106" y="106" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">L2</text>',
+      '  <text x="157" y="106" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">L3</text>',
+      '</svg>'
+    ].join('');
+  }
+
+  var OUTCOME_VISUALS = {
+    idle:          { p1: 'translate(358px, 180px)',                 p2: 'translate(426px, 180px)',                 rod: '16', padY: '0px',  fx: null },
+    running:       { p1: 'translate(500px, 180px)',                 p2: 'translate(674px, 180px)',                 rod: '16', padY: '0px',  fx: null },
+    'inom-high':   { p1: 'translate(390px, 180px)',                 p2: 'translate(458px, 180px)',                 rod: '16', padY: '0px',  fx: null },
+    'inom-low':    { p1: 'translate(390px, 180px)',                 p2: 'translate(458px, 180px)',                 rod: '16', padY: '0px',  fx: null },
+    'fmax-bad':    { p1: 'translate(530px, 180px)',                 p2: 'translate(740px, 180px)',                 rod: '16', padY: '0px',  fx: null },
+    'tacc-short':  { p1: 'translate(486px, 186px) rotate(30deg)',   p2: 'translate(668px, 180px)',                 rod: '16', padY: '0px',  fx: 'impact-topple-1' },
+    'tacc-long':   { p1: 'translate(410px, 180px)',                 p2: 'translate(478px, 180px)',                 rod: '16', padY: '0px',  fx: null },
+    'tdec-short':  { p1: 'translate(505px, 180px)',                 p2: 'translate(686px, 186px) rotate(-28deg)',  rod: '16', padY: '0px',  fx: 'impact-topple-2' },
+    'tdec-long':   { p1: 'translate(560px, 180px)',                 p2: 'translate(790px, 180px)',                 rod: '16', padY: '0px',  fx: null },
+    'smoring-slow':{ p1: 'translate(510px, 180px)',                 p2: 'translate(812px, 180px)',                 rod: '34', padY: '18px', fx: null },
+    'smoring-fast':{ p1: 'translate(514px, 180px)',                 p2: 'translate(684px, 232px) rotate(18deg)',   rod: '60', padY: '44px', fx: 'impact-smash' },
+    'sensor-fail': { p1: 'translate(596px, 180px)',                 p2: 'translate(788px, 180px)',                 rod: '16', padY: '0px',  fx: null },
+    'emc-fail':    { p1: 'translate(596px, 180px)',                 p2: 'translate(788px, 180px)',                 rod: '16', padY: '0px',  fx: null },
+    pass:          { p1: 'translate(514px, 180px)',                 p2: 'translate(695px, 266px)',                 rod: '56', padY: '40px', fx: null }
+  };
 
   global.KD_EXERCISES['ex4'] = {
     id: 'ex4',
@@ -3957,6 +5187,7 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       var unbinds = [];
       var timers = [];
       var nameplateModal = null;
+      var nameplateKeyHandler = null;
 
       var params = {
         inom: 5.7,
@@ -3970,6 +5201,12 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       var running = false;
       var proefrunPassed = false;
       var logbookSaved = false;
+      var vfdFaultText = null;
+      var vfdFaultTone = 'ok';
+      var runOutcome = 'idle';
+      var faultParamKey = null;
+      var DEFAULT_SUMMARY = 'Stel alle parameters in en klik op "Start proefrun".';
+      var runSummaryText = DEFAULT_SUMMARY;
 
       function schedule(fn, ms) {
         var id = setTimeout(function () {
@@ -4017,7 +5254,7 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
         initialFeedback: initialMsg
       });
 
-      frame.workplaceEl.innerHTML = buildSvg();
+      frame.workplaceEl.innerHTML = buildSvg(hostApi);
 
       var ctrlCard = document.createElement('section');
       ctrlCard.className = 'kd-card no-print';
@@ -4029,17 +5266,43 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       paramGrid.className = 'ex4-grid';
 
       var paramSpecs = [
-        { key: 'inom', label: 'P01: Nominale stroom I_nom (A)', sub: 'Lees af voor 400V Ster (Y)', min: 1.0, max: 8.0, step: 0.1 },
-        { key: 'fmax', label: 'P02: Max. frequentie f_max (Hz)', sub: '50 Hz = 0,50 m/s → doel 0,40 m/s', min: 10, max: 60, step: 1 },
-        { key: 'tacc', label: 'P03: Aanlooptijd t_acc (s)', sub: 'Zachte aanloop: 2,5 – 4,0 s', min: 0.5, max: 8.0, step: 0.5 },
-        { key: 'tdec', label: 'P04: Uitlooptijd t_dec (s)', sub: 'Zachte stop: 2,5 – 4,0 s', min: 0.5, max: 8.0, step: 0.5 },
-        { key: 'smoring', label: 'Afvoersmoring uitwerper (%)', sub: 'Gecontroleerde slag: 40 – 60%', min: 10, max: 100, step: 5 }
+        { key: 'inom', label: 'P01: Nominale stroom I_nom (A)', sub: 'Lees af voor 400V Ster (Y)', min: 1.0, max: 8.0, step: 0.1, showZone: false },
+        { key: 'fmax', label: 'P02: Max. frequentie f_max (Hz)', sub: '50 Hz = 0,50 m/s → doel 0,40 m/s', min: 10, max: 60, step: 1, showZone: false },
+        { key: 'tacc', label: 'P03: Aanlooptijd t_acc (s)', sub: 'Zachte aanloop: 2,5 – 4,0 s', min: 0.5, max: 8.0, step: 0.5, showZone: true, zoneMin: 2.5, zoneMax: 4.0 },
+        { key: 'tdec', label: 'P04: Uitlooptijd t_dec (s)', sub: 'Zachte stop: 2,5 – 4,0 s', min: 0.5, max: 8.0, step: 0.5, showZone: true, zoneMin: 2.5, zoneMax: 4.0 },
+        { key: 'smoring', label: 'Afvoersmoring uitwerper (%)', sub: 'Gecontroleerde slag: 40 – 60%', min: 10, max: 100, step: 5, showZone: true, zoneMin: 40, zoneMax: 60 }
       ];
       var inputRefs = {};
+      var cardRefs = {};
+      var meterFillRefs = {};
+
+      var proefrunBtn;
+
+      function setProefrunBusy(isBusy) {
+        if (!proefrunBtn) return;
+        proefrunBtn.disabled = Boolean(isBusy);
+        if (isBusy) {
+          proefrunBtn.setAttribute('data-running', 'true');
+          proefrunBtn.setAttribute('aria-busy', 'true');
+        } else {
+          proefrunBtn.removeAttribute('data-running');
+          proefrunBtn.removeAttribute('aria-busy');
+        }
+      }
 
       function markDirty() {
+        if (running) {
+          clearTimers();
+          running = false;
+          setProefrunBusy(false);
+        }
         proefrunPassed = false;
         logbookSaved = false;
+        vfdFaultText = null;
+        vfdFaultTone = 'ok';
+        runOutcome = 'idle';
+        faultParamKey = null;
+        runSummaryText = 'Instelling aangepast — klik op "Start proefrun" om te testen.';
         frame.setChecklist(getChecklist());
         syncUi();
       }
@@ -4081,6 +5344,22 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
           btnPlus.setAttribute('aria-label', 'Verhoog ' + spec.label);
           btnPlus.textContent = '+';
 
+          var meterTrack = document.createElement('div');
+          meterTrack.className = 'ex4-meter-track';
+          meterTrack.setAttribute('aria-hidden', 'true');
+          if (spec.showZone) {
+            var meterZone = document.createElement('div');
+            meterZone.className = 'ex4-meter-zone';
+            var zLeft = ((spec.zoneMin - spec.min) / (spec.max - spec.min)) * 100;
+            var zWidth = ((spec.zoneMax - spec.zoneMin) / (spec.max - spec.min)) * 100;
+            meterZone.style.left = zLeft.toFixed(1) + '%';
+            meterZone.style.width = zWidth.toFixed(1) + '%';
+            meterTrack.appendChild(meterZone);
+          }
+          var meterFill = document.createElement('div');
+          meterFill.className = 'ex4-meter-fill';
+          meterTrack.appendChild(meterFill);
+
           function applyVal(v) {
             var num = parseFloat(String(v).replace(',', '.'));
             if (!Number.isFinite(num)) return;
@@ -4111,8 +5390,11 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
           box.appendChild(lbl);
           box.appendChild(sub);
           box.appendChild(row);
+          box.appendChild(meterTrack);
           paramGrid.appendChild(box);
           inputRefs[spec.key] = inp;
+          cardRefs[spec.key] = box;
+          meterFillRefs[spec.key] = { el: meterFill, min: spec.min, max: spec.max };
         })(paramSpecs[i]);
       }
 
@@ -4122,23 +5404,25 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
 
       var nameplateBtn = document.createElement('button');
       nameplateBtn.type = 'button';
-      nameplateBtn.className = 'kd-btn kd-btn-secondary';
+      nameplateBtn.className = 'kd-btn kd-btn-secondary ex4-action-btn';
       nameplateBtn.setAttribute('data-action', 'toggle-nameplate');
-      nameplateBtn.textContent = 'Motortypeplaatje vergroten';
+      nameplateBtn.innerHTML = BTN_ICONS.nameplate + '<span class="ex4-btn-label">Motortypeplaatje vergroten</span>';
 
       var sensorBtn = document.createElement('button');
       sensorBtn.type = 'button';
-      sensorBtn.className = 'kd-btn kd-btn-secondary';
+      sensorBtn.className = 'kd-btn kd-btn-secondary ex4-action-btn';
       sensorBtn.setAttribute('data-param', 'sensor');
       sensorBtn.setAttribute('aria-pressed', 'false');
-      sensorBtn.textContent = 'Fotocel: Niet gekalibreerd';
+      sensorBtn.innerHTML = BTN_ICONS.sensor + '<span class="ex4-btn-label">Fotocel: Niet gekalibreerd</span>';
+      var sensorLabelEl = sensorBtn.querySelector('.ex4-btn-label');
 
       var emcBtn = document.createElement('button');
       emcBtn.type = 'button';
-      emcBtn.className = 'kd-btn kd-btn-secondary';
+      emcBtn.className = 'kd-btn kd-btn-secondary ex4-action-btn';
       emcBtn.setAttribute('data-action', 'toggle-emc');
       emcBtn.setAttribute('aria-pressed', 'false');
-      emcBtn.textContent = 'EMC-klem: Los (360° klemmen)';
+      emcBtn.innerHTML = BTN_ICONS.emc + '<span class="ex4-btn-label">EMC-klem: Los (360° klemmen)</span>';
+      var emcLabelEl = emcBtn.querySelector('.ex4-btn-label');
 
       toggleRow.appendChild(nameplateBtn);
       toggleRow.appendChild(sensorBtn);
@@ -4148,17 +5432,17 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       var runRow = document.createElement('div');
       runRow.className = 'ex4-actions';
 
-      var proefrunBtn = document.createElement('button');
+      proefrunBtn = document.createElement('button');
       proefrunBtn.type = 'button';
-      proefrunBtn.className = 'kd-btn kd-btn-primary';
+      proefrunBtn.className = 'kd-btn kd-btn-primary ex4-action-btn';
       proefrunBtn.setAttribute('data-action', 'start-proefrun');
-      proefrunBtn.textContent = 'Start proefrun';
+      proefrunBtn.innerHTML = BTN_ICONS.proefrun + '<span class="ex4-btn-label">Start proefrun</span>';
 
       var logbookBtn = document.createElement('button');
       logbookBtn.type = 'button';
-      logbookBtn.className = 'kd-btn kd-btn-dark';
+      logbookBtn.className = 'kd-btn kd-btn-dark ex4-action-btn';
       logbookBtn.setAttribute('data-action', 'submit-logbook');
-      logbookBtn.textContent = 'Instelwaarden opslaan in logboek';
+      logbookBtn.innerHTML = BTN_ICONS.logbook + '<span class="ex4-btn-label">Instelwaarden opslaan in logboek</span>';
 
       runRow.appendChild(proefrunBtn);
       runRow.appendChild(logbookBtn);
@@ -4175,6 +5459,10 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       }
 
       function closeNameplate() {
+        if (nameplateKeyHandler) {
+          document.removeEventListener('keydown', nameplateKeyHandler);
+          nameplateKeyHandler = null;
+        }
         if (nameplateModal && nameplateModal.parentNode) {
           nameplateModal.parentNode.removeChild(nameplateModal);
         }
@@ -4194,7 +5482,7 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
         backdrop.setAttribute('aria-modal', 'true');
 
         var panel = document.createElement('div');
-        panel.className = 'kd-modal-panel';
+        panel.className = 'kd-modal-panel ex4-root';
         panel.innerHTML =
           '<div class="kd-modal-header">' +
             '<div><p class="kd-modal-eyebrow">IEC 60034-1 Motorplaatje</p>' +
@@ -4203,10 +5491,31 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
           '</div>' +
           '<div class="kd-modal-body">' +
             '<div class="ex4-nameplate">' +
-              '<div><strong>SIEMENS / IEC 60034-1 · 3~ MOT 1LE1</strong></div>' +
-              '<div>Vermogen: 1.5 kW &nbsp;|&nbsp; Frequentie: 50 Hz &nbsp;|&nbsp; IE3 · IP55</div>' +
-              '<div>Spanning: <strong>230/400 V Δ/Y</strong> &nbsp;|&nbsp; Stroom: <strong>5.7/3.3 A Δ/Y</strong></div>' +
-              '<div>Toerental: <strong>1440 rpm</strong> (4-polig) &nbsp;|&nbsp; cos φ: 0.82</div>' +
+              '<span class="ex4-rivet ex4-rivet-tl" aria-hidden="true"></span>' +
+              '<span class="ex4-rivet ex4-rivet-tr" aria-hidden="true"></span>' +
+              '<span class="ex4-rivet ex4-rivet-bl" aria-hidden="true"></span>' +
+              '<span class="ex4-rivet ex4-rivet-br" aria-hidden="true"></span>' +
+              '<div class="ex4-plate-top">' +
+                '<div class="ex4-plate-brand">SIEMENS · 3~ MOT 1LE1</div>' +
+                '<div class="ex4-plate-badges">' +
+                  '<span class="ex4-plate-badge">CE</span>' +
+                  '<span class="ex4-plate-badge ex4-plate-badge-ie">IE3</span>' +
+                  '<span class="ex4-plate-badge">IP55</span>' +
+                  '<span class="ex4-plate-badge">IEC 60034-1</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ex4-plate-grid">' +
+                '<div class="ex4-plate-specs">' +
+                  '<div class="ex4-plate-row"><span class="ex4-plate-k">Vermogen P_n</span><span class="ex4-plate-v">1.5 kW · 50 Hz</span></div>' +
+                  '<div class="ex4-plate-row ex4-plate-row-hi"><span class="ex4-plate-k">Spanning U_n</span><span class="ex4-plate-v">230/400 V Δ/Y</span></div>' +
+                  '<div class="ex4-plate-row ex4-plate-row-hi"><span class="ex4-plate-k">Stroom I_nom</span><span class="ex4-plate-v">5.7/3.3 A Δ/Y</span></div>' +
+                  '<div class="ex4-plate-row"><span class="ex4-plate-k">Toerental n</span><span class="ex4-plate-v">1440 rpm (4-polig)</span></div>' +
+                  '<div class="ex4-plate-row"><span class="ex4-plate-k">Arbeidsfactor</span><span class="ex4-plate-v">cos φ 0.82 · S1 · Cl. F</span></div>' +
+                '</div>' +
+                '<div class="ex4-plate-diag">' +
+                  buildDeltaStarSchematicSvg() +
+                '</div>' +
+              '</div>' +
             '</div>' +
             '<div class="ex4-spec-banner">' +
               '<strong>Installatie op locatie:</strong> 400 V driefasen (Ster-schakeling Y). Gebruik dus <strong>3,3 A</strong> voor I_nom! ' +
@@ -4220,6 +5529,10 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
             closeNameplate();
           }
         });
+        nameplateKeyHandler = function (e) {
+          if (e.key === 'Escape') closeNameplate();
+        };
+        document.addEventListener('keydown', nameplateKeyHandler);
         document.body.appendChild(backdrop);
         nameplateModal = backdrop;
       }
@@ -4252,22 +5565,30 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
 
       function onStartProefrun() {
         if (running) return;
+        clearTimers();
         running = true;
-        proefrunBtn.disabled = true;
-        proefrunBtn.setAttribute('data-running', 'true');
-        if (q('run-badge')) q('run-badge').textContent = 'PROEFRUN BEZIG...';
-        if (q('pkg-1')) q('pkg-1').setAttribute('transform', 'translate(515, 186)');
-        if (q('pkg-2')) q('pkg-2').setAttribute('transform', 'translate(665, 186)');
+        proefrunPassed = false;
+        logbookSaved = false;
+        vfdFaultText = null;
+        vfdFaultTone = 'running';
+        runOutcome = 'running';
+        faultParamKey = null;
+        runSummaryText = 'Proefrun bezig bij ' + params.fmax.toFixed(0) + ' Hz (' + (params.fmax * 0.01).toFixed(2) + ' m/s)...';
+        setProefrunBusy(true);
+        syncUi();
         hostApi.sound.play('click');
 
         schedule(function () {
           running = false;
-          proefrunBtn.disabled = false;
-          proefrunBtn.removeAttribute('data-running');
+          setProefrunBusy(false);
 
-          /* Evaluate realistic physics & norm checks */
+          /* Evaluate realistic physics & norm checks in exact E2E order */
           if (params.inom > 3.5) {
-            if (q('vfd-state')) q('vfd-state').textContent = 'ALARM: THERM. ONBESCHERMD';
+            vfdFaultText = 'ALARM: THERM. ONBESCHERMD';
+            vfdFaultTone = 'fault';
+            runOutcome = 'inom-high';
+            faultParamKey = 'inom';
+            runSummaryText = 'Motor thermisch onbeschermd (' + params.inom.toFixed(1) + ' A ≠ 3,3 A Ster Y)!';
             recordError(
               'I_nom = ' + params.inom.toFixed(1) + ' A is te hoog voor 400 V Ster (Y)! De waarde 5,7 A hoort bij 230 V Driehoek (Δ). Stel de motorbeveiliging in op 3,3 A volgens het typeplaatje.',
               'IEC 60034-1'
@@ -4276,7 +5597,11 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
             return;
           }
           if (params.inom < 3.1) {
-            if (q('vfd-state')) q('vfd-state').textContent = 'FAULT: F001 OL TRIP';
+            vfdFaultText = 'FAULT: F001 OL TRIP';
+            vfdFaultTone = 'fault';
+            runOutcome = 'inom-low';
+            faultParamKey = 'inom';
+            runSummaryText = 'VFD uitgeschakeld op F001 OL Trip (' + params.inom.toFixed(1) + ' A < 3,3 A).';
             recordError(
               'VFD-storing F001 OL (Overload Trip)! I_nom (' + params.inom.toFixed(1) + ' A) staat onder de nominale motorstroom van 3,3 A (400 V Y) waardoor de regelaar direct uitschakelt.',
               'VFD / IEC 60034-1'
@@ -4286,6 +5611,11 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
           }
           if (params.fmax < 38 || params.fmax > 42) {
             var spd = (params.fmax * 0.01).toFixed(2);
+            vfdFaultText = 'ALARM: SNELHEID FOUT';
+            vfdFaultTone = 'warning';
+            runOutcome = 'fmax-bad';
+            faultParamKey = 'fmax';
+            runSummaryText = 'Bandsnelheid ' + spd + ' m/s buiten klanteis (doel: 0,40 m/s / 40 Hz).';
             recordError(
               'Bandsnelheid buiten specificatie: bij ' + params.fmax + ' Hz loopt de band ' + spd + ' m/s (klanteis: 0,40 m/s → stel f_max in op 40 Hz).',
               'P2-K1-W3'
@@ -4294,9 +5624,16 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
             return;
           }
           if (params.tacc < 2.5 || params.tacc > 4.0) {
-            if (q('pkg-1')) q('pkg-1').setAttribute('transform', 'translate(515, 198) rotate(32 22 25)');
+            var accShort = params.tacc < 2.5;
+            vfdFaultText = accShort ? 'ALARM: RAMP TE KORT' : 'ALARM: RAMP TE LANG';
+            vfdFaultTone = 'warning';
+            runOutcome = accShort ? 'tacc-short' : 'tacc-long';
+            faultParamKey = 'tacc';
+            runSummaryText = accShort
+              ? 'Pakket P1 gekanteld bij korte aanloop (t_acc ' + params.tacc.toFixed(1) + ' s)!'
+              : 'Aanlooptijd t_acc (' + params.tacc.toFixed(1) + ' s) te traag voor cyclustijd.';
             recordError(
-              params.tacc < 2.5
+              accShort
                 ? 'Pakketten kantelen bij het starten! Aanlooptijd t_acc (' + params.tacc.toFixed(1) + ' s) is te kort. Stel een zachte ramp in tussen 2,5 en 4,0 s.'
                 : 'Aanlooptijd t_acc (' + params.tacc.toFixed(1) + ' s) is te traag voor de cyclustijd (doel: 2,5 – 4,0 s).',
               'P4-K1-W4'
@@ -4305,9 +5642,16 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
             return;
           }
           if (params.tdec < 2.5 || params.tdec > 4.0) {
-            if (q('pkg-2')) q('pkg-2').setAttribute('transform', 'translate(665, 198) rotate(-28 22 25)');
+            var decShort = params.tdec < 2.5;
+            vfdFaultText = decShort ? 'ALARM: RAMP TE KORT' : 'ALARM: RAMP TE LANG';
+            vfdFaultTone = 'warning';
+            runOutcome = decShort ? 'tdec-short' : 'tdec-long';
+            faultParamKey = 'tdec';
+            runSummaryText = decShort
+              ? 'Pakket P2 geschoven bij korte uitloop (t_dec ' + params.tdec.toFixed(1) + ' s)!'
+              : 'Uitlooptijd t_dec (' + params.tdec.toFixed(1) + ' s) te lang voor cyclustijd.';
             recordError(
-              params.tdec < 2.5
+              decShort
                 ? 'Pakketten schuiven om bij het afremmen! Uitlooptijd t_dec (' + params.tdec.toFixed(1) + ' s) is te kort (doel: 2,5 – 4,0 s).'
                 : 'Uitlooptijd t_dec (' + params.tdec.toFixed(1) + ' s) is te lang (doel: 2,5 – 4,0 s).',
               'P4-K1-W4'
@@ -4316,6 +5660,11 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
             return;
           }
           if (params.smoring < 40) {
+            vfdFaultText = 'ALARM: SMORING TRAAG';
+            vfdFaultTone = 'warning';
+            runOutcome = 'smoring-slow';
+            faultParamKey = 'smoring';
+            runSummaryText = 'Uitwerper C1 te traag (' + Math.round(params.smoring) + '%): pakket P2 schiet voorbij!';
             recordError(
               'Uitwerper te traag (afvoersmoring ' + params.smoring + '%): de cilinder mist het pakket! Stel de afvoersmoring in tussen 40% en 60%.',
               'ISO 1219-1'
@@ -4324,6 +5673,11 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
             return;
           }
           if (params.smoring > 60) {
+            vfdFaultText = 'ALARM: SMORING HARD';
+            vfdFaultTone = 'fault';
+            runOutcome = 'smoring-fast';
+            faultParamKey = 'smoring';
+            runSummaryText = 'Harde eindslag op P2 (' + Math.round(params.smoring) + '%): productschade!';
             recordError(
               'Uitwerper slaat keihard tegen het pakket (afvoersmoring ' + params.smoring + '%): productschade en knallende eindslag! Smoort de afvoerlucht terug naar 40% – 60%.',
               'ISO 1219-1'
@@ -4332,6 +5686,11 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
             return;
           }
           if (!params.sensorCalibrated) {
+            vfdFaultText = 'ALARM: FOTOCEL B1';
+            vfdFaultTone = 'warning';
+            runOutcome = 'sensor-fail';
+            faultParamKey = null;
+            runSummaryText = 'Fotocel B1 mist reflector — producten niet gedetecteerd!';
             recordError(
               'Fotocel B1 mist producten: de sensor is niet gekalibreerd/uitgelijnd! Kalibreer eerst fotocel B1 voordat je de proefrun goedkeurt.',
               'P2-K1-W3'
@@ -4340,6 +5699,11 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
             return;
           }
           if (!params.emcClamped) {
+            vfdFaultText = 'FAULT: F042 EMC NOISE';
+            vfdFaultTone = 'fault';
+            runOutcome = 'emc-fail';
+            faultParamKey = null;
+            runSummaryText = 'EMC-storing op 24V-sensoringang — motorkabel niet 360° geklemd!';
             recordError(
               'EMC-storing op sensor-ingang! De afgeschermde motorkabel is niet met de 360° EMC-klem geaard. Klem eerst de EMC-afscherming vast.',
               'EMC / P4-K1-W4'
@@ -4350,7 +5714,11 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
 
           /* Success! */
           proefrunPassed = true;
-          if (q('ejector-rod')) q('ejector-rod').setAttribute('height', '60');
+          vfdFaultText = null;
+          vfdFaultTone = 'ok';
+          runOutcome = 'pass';
+          faultParamKey = null;
+          runSummaryText = 'Proefrun geslaagd: 0,40 m/s stabiel, B1 OK, P2 soepel uitgeworpen ✓';
           frame.setChecklist(getChecklist());
           syncUi();
           frame.setFeedback(
@@ -4359,7 +5727,7 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
             { norm: 'P4-K1-W4 / Technisch dossier' }
           );
           hostApi.sound.play('success');
-        }, 360);
+        }, 420);
       }
 
       function onSubmitLogbook() {
@@ -4415,33 +5783,203 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
       function q(name) { return svg.querySelector('[data-ex4="' + name + '"]'); }
 
       function syncUi() {
+        /* 1. Action & Toggle Buttons (mutate ONLY label span to preserve inline SVG icons) */
         sensorBtn.setAttribute('aria-pressed', params.sensorCalibrated ? 'true' : 'false');
-        sensorBtn.textContent = params.sensorCalibrated ? 'Fotocel: Gekalibreerd (OK)' : 'Fotocel: Niet gekalibreerd';
-        sensorBtn.className = 'kd-btn ' + (params.sensorCalibrated ? 'kd-btn-dark' : 'kd-btn-secondary');
+        if (sensorLabelEl) {
+          sensorLabelEl.textContent = params.sensorCalibrated ? 'Fotocel: Gekalibreerd (OK)' : 'Fotocel: Niet gekalibreerd';
+        }
+        sensorBtn.className = 'kd-btn ex4-action-btn ' + (params.sensorCalibrated ? 'kd-btn-dark' : 'kd-btn-secondary');
 
         emcBtn.setAttribute('aria-pressed', params.emcClamped ? 'true' : 'false');
-        emcBtn.textContent = params.emcClamped ? 'EMC-klem: 360° geklemd ✓' : 'EMC-klem: Los (360° klemmen)';
-        emcBtn.className = 'kd-btn ' + (params.emcClamped ? 'kd-btn-dark' : 'kd-btn-secondary');
+        if (emcLabelEl) {
+          emcLabelEl.textContent = params.emcClamped ? 'EMC-klem: 360° geklemd ✓' : 'EMC-klem: Los (360° klemmen)';
+        }
+        emcBtn.className = 'kd-btn ex4-action-btn ' + (params.emcClamped ? 'kd-btn-dark' : 'kd-btn-secondary');
 
+        /* 2. Parameter Cards Meter Fill & Post-Proefrun Fault / Verified Accents */
+        for (var pk in cardRefs) {
+          if (!Object.prototype.hasOwnProperty.call(cardRefs, pk)) continue;
+          var card = cardRefs[pk];
+          card.classList.toggle('is-fault', faultParamKey === pk);
+          card.classList.toggle('is-verified', Boolean(proefrunPassed));
+          var m = meterFillRefs[pk];
+          if (m && m.el) {
+            var pct = ((params[pk] - m.min) / (m.max - m.min)) * 100;
+            m.el.style.width = Math.max(0, Math.min(100, pct)).toFixed(1) + '%';
+          }
+        }
+
+        /* 3. VFD Backlit OLED Display (Preserves Active Faults & Alarms!) */
         if (q('vfd-f')) q('vfd-f').textContent = 'f_max: ' + params.fmax.toFixed(1) + ' Hz';
         if (q('vfd-i')) q('vfd-i').textContent = 'I_nom: ' + params.inom.toFixed(1) + ' A';
         if (q('vfd-ramp')) q('vfd-ramp').textContent = 'Ramp: ' + params.tacc.toFixed(1) + 's / ' + params.tdec.toFixed(1) + 's';
-        if (q('vfd-state')) q('vfd-state').textContent = proefrunPassed ? 'STATUS: RUN OK ✓' : 'STATUS: READY';
+
+        var vfdStateEl = q('vfd-state');
+        if (vfdStateEl) {
+          if (running) {
+            vfdStateEl.textContent = 'STATUS: PROEFRUN...';
+            vfdStateEl.setAttribute('fill', '#38BDF8');
+          } else if (vfdFaultText) {
+            vfdStateEl.textContent = vfdFaultText;
+            vfdStateEl.setAttribute('fill', vfdFaultTone === 'fault' ? '#F87171' : '#FBBF24');
+          } else if (proefrunPassed) {
+            vfdStateEl.textContent = 'STATUS: RUN OK ✓';
+            vfdStateEl.setAttribute('fill', '#34D399');
+          } else {
+            vfdStateEl.textContent = 'STATUS: READY';
+            vfdStateEl.setAttribute('fill', '#CBD5E1');
+          }
+        }
+
+        /* 4. VFD Status LEDs (PWR / RUN / ERR) */
+        var ledRun = q('led-run');
+        if (ledRun) {
+          if (running) {
+            ledRun.setAttribute('fill', 'url(#ex4-led-green)');
+            ledRun.setAttribute('filter', 'url(#ex4-glow-green)');
+            ledRun.classList.add('kd-anim-led-pulse');
+          } else if (proefrunPassed) {
+            ledRun.setAttribute('fill', 'url(#ex4-led-green)');
+            ledRun.setAttribute('filter', 'url(#ex4-glow-green)');
+            ledRun.classList.remove('kd-anim-led-pulse');
+          } else {
+            ledRun.setAttribute('fill', 'url(#ex4-led-off)');
+            ledRun.removeAttribute('filter');
+            ledRun.classList.remove('kd-anim-led-pulse');
+          }
+        }
+        var ledErr = q('led-err');
+        if (ledErr) {
+          if (vfdFaultText !== null) {
+            ledErr.setAttribute('fill', 'url(#ex4-led-red)');
+            ledErr.setAttribute('filter', 'url(#ex4-glow-red)');
+            ledErr.classList.toggle('kd-anim-led-pulse', vfdFaultTone === 'fault');
+          } else {
+            ledErr.setAttribute('fill', 'url(#ex4-led-off)');
+            ledErr.removeAttribute('filter');
+            ledErr.classList.remove('kd-anim-led-pulse');
+          }
+        }
+
+        /* 5. Top Status Badge */
+        var runBadge = q('run-badge');
+        if (runBadge) {
+          if (running) {
+            runBadge.textContent = 'PROEFRUN BEZIG...';
+            runBadge.setAttribute('fill', '#38BDF8');
+          } else if (logbookSaved) {
+            runBadge.textContent = 'DOSSIER OPGESLAGEN ✓';
+            runBadge.setAttribute('fill', '#34D399');
+          } else if (proefrunPassed) {
+            runBadge.textContent = 'PROEFRUN OK ✓';
+            runBadge.setAttribute('fill', '#34D399');
+          } else if (vfdFaultText) {
+            runBadge.textContent = vfdFaultTone === 'fault' ? 'STORING ACTIEF' : 'AFWIJKING';
+            runBadge.setAttribute('fill', vfdFaultTone === 'fault' ? '#F87171' : '#FBBF24');
+          } else {
+            runBadge.textContent = 'STANDBY';
+            runBadge.setAttribute('fill', '#FDE047');
+          }
+        }
+
+        /* 6. Live Telemetry Strip */
+        if (q('speed-text')) {
+          q('speed-text').textContent = 'Bandsnelheid: ' + (params.fmax * 0.01).toFixed(2) + ' m/s (doel: 0.40 m/s)';
+        }
+        var summaryEl = q('run-summary');
+        var accentEl = q('telemetry-accent');
+        var summaryColor = '#475569';
+        var accentColor = '#64748B';
+        if (running) {
+          summaryColor = '#0369A1';
+          accentColor = '#0284C7';
+        } else if (proefrunPassed || logbookSaved) {
+          summaryColor = '#065F46';
+          accentColor = '#10B981';
+        } else if (vfdFaultText) {
+          summaryColor = vfdFaultTone === 'fault' ? '#991B1B' : '#92400E';
+          accentColor = vfdFaultTone === 'fault' ? '#ED1A3B' : '#D97706';
+        }
+        if (summaryEl) {
+          summaryEl.textContent = runSummaryText;
+          summaryEl.setAttribute('fill', summaryColor);
+        }
+        if (accentEl) {
+          accentEl.setAttribute('fill', accentColor);
+        }
+
+        /* 7. Speed-Scaled Conveyor Belt & Roller CSS Animations (active ONLY while running) */
+        var beltDur = Math.max(0.35, Math.min(2.4, 30 / Math.max(10, params.fmax))).toFixed(2) + 's';
+        var spinDur = Math.max(0.50, Math.min(3.6, 56 / Math.max(10, params.fmax))).toFixed(2) + 's';
+        var beltIds = ['belt-top', 'belt-bottom'];
+        for (var b = 0; b < beltIds.length; b++) {
+          var bEl = q(beltIds[b]);
+          if (bEl) {
+            bEl.style.setProperty('--kd-belt-duration', beltDur);
+            bEl.classList.toggle('kd-anim-belt', running);
+          }
+        }
+        var spinIds = ['roller-left', 'roller-right', 'motor-pulley'];
+        for (var s = 0; s < spinIds.length; s++) {
+          var sEl = q(spinIds[s]);
+          if (sEl) {
+            sEl.style.setProperty('--kd-spin-duration', spinDur);
+            sEl.classList.toggle('kd-anim-spin', running);
+          }
+        }
+
+        /* 8. 360° EMC Shield Clamp & EMI Interference Pulses */
         if (q('emc-bar')) q('emc-bar').setAttribute('fill', params.emcClamped ? '#059669' : '#991B1B');
-        if (q('emc-text')) q('emc-text').textContent = params.emcClamped ? 'EMC 360° GEKLEMD ✓' : 'EMC-KLEM LOS';
-        if (q('smor-text')) q('smor-text').textContent = 'Smoring: ' + Math.round(params.smoring) + '%';
+        if (q('emc-text')) q('emc-text').textContent = params.emcClamped ? 'PE 360° OK · GEKLEMD ✓' : 'EMC-KLEM LOS';
+        if (q('emc-clamp-saddle')) {
+          q('emc-clamp-saddle').style.transform = params.emcClamped
+            ? 'translate(0px, 0px) rotate(0deg)'
+            : 'translate(0px, -13px) rotate(-7deg)';
+        }
+        var emiEl = q('emi-waves');
+        if (emiEl) {
+          emiEl.setAttribute('opacity', params.emcClamped ? '0' : '1');
+          emiEl.classList.toggle('ex4-emi-pulse', !params.emcClamped);
+        }
+
+        /* 9. Fotocel B1 + Prismatic Reflector Optical Beam */
+        if (q('sensor-box')) q('sensor-box').setAttribute('stroke', params.sensorCalibrated ? '#10B981' : '#475569');
         if (q('sensor-text')) {
           q('sensor-text').textContent = params.sensorCalibrated ? 'GEKALIBREERD ✓' : 'NIET GEKALIBREERD';
           q('sensor-text').setAttribute('fill', params.sensorCalibrated ? '#065F46' : '#C8102E');
         }
-        if (q('sensor-beam')) q('sensor-beam').setAttribute('stroke', params.sensorCalibrated ? '#10B981' : '#EF4444');
-        if (q('speed-text')) q('speed-text').textContent = 'Bandsnelheid: ' + (params.fmax * 0.01).toFixed(2) + ' m/s (doel: 0.40 m/s)';
-        if (q('run-badge')) {
-          q('run-badge').textContent = logbookSaved ? 'DOSSIER OPGESLAGEN ✓' : (proefrunPassed ? 'PROEFRUN OK ✓' : 'STANDBY');
-          q('run-badge').setAttribute('fill', proefrunPassed ? '#34D399' : '#FDE047');
+        var sLed = q('sensor-led');
+        if (sLed) {
+          sLed.setAttribute('fill', params.sensorCalibrated ? 'url(#ex4-led-green)' : 'url(#ex4-led-red)');
+          sLed.setAttribute('filter', params.sensorCalibrated ? 'url(#ex4-glow-green)' : 'url(#ex4-glow-red)');
         }
-        if (!running && !proefrunPassed) {
-          if (q('ejector-rod')) q('ejector-rod').setAttribute('height', '30');
+        var sBeam = q('sensor-beam');
+        if (sBeam) {
+          sBeam.setAttribute('x2', params.sensorCalibrated ? '497' : '540');
+          sBeam.setAttribute('y2', params.sensorCalibrated ? '246' : '222');
+          sBeam.setAttribute('stroke', params.sensorCalibrated ? '#10B981' : '#EF4444');
+          sBeam.setAttribute('stroke-dasharray', params.sensorCalibrated ? 'none' : '6 4');
+        }
+        if (q('sensor-beam-halo')) q('sensor-beam-halo').setAttribute('opacity', params.sensorCalibrated ? '0.24' : '0');
+        if (q('sensor-miss')) q('sensor-miss').setAttribute('opacity', params.sensorCalibrated ? '0' : '1');
+
+        /* 10. Afvoersmoring Readout & Live Rotating Needle-Valve Dial */
+        if (q('smor-text')) q('smor-text').textContent = 'Smoring: ' + Math.round(params.smoring) + '%';
+        if (q('smor-needle')) {
+          var deg = -125 + (params.smoring / 100) * 250;
+          q('smor-needle').style.transform = 'rotate(' + deg.toFixed(1) + 'deg)';
+        }
+
+        /* 11. Packages, Ejector Rod/Pad & Visual Outcome FX */
+        var vis = OUTCOME_VISUALS[runOutcome] || OUTCOME_VISUALS.idle;
+        if (q('pkg-1')) q('pkg-1').style.transform = vis.p1;
+        if (q('pkg-2')) q('pkg-2').style.transform = vis.p2;
+        if (q('ejector-rod')) q('ejector-rod').setAttribute('height', vis.rod);
+        if (q('ejector-pad')) q('ejector-pad').style.transform = 'translateY(' + vis.padY + ')';
+        var fxIds = ['impact-topple-1', 'impact-topple-2', 'impact-smash'];
+        for (var f = 0; f < fxIds.length; f++) {
+          var fxEl = q(fxIds[f]);
+          if (fxEl) fxEl.setAttribute('opacity', vis.fx === fxIds[f] ? '1' : '0');
         }
       }
 
@@ -4458,10 +5996,12 @@ window.ROC_LOGO_URI = ROC_LOGO_URI;
           running = false;
           proefrunPassed = false;
           logbookSaved = false;
-          proefrunBtn.disabled = false;
-          proefrunBtn.removeAttribute('data-running');
-          if (q('pkg-1')) q('pkg-1').setAttribute('transform', 'translate(362, 186)');
-          if (q('pkg-2')) q('pkg-2').setAttribute('transform', 'translate(432, 186)');
+          vfdFaultText = null;
+          vfdFaultTone = 'ok';
+          runOutcome = 'idle';
+          faultParamKey = null;
+          runSummaryText = DEFAULT_SUMMARY;
+          setProefrunBusy(false);
           frame.resetVisuals(getChecklist(), initialMsg);
           syncUi();
         },
